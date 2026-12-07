@@ -4,6 +4,12 @@
 
 Open Math Model Agent 是一个本地优先的数学建模工作台。用户提供问题和相关材料后，Agent 可以完成问题分析、模型建立与实验、论文写作、结果验证，并交付最终 PDF。
 
+## Motivation
+
+做一道数学建模题，中途常常要改假设、重跑实验。隔几天回到论文，可能还得翻聊天、脚本和数据，才能弄清一张图是哪次跑出来的，改过的假设又影响了哪些结论。
+
+我想把这些东西放在同一个工作区里。写论文时，可以顺着一个结论查回原始数据、代码和当时的决定。交付前再做一轮独立核验，发现证据接不上的地方，还来得及改。
+
 <p align="center">
   <a href="https://mathemodel.com/"><img src="docs/screenshots/mathemodel-landing.jpg" alt="MATHEMODEL 英文首页" width="100%"></a>
 </p>

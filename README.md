@@ -4,6 +4,12 @@
 
 Open Math Model Agent is a local-first workspace for mathematical modeling. Give it a problem and supporting materials, and it can analyze the task, build and test models, write a paper, verify the result, and deliver the final PDF.
 
+## Motivation
+
+A mathematical modeling project changes as you work. An experiment can overturn an assumption, and a figure in the paper might come from a run you need to revisit days later. It gets hard to tell which results still hold once the conversation, scripts, and draft have moved on.
+
+I wanted a workspace where I could follow a claim in the final paper back to the data, code, and decisions that produced it. The independent review gives the work a chance to surface gaps while there's still time to fix them.
+
 <p align="center">
   <a href="https://mathemodel.com/"><img src="docs/screenshots/mathemodel-landing.jpg" alt="MATHEMODEL English landing page" width="100%"></a>
 </p>
