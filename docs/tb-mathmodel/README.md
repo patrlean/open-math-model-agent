@@ -8,14 +8,14 @@ December 11–13, 2026 · [Upstream revision f4ea69d](https://github.com/wxj630/
 
 <picture>
   <source media="(max-width: 680px)" srcset="comparison.small.svg">
-  <img src="comparison.svg" alt="Scores on the same 17 tasks. M 64.03, Claude Code 62.54, Codex Astra 59.20, OpenCode Flash 57.44, Codex GPT-5.5 57.38, OpenCode Flash Max 50.94." width="100%">
+  <img src="comparison.svg" alt="Our M run scored 64.03. TB-MathModel published the next five runs on the same tasks. Claude Code 62.54, Codex Astra 59.20, OpenCode Flash 57.44, Codex GPT-5.5 57.38, OpenCode Flash Max 50.94." width="100%">
 </picture>
 
 ## Our best run against published results
 
 **M scored 64.0259, the highest mean of our 13 local runs.** The [official report](https://github.com/wxj630/terminal-bench-math-modeling/blob/f4ea69de420aff2a9b5cff92c5d76f953b171650/jobs/multimodal-multi-oracle-2023-2025.md#aggregation-sensitivity) lists the 17 tasks with at least two reference papers per task. Their IDs match our task set exactly. We recomputed these means from the [published per-task scores](https://github.com/wxj630/terminal-bench-math-modeling/blob/f4ea69de420aff2a9b5cff92c5d76f953b171650/jobs/multi-oracle-eval.json) using `per_model.*.o_eval`. All five reproduce the corresponding 17-task column. The full leaderboard covers 18 tasks.
 
-| Published run | Same 17 | M minus run | W/T/L | Omit one task (pp) |
+| TB-MathModel run | Same 17 | M minus run | W/T/L | Omit one task (pp) |
 |---|---:|---:|---:|---:|
 | Claude Code + Fable 5.1 | 62.5380 | +1.4878 | 5/6/6 | -3.53 to +5.15 |
 | Codex + GPT-6 Astra | 59.2021 | +4.8238 | 6/5/6 | +0.01 to +7.86 |
@@ -25,18 +25,18 @@ December 11–13, 2026 · [Upstream revision f4ea69d](https://github.com/wxj630/
 
 <picture>
   <source media="(max-width: 680px)" srcset="task-scores.small.svg">
-  <img src="task-scores.svg" alt="M versus Claude Code on 17 tasks. Five wins, six ties and six losses. M scored 57.05 points less on lamprey and 81.82 more on tennis." width="100%">
+  <img src="task-scores.svg" alt="Our M run versus the Claude Code result published by TB-MathModel on 17 tasks. Five wins, six ties and six losses. M scored 57.05 points less on lamprey and 81.82 more on tennis." width="100%">
 </picture>
 
 M finished **1.49 points above Claude Code + Fable 5.1**, the highest published baseline on this subset. M gained 81.82 points on the tennis task. Omitting that task would reverse the mean difference to −3.53 points. Each task has equal weight. We round per-task differences to 0.01 points to count wins, ties and losses.
 
 We selected M as the highest observed mean during development. It had extra compute for an independent solution and a judge. The upstream runs used different models, sampling, tools and budgets. Our OpenCode rerun (60.16) and the upstream OpenCode + DeepSeek V4.1 Flash run (57.44) are separate measurements. Our Astra model label also differs from the one on the published Codex run.
 
-## Results
+## Our 13 runs
 
 Scores average all 17 tasks on a 0–100 scale. The remaining columns give totals for each configuration. **Rows overlap.** Summing the rows would count shared work multiple times.
 
-| Run | Multi-O | Valid | Calls | Tokens | Cost |
+| Our run | Multi-O | Valid | Calls | Tokens | Cost |
 |---|---:|---:|---:|---:|---:|
 | A | 53.9612 | 17/17 | 1,258 | 120,013,252 | CNY 11.6467 |
 | B | 56.5226 | 17/17 | 1,402 | 128,032,695 | CNY 12.5301 |
@@ -55,7 +55,7 @@ Scores average all 17 tasks on a 0–100 scale. The remaining columns give total
 <details>
 <summary>View scores for each task across seven runs</summary>
 
-| Task | A | D1 | OpenCode | D2 | K | M | Astra |
+| Task | A | D1 | OpenCode (our run) | D2 | K | M | Astra |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | CUMCM 2023 A | 64.88 | 83.93 | 84.17 | 77.12 | 74.54 | 77.12 | 87.64 |
 | CUMCM 2023 B | 69.14 | 59.31 | 68.94 | 56.23 | 56.23 | 56.23 | 97.18 |
@@ -79,15 +79,15 @@ Scores average all 17 tasks on a 0–100 scale. The remaining columns give total
 
 </details>
 
-![Mean score and total cost over 17 tasks. OpenCode costs CNY 5.60 at 60.16 points, D2 costs 12.39 at 62.53, and M costs 17.58 at 64.03.](score-cost.svg)
+![Our mean score and total cost over 17 tasks. OpenCode costs CNY 5.60 at 60.16 points, D2 costs 12.39 at 62.53, and M costs 17.58 at 64.03.](score-cost.svg)
 
-Each point represents one DeepSeek Flash High configuration over the same tasks. The vertical axis is zoomed to 52–66. The separate Astra run is priced in USD.
+Each point is one of our DeepSeek Flash High runs, including our own OpenCode rerun. The vertical axis is zoomed to 52–66. The separate Astra run is priced in USD.
 
 ## What changed
 
 <picture>
   <source media="(max-width: 680px)" srcset="experiments.small.svg">
-  <img src="experiments.svg" alt="Mean Multi-O increased from 53.96 in A to 60.11 in D1. In a new run D2 scored 62.53 for CNY 12.39 and M scored 64.03 for CNY 17.58." width="100%">
+  <img src="experiments.svg" alt="All runs are ours. Mean Multi-O increased from 53.96 in A to 60.11 in D1. In a new run D2 scored 62.53 for CNY 12.39 and M scored 64.03 for CNY 17.58." width="100%">
 </picture>
 
 ### One solver and an independent review

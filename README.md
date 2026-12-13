@@ -8,7 +8,7 @@ Open Math Model Agent is a local-first workspace for mathematical modeling. Give
 
 <picture>
   <source media="(max-width: 680px)" srcset="docs/tb-mathmodel/comparison.small.svg">
-  <img src="docs/tb-mathmodel/comparison.svg" alt="Scores on the same 17 tasks. M 64.03, Claude Code 62.54, Codex Astra 59.20, OpenCode Flash 57.44, Codex GPT-5.5 57.38, OpenCode Flash Max 50.94." width="100%">
+  <img src="docs/tb-mathmodel/comparison.svg" alt="Our M run scored 64.03. TB-MathModel published the next five runs on the same tasks. Claude Code 62.54, Codex Astra 59.20, OpenCode Flash 57.44, Codex GPT-5.5 57.38, OpenCode Flash Max 50.94." width="100%">
 </picture>
 
 ## Motivation
@@ -257,14 +257,14 @@ Use `--config path/to/config.yaml` to freeze an alternate experiment configurati
 
 <picture>
   <source media="(max-width: 680px)" srcset="docs/tb-mathmodel/task-scores.small.svg">
-  <img src="docs/tb-mathmodel/task-scores.svg" alt="M versus Claude Code on 17 tasks. Five wins, six ties and six losses. M scored 57.05 points less on lamprey and 81.82 more on tennis." width="100%">
+  <img src="docs/tb-mathmodel/task-scores.svg" alt="Our M run versus the Claude Code result published by TB-MathModel on 17 tasks. Five wins, six ties and six losses. M scored 57.05 points less on lamprey and 81.82 more on tennis." width="100%">
 </picture>
 
 M led Claude Code + Fable 5.1 by **1.49 points**. Excluding tennis would put M 3.53 points behind. These are [the 17 tasks with at least two references each](https://github.com/wxj630/terminal-bench-math-modeling/blob/f4ea69de420aff2a9b5cff92c5d76f953b171650/jobs/multimodal-multi-oracle-2023-2025.md#aggregation-sensitivity). The models and budgets differed, and the full leaderboard covers 18 tasks.
 
 <picture>
   <source media="(max-width: 680px)" srcset="docs/tb-mathmodel/experiments.small.svg">
-  <img src="docs/tb-mathmodel/experiments.svg" alt="Mean Multi-O increased from 53.96 in A to 60.11 in D1. In a new run D2 scored 62.53 for CNY 12.39 and M scored 64.03 for CNY 17.58." width="100%">
+  <img src="docs/tb-mathmodel/experiments.svg" alt="All runs are ours. Mean Multi-O increased from 53.96 in A to 60.11 in D1. In a new run D2 scored 62.53 for CNY 12.39 and M scored 64.03 for CNY 17.58." width="100%">
 </picture>
 
 D1 and D2 repeated the same setup in separate runs. The entire gain from D2 to M came from the Olympic medals task, at a **41.94% increase in total cost**.
@@ -272,18 +272,18 @@ D1 and D2 repeated the same setup in separate runs. The entire gain from D2 to M
 <details>
 <summary>See all 5 published baselines and 13 local runs with usage and costs</summary>
 
-| Harness and model | Same 17 tasks | M's lead (points) |
-|---|---:|---:|
-| **Open Math Model Agent · M + DeepSeek Flash High** | **64.03** | — |
-| Claude Code + Fable 5.1 | 62.54 | +1.49 |
-| Codex + GPT-6 Astra | 59.20 | +4.82 |
-| OpenCode + DeepSeek V4.1 Flash | 57.44 | +6.58 |
-| Codex + GPT-5.5 xhigh | 57.38 | +6.65 |
-| OpenCode + DeepSeek V4.1 Flash (max) | 50.94 | +13.09 |
+| Source | Harness and model | Same 17 tasks | M's lead (points) |
+|---|---|---:|---:|
+| Our run | **Open Math Model Agent · M + DeepSeek Flash High** | **64.03** | — |
+| TB-MathModel | Claude Code + Fable 5.1 | 62.54 | +1.49 |
+| TB-MathModel | Codex + GPT-6 Astra | 59.20 | +4.82 |
+| TB-MathModel | OpenCode + DeepSeek V4.1 Flash | 57.44 | +6.58 |
+| TB-MathModel | Codex + GPT-5.5 xhigh | 57.38 | +6.65 |
+| TB-MathModel | OpenCode + DeepSeek V4.1 Flash (max) | 50.94 | +13.09 |
 
-Local runs are listed below.
+**We ran all 13 experiments below**, including the OpenCode rerun (60.16). TB-MathModel reports 57.44 for OpenCode + DeepSeek V4.1 Flash on the same tasks.
 
-| Run | Multi-O | Valid | Calls | Tokens | Est. cost |
+| Our run | Multi-O | Valid | Calls | Tokens | Est. cost |
 |---|---:|---:|---:|---:|---:|
 | A | 53.9612 | 17/17 | 1,258 | 120,013,252 | CNY 11.6467 |
 | B | 56.5226 | 17/17 | 1,402 | 128,032,695 | CNY 12.5301 |
@@ -299,7 +299,7 @@ Local runs are listed below.
 | Q | 57.7139 | 17/17 | 1,186 | 106,803,334 | CNY 10.0748 |
 | Astra | 60.4305 | 17/17 | 719 | 18,602,662 | USD 40.0577 |
 
-Our own OpenCode rerun scored 60.16. M scored 3.86 points higher at 3.14 times the estimated cost. The published OpenCode results above come from separate runs. Some local runs share requests, so their costs overlap. The [experiment notes](docs/tb-mathmodel/README.md) describe the changes, failures and accounting. The [offline checker](docs/tb-mathmodel/check.py) uses the [local results](docs/tb-mathmodel/results.csv) and [published scores](docs/tb-mathmodel/published.csv).
+M scored 3.86 points above our OpenCode rerun at 3.14 times the estimated cost. Some local runs share requests, so their costs overlap. The [experiment notes](docs/tb-mathmodel/README.md) describe the changes, failures and accounting. The [offline checker](docs/tb-mathmodel/check.py) uses the [local results](docs/tb-mathmodel/results.csv) and [published scores](docs/tb-mathmodel/published.csv).
 
 </details>
 

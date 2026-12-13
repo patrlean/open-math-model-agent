@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="436" height="642" viewBox="0 0 436 642" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" width="436" height="666" viewBox="0 0 436 666" role="img" aria-labelledby="t d">
 <title id="t">逐题得分</title>
-<desc id="d">同题对比 M 和 Claude Code。各题满分 100。 5 胜 · 6 平 · 6 负</desc>
+<desc id="d">同题对比我们实测的 M 和 TB-MathModel 官方发布的 Claude Code。满分 100。 5 胜 · 6 平 · 6 负</desc>
 <style>svg{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,'PingFang SC','Microsoft YaHei',sans-serif;font-variant-numeric:tabular-nums}
 .bg{fill:#fff}.border{stroke:#d6dee7}.rule{stroke:#dfe5ec}.mid{stroke:#e7ecf0}
 .band{fill:#e7f7f2}.wash{fill:#f5f8fb}.ink{color:#16283d}.muted{color:#51657b}
@@ -10,15 +10,18 @@
 .band{fill:#123830}.wash{fill:#151e29}.ink{color:#eef4fb}.muted{color:#adbed1}
 .a{color:#51d9b6}.b{color:#b7afff}.other{color:#8fa8c2}.cost{color:#ffb67c}
 }</style>
-<rect class="bg" fill="currentColor" x="0" y="0" width="436" height="642" rx="14"/>
+<rect class="bg" fill="currentColor" x="0" y="0" width="436" height="666" rx="14"/>
 <text x="18" y="36" class="ink" fill="currentColor" font-weight="700" font-size="21" text-anchor="start">逐题得分</text>
 <text x="418" y="35" class="muted" fill="currentColor" font-weight="600" font-size="15" text-anchor="end">5 胜 · 6 平 · 6 负</text>
 <polyline points="18,68 49,68" class="a" stroke="currentColor" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="33" cy="68" r="4.3" class="a" fill="currentColor"/>
 <text x="58" y="74" class="ink" fill="currentColor" font-weight="600" font-size="14" text-anchor="start">M · Flash High</text>
+<text x="58" y="93" class="a" fill="currentColor" font-weight="600" font-size="13" text-anchor="start">我们实测</text>
 <polyline points="190,68 221,68" class="b" stroke="currentColor" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
 <rect x="200.7" y="63.7" width="8.6" height="8.6" rx="1" transform="rotate(45 205 68)" class="bg b" stroke="currentColor" stroke-width="2.5"/>
 <text x="230" y="74" class="ink" fill="currentColor" font-weight="600" font-size="14" text-anchor="start">Claude Code · Fable 5.1</text>
+<text x="230" y="93" class="b" fill="currentColor" font-weight="600" font-size="13" text-anchor="start">TB-MathModel 官方</text>
+<g transform="translate(0,24)">
 <text x="48" y="100" class="muted" fill="currentColor" font-weight="650" font-size="16" text-anchor="start">CUMCM</text>
 <path d="M43 275L416 275" class="border" fill="none" stroke-width="1.25"/>
 <text x="36" y="280" class="muted" fill="currentColor" font-weight="500" font-size="13" text-anchor="end">0</text>
@@ -106,5 +109,6 @@
 <text x="18" y="611" class="ink" fill="currentColor" font-weight="600" font-size="15" text-anchor="start">MCM 24C · 网球</text>
 <text x="187" y="611" class="muted" fill="currentColor" font-weight="500" font-size="14" text-anchor="start">90.91 vs 9.09</text>
 <text x="418" y="611" class="a" fill="currentColor" font-weight="700" font-size="17" text-anchor="end">+81.82</text>
-<rect class="border" x="0.75" y="0.75" rx="14" width="434.5" height="640.5" fill="none" stroke-width="1.5"/>
+</g>
+<rect class="border" x="0.75" y="0.75" rx="14" width="434.5" height="664.5" fill="none" stroke-width="1.5"/>
 </svg>

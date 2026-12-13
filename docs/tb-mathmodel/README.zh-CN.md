@@ -8,14 +8,14 @@
 
 <picture>
   <source media="(max-width: 680px)" srcset="comparison.zh-CN.small.svg">
-  <img src="comparison.zh-CN.svg" alt="相同 17 题的逐题折线与均分。M 64.03，Claude Code 62.54，Codex Astra 59.20，OpenCode Flash 57.44，Codex GPT-5.5 57.38，OpenCode Flash Max 50.94。" width="100%">
+  <img src="comparison.zh-CN.svg" alt="我们实测 M 得 64.03，以下 5 组为 TB-MathModel 官方同题数据。Claude Code 62.54，Codex Astra 59.20，OpenCode Flash 57.44，Codex GPT-5.5 57.38，OpenCode Flash Max 50.94。" width="100%">
 </picture>
 
 ## 最佳方案 M 与公开结果的同题比较
 
 **M 在本地 13 组中最高，均分 64.0259。** [官方报告](https://github.com/wxj630/terminal-bench-math-modeling/blob/f4ea69de420aff2a9b5cff92c5d76f953b171650/jobs/multimodal-multi-oracle-2023-2025.md#aggregation-sensitivity)单列了每题至少有两篇参考论文的 17 题。这些题的 ID 与我们使用的 17 题逐一相同。下表用[上游逐题分数](https://github.com/wxj630/terminal-bench-math-modeling/blob/f4ea69de420aff2a9b5cff92c5d76f953b171650/jobs/multi-oracle-eval.json)中的 `per_model.*.o_eval` 重算，五组均分都与官方该列一致。完整 18 题总榜使用不同的题目范围。
 
-| 公开运行 | 相同 17 题均分 | M 减对照 | M 胜/平/负 | 去掉一题的分差范围 |
+| TB-MathModel 官方结果 | 相同 17 题均分 | M 减对照 | M 胜/平/负 | 去掉一题的分差范围 |
 |---|---:|---:|---:|---:|
 | Claude Code + Fable 5.1 | 62.5380 | +1.4878 | 5/6/6 | -3.53 至 +5.15 |
 | Codex + GPT-6 Astra | 59.2021 | +4.8238 | 6/5/6 | +0.01 至 +7.86 |
@@ -25,18 +25,18 @@
 
 <picture>
   <source media="(max-width: 680px)" srcset="task-scores.zh-CN.small.svg">
-  <img src="task-scores.zh-CN.svg" alt="17 题分数对比。M 对 Claude Code 为 5 胜、6 平、6 负。七鳃鳗题低 57.05 分，网球题高 81.82 分。" width="100%">
+  <img src="task-scores.zh-CN.svg" alt="我们实测的 M 与 TB-MathModel 官方的 Claude Code 比较，结果 为 5 胜、6 平、6 负。七鳃鳗题低 57.05 分，网球题高 81.82 分。" width="100%">
 </picture>
 
 对得分最高的公开对照 Claude Code + Fable 5.1，M 均分高 **1.49 分**。M 在网球题上高 81.82 分，去掉这题后均分差变为 −3.53 分。单题对均值的影响较大。评分时逐题等权，胜平负按分差四舍五入至 0.01 分判断。
 
 基准作者与我们分别运行了实验。M 在开发时比较过的方案中得分最高，也多用了一次独立建模和评选的预算。模型、采样、工具和计算量没有完全匹配。本地复跑的 OpenCode（60.16 分）和公开的 OpenCode + DeepSeek V4.1 Flash（57.44 分）是两份不同的运行记录。本地 Astra 也使用了不同于公开 Codex 实验的模型标识。
 
-## 结果
+## 我们实测的 13 组结果
 
 Multi-O 分数取 17 题的等权均值，满分 100。其余各列是单组跑完 17 题的合计值。**不同组复用了部分请求，直接相加会重复计算。**
 
-| 组别 | Multi-O | 可评分 | 调用 | 总 token | 估算费用 |
+| 我们实测 | Multi-O | 可评分 | 调用 | 总 token | 估算费用 |
 |---|---:|---:|---:|---:|---:|
 | A | 53.9612 | 17/17 | 1,258 | 120,013,252 | CNY 11.6467 |
 | B | 56.5226 | 17/17 | 1,402 | 128,032,695 | CNY 12.5301 |
@@ -55,7 +55,7 @@ Multi-O 分数取 17 题的等权均值，满分 100。其余各列是单组跑�
 <details>
 <summary>展开七组逐题分数</summary>
 
-| 题号 | A | D1 | OpenCode | D2 | K | M | Astra |
+| 题号 | A | D1 | OpenCode（我们复跑） | D2 | K | M | Astra |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | CUMCM 2023 A | 64.88 | 83.93 | 84.17 | 77.12 | 74.54 | 77.12 | 87.64 |
 | CUMCM 2023 B | 69.14 | 59.31 | 68.94 | 56.23 | 56.23 | 56.23 | 97.18 |
@@ -79,15 +79,15 @@ Multi-O 分数取 17 题的等权均值，满分 100。其余各列是单组跑�
 
 </details>
 
-![17 题均分与总费用。OpenCode 约 5.60 元、60.16 分，D2 约 12.39 元、62.53 分，M 约 17.58 元、64.03 分。](score-cost.svg)
+![我们实测的 17 题均分与总费用。OpenCode 约 5.60 元、60.16 分，D2 约 12.39 元、62.53 分，M 约 17.58 元、64.03 分。](score-cost.zh-CN.svg)
 
-每个点代表一种 DeepSeek Flash High 配置。纵轴放大到 52 至 66 分。Astra 单独以美元计费，列在下表。
+图中所有点均为我们使用 DeepSeek Flash High 的实测结果，包括复跑的 OpenCode。纵轴放大到 52 至 66 分。Astra 以美元计费，仅列在上表。
 
 ## 各组改动
 
 <picture>
   <source media="(max-width: 680px)" srcset="experiments.zh-CN.small.svg">
-  <img src="experiments.zh-CN.svg" alt="A 到 D1 的均分从 53.96 提升到 60.11。同轮 D2 与 M 分别为 62.53 和 64.03 分，费用分别为 12.39 和 17.58 元。" width="100%">
+  <img src="experiments.zh-CN.svg" alt="各组均为我们实测。A 到 D1 的均分从 53.96 提升到 60.11。同轮 D2 与 M 分别为 62.53 和 64.03 分，费用分别为 12.39 和 17.58 元。" width="100%">
 </picture>
 
 ### 单主解和独立复核

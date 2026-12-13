@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="436" height="586" viewBox="0 0 436 586" role="img" aria-labelledby="t d">
 <title id="t">TB-MathModel on 17 matched tasks</title>
-<desc id="d">Task scores for eight CUMCM and nine MCM problems. M has the highest observed mean.</desc>
+<desc id="d">M is our run. The five other results are from the official TB-MathModel report on the same 17 tasks.</desc>
 <style>svg{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,'PingFang SC','Microsoft YaHei',sans-serif;font-variant-numeric:tabular-nums}
 .bg{fill:#fff}.border{stroke:#d6dee7}.rule{stroke:#dfe5ec}.mid{stroke:#e7ecf0}
 .band{fill:#e7f7f2}.wash{fill:#f5f8fb}.ink{color:#16283d}.muted{color:#51657b}
@@ -19,8 +19,9 @@
 <path d="M17 40L419 40" class="rule" fill="none" stroke-width="1.25"/>
 <text x="16" y="62" class="a" fill="currentColor" font-weight="700" font-size="16" text-anchor="start">Open Math Model Agent · M</text>
 <text x="16" y="82" class="muted" fill="currentColor" font-weight="500" font-size="15" text-anchor="start">DeepSeek Flash High</text>
-<text x="318" y="73" class="a" fill="currentColor" font-weight="700" font-size="24" text-anchor="end">64.03</text>
-<text x="416" y="73" class="muted" fill="currentColor" font-weight="600" font-size="18" text-anchor="end">—</text>
+<text x="416" y="84" class="a" fill="currentColor" font-weight="600" font-size="13" text-anchor="end">Source · Our run</text>
+<text x="318" y="63" class="a" fill="currentColor" font-weight="700" font-size="24" text-anchor="end">64.03</text>
+<text x="416" y="63" class="muted" fill="currentColor" font-weight="600" font-size="18" text-anchor="end">—</text>
 <path d="M18 103.5L191 103.5" class="border" fill="none" stroke-width="1.25" stroke-dasharray="3 4"/>
 <polyline points="18,97.26 42.71,102.07 67.43,100.2 92.14,95.82 116.86,92 141.57,100.23 166.29,96.48 191,97.71" class="a" stroke="currentColor" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="18" cy="97.26" r="3.0" class="a" fill="currentColor"/>
@@ -45,8 +46,9 @@
 <path d="M17 124L419 124" class="rule" fill="none" stroke-width="1.25"/>
 <text x="16" y="146" class="ink" fill="currentColor" font-weight="700" font-size="16" text-anchor="start">Claude Code</text>
 <text x="16" y="166" class="muted" fill="currentColor" font-weight="500" font-size="15" text-anchor="start">Fable 5.1</text>
-<text x="318" y="157" class="ink" fill="currentColor" font-weight="700" font-size="24" text-anchor="end">62.54</text>
-<text x="416" y="157" class="muted" fill="currentColor" font-weight="600" font-size="18" text-anchor="end">+1.49</text>
+<text x="416" y="168" class="muted" fill="currentColor" font-weight="600" font-size="13" text-anchor="end">Source · TB-MathModel</text>
+<text x="318" y="147" class="ink" fill="currentColor" font-weight="700" font-size="24" text-anchor="end">62.54</text>
+<text x="416" y="147" class="muted" fill="currentColor" font-weight="600" font-size="18" text-anchor="end">+1.49</text>
 <path d="M18 187.5L191 187.5" class="border" fill="none" stroke-width="1.25" stroke-dasharray="3 4"/>
 <polyline points="18,182.37 42.71,180.9 67.43,184.2 92.14,179.82 116.86,176 141.57,178.51 166.29,178.94 191,181.71" class="b" stroke="currentColor" fill="none" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="18" cy="182.37" r="2.5" class="b" fill="currentColor"/>
@@ -71,8 +73,9 @@
 <path d="M17 208L419 208" class="rule" fill="none" stroke-width="1.25"/>
 <text x="16" y="230" class="ink" fill="currentColor" font-weight="700" font-size="16" text-anchor="start">Codex</text>
 <text x="16" y="250" class="muted" fill="currentColor" font-weight="500" font-size="15" text-anchor="start">GPT-6 Astra</text>
-<text x="318" y="241" class="ink" fill="currentColor" font-weight="700" font-size="24" text-anchor="end">59.20</text>
-<text x="416" y="241" class="muted" fill="currentColor" font-weight="600" font-size="18" text-anchor="end">+4.82</text>
+<text x="416" y="252" class="muted" fill="currentColor" font-weight="600" font-size="13" text-anchor="end">Source · TB-MathModel</text>
+<text x="318" y="231" class="ink" fill="currentColor" font-weight="700" font-size="24" text-anchor="end">59.20</text>
+<text x="416" y="231" class="muted" fill="currentColor" font-weight="600" font-size="18" text-anchor="end">+4.82</text>
 <path d="M18 271.5L191 271.5" class="border" fill="none" stroke-width="1.25" stroke-dasharray="3 4"/>
 <polyline points="18,263.38 42.71,260 67.43,268.2 92.14,263.82 116.86,260 141.57,262.56 166.29,263.29 191,277.49" class="other" stroke="currentColor" fill="none" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="18" cy="263.38" r="2.5" class="other" fill="currentColor"/>
@@ -97,8 +100,9 @@
 <path d="M17 292L419 292" class="rule" fill="none" stroke-width="1.25"/>
 <text x="16" y="314" class="ink" fill="currentColor" font-weight="700" font-size="16" text-anchor="start">OpenCode</text>
 <text x="16" y="334" class="muted" fill="currentColor" font-weight="500" font-size="15" text-anchor="start">DeepSeek V4.1 Flash</text>
-<text x="318" y="325" class="ink" fill="currentColor" font-weight="700" font-size="24" text-anchor="end">57.44</text>
-<text x="416" y="325" class="muted" fill="currentColor" font-weight="600" font-size="18" text-anchor="end">+6.58</text>
+<text x="416" y="336" class="muted" fill="currentColor" font-weight="600" font-size="13" text-anchor="end">Source · TB-MathModel</text>
+<text x="318" y="315" class="ink" fill="currentColor" font-weight="700" font-size="24" text-anchor="end">57.44</text>
+<text x="416" y="315" class="muted" fill="currentColor" font-weight="600" font-size="18" text-anchor="end">+6.58</text>
 <path d="M18 355.5L191 355.5" class="border" fill="none" stroke-width="1.25" stroke-dasharray="3 4"/>
 <polyline points="18,348.56 42.71,353.36 67.43,352.2 92.14,347.82 116.86,346.93 141.57,352.32 166.29,348.89 191,349.43" class="other" stroke="currentColor" fill="none" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="18" cy="348.56" r="2.5" class="other" fill="currentColor"/>
@@ -123,8 +127,9 @@
 <path d="M17 376L419 376" class="rule" fill="none" stroke-width="1.25"/>
 <text x="16" y="398" class="ink" fill="currentColor" font-weight="700" font-size="16" text-anchor="start">Codex</text>
 <text x="16" y="418" class="muted" fill="currentColor" font-weight="500" font-size="15" text-anchor="start">GPT-5.5 xhigh</text>
-<text x="318" y="409" class="ink" fill="currentColor" font-weight="700" font-size="24" text-anchor="end">57.38</text>
-<text x="416" y="409" class="muted" fill="currentColor" font-weight="600" font-size="18" text-anchor="end">+6.65</text>
+<text x="416" y="420" class="muted" fill="currentColor" font-weight="600" font-size="13" text-anchor="end">Source · TB-MathModel</text>
+<text x="318" y="399" class="ink" fill="currentColor" font-weight="700" font-size="24" text-anchor="end">57.38</text>
+<text x="416" y="399" class="muted" fill="currentColor" font-weight="600" font-size="18" text-anchor="end">+6.65</text>
 <path d="M18 439.5L191 439.5" class="border" fill="none" stroke-width="1.25" stroke-dasharray="3 4"/>
 <polyline points="18,432.49 42.71,429.91 67.43,436.2 92.14,431.82 116.86,430.93 141.57,428.07 166.29,432.53 191,444.17" class="other" stroke="currentColor" fill="none" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="18" cy="432.49" r="2.5" class="other" fill="currentColor"/>
@@ -149,8 +154,9 @@
 <path d="M17 460L419 460" class="rule" fill="none" stroke-width="1.25"/>
 <text x="16" y="482" class="ink" fill="currentColor" font-weight="700" font-size="16" text-anchor="start">OpenCode</text>
 <text x="16" y="502" class="muted" fill="currentColor" font-weight="500" font-size="15" text-anchor="start">DeepSeek V4.1 Flash (max)</text>
-<text x="318" y="493" class="ink" fill="currentColor" font-weight="700" font-size="24" text-anchor="end">50.94</text>
-<text x="416" y="493" class="muted" fill="currentColor" font-weight="600" font-size="18" text-anchor="end">+13.09</text>
+<text x="416" y="504" class="muted" fill="currentColor" font-weight="600" font-size="13" text-anchor="end">Source · TB-MathModel</text>
+<text x="318" y="483" class="ink" fill="currentColor" font-weight="700" font-size="24" text-anchor="end">50.94</text>
+<text x="416" y="483" class="muted" fill="currentColor" font-weight="600" font-size="18" text-anchor="end">+13.09</text>
 <path d="M18 523.5L191 523.5" class="border" fill="none" stroke-width="1.25" stroke-dasharray="3 4"/>
 <polyline points="18,516.23 42.71,519.87 67.43,520.2 92.14,515.82 116.86,514.93 141.57,535 166.29,514.72 191,524.84" class="other" stroke="currentColor" fill="none" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="18" cy="516.23" r="2.5" class="other" fill="currentColor"/>

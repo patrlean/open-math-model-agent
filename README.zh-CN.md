@@ -8,7 +8,7 @@ Open Math Model Agent 是一个本地优先的数学建模工作台。用户提�
 
 <picture>
   <source media="(max-width: 680px)" srcset="docs/tb-mathmodel/comparison.zh-CN.small.svg">
-  <img src="docs/tb-mathmodel/comparison.zh-CN.svg" alt="相同 17 题的逐题折线与均分。M 64.03，Claude Code 62.54，Codex Astra 59.20，OpenCode Flash 57.44，Codex GPT-5.5 57.38，OpenCode Flash Max 50.94。" width="100%">
+  <img src="docs/tb-mathmodel/comparison.zh-CN.svg" alt="我们实测 M 得 64.03，以下 5 组为 TB-MathModel 官方同题数据。Claude Code 62.54，Codex Astra 59.20，OpenCode Flash 57.44，Codex GPT-5.5 57.38，OpenCode Flash Max 50.94。" width="100%">
 </picture>
 
 ## Motivation
@@ -271,14 +271,14 @@ pnpm --dir mathmodel/dashboard/frontend dev
 
 <picture>
   <source media="(max-width: 680px)" srcset="docs/tb-mathmodel/task-scores.zh-CN.small.svg">
-  <img src="docs/tb-mathmodel/task-scores.zh-CN.svg" alt="17 题分数对比。M 对 Claude Code 为 5 胜、6 平、6 负。七鳃鳗题低 57.05 分，网球题高 81.82 分。" width="100%">
+  <img src="docs/tb-mathmodel/task-scores.zh-CN.svg" alt="我们实测的 M 与 TB-MathModel 官方的 Claude Code 比较，结果 为 5 胜、6 平、6 负。七鳃鳗题低 57.05 分，网球题高 81.82 分。" width="100%">
 </picture>
 
 M 对 Claude Code + Fable 5.1 的平均优势是 **1.49 分**。网球题贡献最大，去掉它后 M 低 3.53 分。这里采用[官方至少有两篇参考论文的 17 题子集](https://github.com/wxj630/terminal-bench-math-modeling/blob/f4ea69de420aff2a9b5cff92c5d76f953b171650/jobs/multimodal-multi-oracle-2023-2025.md#aggregation-sensitivity)，模型和计算预算有差异，不能据此推断 18 题总榜名次。
 
 <picture>
   <source media="(max-width: 680px)" srcset="docs/tb-mathmodel/experiments.zh-CN.small.svg">
-  <img src="docs/tb-mathmodel/experiments.zh-CN.svg" alt="A 到 D1 的均分从 53.96 提升到 60.11。同轮 D2 与 M 分别为 62.53 和 64.03 分，费用分别为 12.39 和 17.58 元。" width="100%">
+  <img src="docs/tb-mathmodel/experiments.zh-CN.svg" alt="各组均为我们实测。A 到 D1 的均分从 53.96 提升到 60.11。同轮 D2 与 M 分别为 62.53 和 64.03 分，费用分别为 12.39 和 17.58 元。" width="100%">
 </picture>
 
 D1 和 D2 是相同配置的两次运行。M 相对同轮单主解 D2 的提分全部来自奥运奖牌题，费用增加 **41.94%**。
@@ -286,18 +286,18 @@ D1 和 D2 是相同配置的两次运行。M 相对同轮单主解 D2 的提分�
 <details>
 <summary>查看 5 组公开对照、13 组本地实验与费用明细</summary>
 
-| 框架与模型 | 同题均分 | M 领先分数 |
-|---|---:|---:|
-| **Open Math Model Agent · M + DeepSeek Flash High** | **64.03** | — |
-| Claude Code + Fable 5.1 | 62.54 | +1.49 |
-| Codex + GPT-6 Astra | 59.20 | +4.82 |
-| OpenCode + DeepSeek V4.1 Flash | 57.44 | +6.58 |
-| Codex + GPT-5.5 xhigh | 57.38 | +6.65 |
-| OpenCode + DeepSeek V4.1 Flash (max) | 50.94 | +13.09 |
+| 来源 | 框架与模型 | 同题均分 | M 领先分数 |
+|---|---|---:|---:|
+| 我们实测 | **Open Math Model Agent · M + DeepSeek Flash High** | **64.03** | — |
+| TB-MathModel 官方 | Claude Code + Fable 5.1 | 62.54 | +1.49 |
+| TB-MathModel 官方 | Codex + GPT-6 Astra | 59.20 | +4.82 |
+| TB-MathModel 官方 | OpenCode + DeepSeek V4.1 Flash | 57.44 | +6.58 |
+| TB-MathModel 官方 | Codex + GPT-5.5 xhigh | 57.38 | +6.65 |
+| TB-MathModel 官方 | OpenCode + DeepSeek V4.1 Flash (max) | 50.94 | +13.09 |
 
-以下各组来自本地评测。
+**以下 13 组均为我们实测**，包括独立复跑的 OpenCode（60.16 分）。TB-MathModel 官方 OpenCode + DeepSeek V4.1 Flash 在同一组题上为 57.44 分。
 
-| 组别 | Multi-O | 可评分 | 调用 | 总 token | 估算费用 |
+| 我们实测 | Multi-O | 可评分 | 调用 | 总 token | 估算费用 |
 |---|---:|---:|---:|---:|---:|
 | A | 53.9612 | 17/17 | 1,258 | 120,013,252 | CNY 11.6467 |
 | B | 56.5226 | 17/17 | 1,402 | 128,032,695 | CNY 12.5301 |
@@ -313,7 +313,7 @@ D1 和 D2 是相同配置的两次运行。M 相对同轮单主解 D2 的提分�
 | Q | 57.7139 | 17/17 | 1,186 | 106,803,334 | CNY 10.0748 |
 | Astra | 60.4305 | 17/17 | 719 | 18,602,662 | USD 40.0577 |
 
-本地复跑 OpenCode 得 60.16 分，M 高 3.86 分，估算费用约为它的 3.14 倍。对照表中的 OpenCode 成绩取自基准作者的独立运行。部分本地实验复用了相同请求，费用不能相加。[实验记录](docs/tb-mathmodel/README.zh-CN.md)说明了各组改动、失败和计费口径，可用[核算脚本](docs/tb-mathmodel/check.py)从[本地逐题结果](docs/tb-mathmodel/results.csv)和[公开对照分数](docs/tb-mathmodel/published.csv)复算。
+M 比我们复跑的 OpenCode 高 3.86 分，估算费用约为它的 3.14 倍。部分本地实验复用了相同请求，费用不能相加。[实验记录](docs/tb-mathmodel/README.zh-CN.md)说明了各组改动、失败和计费口径，可用[核算脚本](docs/tb-mathmodel/check.py)从[本地逐题结果](docs/tb-mathmodel/results.csv)和[公开对照分数](docs/tb-mathmodel/published.csv)复算。
 
 </details>
 

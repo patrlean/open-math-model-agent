@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="469" viewBox="0 0 1060 469" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="493" viewBox="0 0 1060 493" role="img" aria-labelledby="t d">
 <title id="t">Scores by task</title>
-<desc id="d">M against Claude Code on the same 17 tasks, in contest order. Scores out of 100. 5 wins · 6 ties · 6 losses</desc>
+<desc id="d">Our M run against the Claude Code run published by TB-MathModel on the same 17 tasks. 5 wins · 6 ties · 6 losses</desc>
 <style>svg{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,'PingFang SC','Microsoft YaHei',sans-serif;font-variant-numeric:tabular-nums}
 .bg{fill:#fff}.border{stroke:#d6dee7}.rule{stroke:#dfe5ec}.mid{stroke:#e7ecf0}
 .band{fill:#e7f7f2}.wash{fill:#f5f8fb}.ink{color:#16283d}.muted{color:#51657b}
@@ -10,16 +10,19 @@
 .band{fill:#123830}.wash{fill:#151e29}.ink{color:#eef4fb}.muted{color:#adbed1}
 .a{color:#51d9b6}.b{color:#b7afff}.other{color:#8fa8c2}.cost{color:#ffb67c}
 }</style>
-<rect class="bg" fill="currentColor" x="0" y="0" width="1060" height="469" rx="14"/>
+<rect class="bg" fill="currentColor" x="0" y="0" width="1060" height="493" rx="14"/>
 <text x="28" y="42" class="ink" fill="currentColor" font-weight="700" font-size="27" text-anchor="start">Scores by task</text>
 <text x="1032" y="41" class="muted" fill="currentColor" font-weight="600" font-size="20" text-anchor="end">5 wins · 6 ties · 6 losses</text>
 <polyline points="28,81 59,81" class="a" stroke="currentColor" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="43" cy="81" r="5.0" class="a" fill="currentColor"/>
 <text x="68" y="87" class="ink" fill="currentColor" font-weight="600" font-size="18" text-anchor="start">M · DeepSeek Flash High</text>
-<polyline points="346,81 377,81" class="b" stroke="currentColor" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
-<rect x="356" y="76" width="10.0" height="10.0" rx="1" transform="rotate(45 361 81)" class="bg b" stroke="currentColor" stroke-width="2.5"/>
-<text x="386" y="87" class="ink" fill="currentColor" font-weight="600" font-size="18" text-anchor="start">Claude Code · Fable 5.1</text>
+<text x="68" y="110" class="a" fill="currentColor" font-weight="600" font-size="16" text-anchor="start">Our run</text>
+<polyline points="413,81 444,81" class="b" stroke="currentColor" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<rect x="423" y="76" width="10.0" height="10.0" rx="1" transform="rotate(45 428 81)" class="bg b" stroke="currentColor" stroke-width="2.5"/>
+<text x="453" y="87" class="ink" fill="currentColor" font-weight="600" font-size="18" text-anchor="start">Claude Code · Fable 5.1</text>
+<text x="453" y="110" class="b" fill="currentColor" font-weight="600" font-size="16" text-anchor="start">TB-MathModel</text>
 <text x="1032" y="87" class="muted" fill="currentColor" font-weight="500" font-size="18" text-anchor="end">Multi-O  /  100</text>
+<g transform="translate(0,24)">
 <text x="76" y="126" class="muted" fill="currentColor" font-weight="650" font-size="19" text-anchor="start">CUMCM</text>
 <path d="M71 351L489 351" class="border" fill="none" stroke-width="1.25"/>
 <text x="64" y="356" class="muted" fill="currentColor" font-weight="500" font-size="16" text-anchor="end">0</text>
@@ -107,5 +110,6 @@
 <text x="554" y="428" class="ink" fill="currentColor" font-weight="600" font-size="18" text-anchor="start">MCM 24C · Tennis</text>
 <text x="762" y="428" class="muted" fill="currentColor" font-weight="500" font-size="18" text-anchor="start">90.91 vs 9.09</text>
 <text x="1032" y="428" class="a" fill="currentColor" font-weight="700" font-size="21" text-anchor="end">+81.82</text>
-<rect class="border" x="0.75" y="0.75" rx="14" width="1058.5" height="467.5" fill="none" stroke-width="1.5"/>
+</g>
+<rect class="border" x="0.75" y="0.75" rx="14" width="1058.5" height="491.5" fill="none" stroke-width="1.5"/>
 </svg>

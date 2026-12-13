@@ -149,22 +149,29 @@ def spread(a, b, count):
     return [a + (b - a) * i / (count - 1) for i in range(count)]
 
 
+def origin(zh, ours):
+    if ours:
+        return "我们实测" if zh else "Our run"
+    return "TB-MathModel 官方" if zh else "TB-MathModel"
+
+
 def ranking(zh, small):
     w, header, row, foot = (436, 40, 84, 42) if small else (1060, 54, 70, 43)
     height = header + 6 * row + foot
     title = "TB-MathModel 同题均分" if zh else "TB-MathModel on 17 matched tasks"
     desc = (
-        "每行是国赛 8 题和美赛 9 题的逐题分数。M 得分最高。"
+        "M 为我们实测，其他五组来自 TB-MathModel 官方。每行对比相同的 17 题。"
         if zh
-        else "Task scores for eight CUMCM and nine MCM problems. M has the highest observed mean."
+        else "M is our run. The five other results are from the official TB-MathModel report on the same 17 tasks."
     )
     g = SVG(w, height, title, desc)
     left, score_x, gap_x = (16, 318, 416) if small else (25, 883, 1029)
     sy = 26 if small else 34
     g.label(left, sy, "框架与模型" if zh else "Harness and model", 16 if small else 19, "muted", weight=600)
     if not small:
-        g.label(438, sy, "CUMCM · 8", 18, "muted", "middle", 600)
-        g.label(670, sy, "MCM · 9", 18, "muted", "middle", 600)
+        g.label(385, sy, "来源" if zh else "Source", 19, "muted", "middle", 600)
+        g.label(541, sy, "CUMCM · 8", 18, "muted", "middle", 600)
+        g.label(704, sy, "MCM · 9", 18, "muted", "middle", 600)
     g.label(score_x, sy, "均分" if zh else "Mean", 16 if small else 19, "muted", "end", 600)
     g.label(gap_x, sy, "M 领先" if zh else "M’s lead", 16 if small else 19, "muted", "end", 600)
     g.box(1, header, w - 2, row, "band")
@@ -176,13 +183,20 @@ def ranking(zh, small):
         face = "a" if not i else "ink"
         g.label(left, top + (22 if small else 29), name, 16 if small else 21, face, weight=700)
         g.label(left, top + (42 if small else 54), model, 15 if small else 18, "muted")
-        ynum = top + (33 if small else 45)
+        owner = origin(zh, k == "M")
+        source_color = "a" if k == "M" else "muted"
+        if small:
+            source = ("来源 · " if zh else "Source · ") + owner
+            g.label(gap_x, top + 44, source, 13, source_color, "end", 600)
+        else:
+            g.label(385, top + 41, owner, 16 if zh else 17, source_color, "middle", 600)
+        ynum = top + (23 if small else 45)
         g.label(score_x, ynum, f"{AVG[k]:.2f}", 24 if small else 29, face, "end", 700)
         gap = f"{AVG['M'] - AVG[k]:+.2f}" if i else "—"
         g.label(gap_x, ynum, gap, 18 if small else 21, "muted", "end", 600)
         bottom = top + (75 if small else 54)
         amp = 23 if small else 37
-        group_x = [(18, 191), (220, 416)] if small else [(344, 532), (562, 778)]
+        group_x = [(18, 191), (220, 416)] if small else [(475, 607), (629, 779)]
         for (x1, x2), vals in zip(group_x, (S[k][:8], S[k][8:])):
             xs = spread(x1, x2, len(vals))
             ys = [bottom - amp * float(v) / 100 for v in vals]
@@ -208,7 +222,7 @@ def ranking(zh, small):
 
 
 def head_to_head(zh, small):
-    w, h = (436, 642) if small else (1060, 469)
+    w, h = (436, 666) if small else (1060, 493)
     diff = [x - y for x, y in zip(S["M"], S[FABLE])]
     wins = sum(v >= D("0.005") for v in diff)
     losses = sum(v <= D("-0.005") for v in diff)
@@ -219,9 +233,9 @@ def head_to_head(zh, small):
     tally = f"{wins} 胜 · {ties} 平 · {losses} 负" if zh else f"{wins} wins · {ties} ties · {losses} losses"
     title = "逐题得分" if zh else "Scores by task"
     desc = (
-        "同题对比 M 和 Claude Code。各题满分 100。"
+        "同题对比我们实测的 M 和 TB-MathModel 官方发布的 Claude Code。满分 100。"
         if zh
-        else "M against Claude Code on the same 17 tasks, in contest order. Scores out of 100."
+        else "Our M run against the Claude Code run published by TB-MathModel on the same 17 tasks."
     )
     g = SVG(w, h, title, desc + " " + tally)
     pad = 18 if small else 28
@@ -235,10 +249,15 @@ def head_to_head(zh, small):
         g.dot(x + 15, Y, color, 4.3 if small else 5.0, other)
         g.label(x + 40, Y + 6, txt, 14 if small else 18, weight=600)
 
+        g.label(
+            x + 40, Y + (25 if small else 29), origin(zh, not other), 13 if small else 16, color, weight=600
+        )
+
     key(pad, "a", "M · Flash High" if small else "M · DeepSeek Flash High")
-    key(190 if small else 346, "b", "Claude Code · Fable 5.1")
+    key(190 if small else 413, "b", "Claude Code · Fable 5.1")
     if not small:
         g.label(w - pad, Y + 6, "Multi-O  /  100", 18, "muted", "end")
+    g.add('<g transform="translate(0,24)">')
     for j, (org, indices) in enumerate([("CUMCM", range(8)), ("MCM", range(8, 17))]):
         if small:
             left, right, top, bottom = 48, 411, 122 + 232 * j, 275 + 232 * j
@@ -294,6 +313,7 @@ def head_to_head(zh, small):
             "end",
             700,
         )
+    g.add("</g>")
     return g.finish()
 
 
@@ -301,15 +321,18 @@ def experiments(zh, small):
     w, h = (436, 516) if small else (1060, 548)
     title = "各方案的均分与费用" if zh else "Score and cost by experiment"
     desc = (
-        "前四组逐步调整主解，后两组比较新一轮主解与盲选。"
+        "全部为我们实测。前四组逐步调整主解，后两组比较新一轮主解与盲选。"
         if zh
-        else "A to D1 shows successive changes. D2 and M compare full history with blind selection in a new run."
+        else "All results are our runs. A to D1 shows successive changes. D2 and M compare full history and blind selection."
     )
     g = SVG(w, h, title, desc)
     p = 17 if small else 28
     g.label(p, 34 if small else 42, title, 21 if small else 27, weight=700)
-    if not small:
-        g.label(w - p, 41, "DeepSeek Flash High", 19, "muted", "end", 600)
+    source = "我们实测" if zh else "Our runs"
+    if small:
+        g.label(w - p, 34, source, 15, "a", "end", 650)
+    else:
+        g.label(w - p, 41, source + " · DeepSeek Flash High", 19, "muted", "end", 600)
     xs = [68, 125, 182, 239, 326, 389] if small else [130, 286, 450, 612, 811, 957]
     split = (xs[3] + xs[4]) / 2
     g.box(split + 1, 59 if small else 67, w - p - split - 1, 410 if small else 464, "band", 10)

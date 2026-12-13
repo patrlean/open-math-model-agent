@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="928" height="482" viewBox="0 0 928 482" role="img" aria-labelledby="title desc">
-  <title id="title">DeepSeek Flash High · 17 tasks</title>
-  <desc id="desc">Mean Multi-O score against estimated total cost in CNY. OpenCode costs 5.60 at 60.16 points. D2 costs 12.39 at 62.53. M costs 17.58 at 64.03. The table lists all results.</desc>
+  <title id="title">Our runs · DeepSeek Flash High · 17 tasks</title>
+  <desc id="desc">Our results only. Mean Multi-O score against estimated total cost in CNY. OpenCode costs 5.60 at 60.16 points. D2 costs 12.39 at 62.53. M costs 17.58 at 64.03. The table lists all results.</desc>
   <rect width="928" height="482" rx="12" fill="#f9fbfc"/>
   <g font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#455c70">
     <text x="78" y="32" font-weight="700" font-size="18" fill="#1e334b">Multi-O (0–100)</text>
-    <text x="878" y="32" text-anchor="end">DeepSeek Flash High</text>
+    <text x="878" y="32" text-anchor="end">Our runs · DeepSeek Flash High</text>
     <path d="M78 58V408" stroke="#e1e8ec"/>
     <text x="78" y="434" text-anchor="middle">4</text>
     <path d="M178 58V408" stroke="#e1e8ec"/>
@@ -63,7 +63,7 @@
     <g transform="translate(158.14 203.92)" fill="#903c1d">
       <title>OpenCode · 60.1632 · CNY 5.6029</title>
       <circle r="7.5" fill="#903c1d" stroke="white" stroke-width="2"/>
-      <text x="13" y="6" font-size="18" font-weight="700" text-anchor="start">OpenCode</text>
+      <text x="13" y="6" font-size="18" font-weight="700" text-anchor="start">OpenCode rerun</text>
     </g>
     <g transform="translate(572.86 205.16)" fill="#243f5c">
       <title>D1+V · 60.1135 · CNY 13.8973</title>
