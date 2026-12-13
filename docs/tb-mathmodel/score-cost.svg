@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="928" height="482" viewBox="0 0 928 482" role="img" aria-labelledby="title desc">
+  <title id="title">DeepSeek Flash High · 17 tasks</title>
+  <desc id="desc">Mean Multi-O score against estimated total cost in CNY. OpenCode costs 5.60 at 60.16 points. D2 costs 12.39 at 62.53. M costs 17.58 at 64.03. The table lists all results.</desc>
+  <rect width="928" height="482" rx="12" fill="#f9fbfc"/>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#455c70">
+    <text x="78" y="32" font-weight="700" font-size="18" fill="#1e334b">Multi-O (0–100)</text>
+    <text x="878" y="32" text-anchor="end">DeepSeek Flash High</text>
+    <path d="M78 58V408" stroke="#e1e8ec"/>
+    <text x="78" y="434" text-anchor="middle">4</text>
+    <path d="M178 58V408" stroke="#e1e8ec"/>
+    <text x="178" y="434" text-anchor="middle">6</text>
+    <path d="M278 58V408" stroke="#e1e8ec"/>
+    <text x="278" y="434" text-anchor="middle">8</text>
+    <path d="M378 58V408" stroke="#e1e8ec"/>
+    <text x="378" y="434" text-anchor="middle">10</text>
+    <path d="M478 58V408" stroke="#e1e8ec"/>
+    <text x="478" y="434" text-anchor="middle">12</text>
+    <path d="M578 58V408" stroke="#e1e8ec"/>
+    <text x="578" y="434" text-anchor="middle">14</text>
+    <path d="M678 58V408" stroke="#e1e8ec"/>
+    <text x="678" y="434" text-anchor="middle">16</text>
+    <path d="M778 58V408" stroke="#e1e8ec"/>
+    <text x="778" y="434" text-anchor="middle">18</text>
+    <path d="M878 58V408" stroke="#e1e8ec"/>
+    <text x="878" y="434" text-anchor="middle">20</text>
+    <path d="M78 408H878" stroke="#d5e0e6"/>
+    <text x="60" y="413" text-anchor="end">52</text>
+    <path d="M78 358H878" stroke="#d5e0e6"/>
+    <text x="60" y="363" text-anchor="end">54</text>
+    <path d="M78 308H878" stroke="#d5e0e6"/>
+    <text x="60" y="313" text-anchor="end">56</text>
+    <path d="M78 258H878" stroke="#d5e0e6"/>
+    <text x="60" y="263" text-anchor="end">58</text>
+    <path d="M78 208H878" stroke="#d5e0e6"/>
+    <text x="60" y="213" text-anchor="end">60</text>
+    <path d="M78 158H878" stroke="#d5e0e6"/>
+    <text x="60" y="163" text-anchor="end">62</text>
+    <path d="M78 108H878" stroke="#d5e0e6"/>
+    <text x="60" y="113" text-anchor="end">64</text>
+    <path d="M78 58H878" stroke="#d5e0e6"/>
+    <text x="60" y="63" text-anchor="end">66</text>
+    <text x="478" y="466" font-size="18" text-anchor="middle" font-weight="700" fill="#1e334b">CNY / 17 tasks</text>
+    <g transform="translate(460.33 358.97)" fill="#243f5c">
+      <title>A · 53.9612 · CNY 11.6467</title>
+      <circle r="5.5" fill="white" stroke="#243f5c" stroke-width="2.5"/>
+      <text x="14" y="6" font-size="18" font-weight="700" text-anchor="start">A</text>
+    </g>
+    <g transform="translate(504.51 294.94)" fill="#243f5c">
+      <title>B · 56.5226 · CNY 12.5301</title>
+      <circle r="5.5" fill="white" stroke="#243f5c" stroke-width="2.5"/>
+      <text x="14" y="6" font-size="18" font-weight="700" text-anchor="start">B</text>
+    </g>
+    <g transform="translate(435.66 278.10)" fill="#243f5c">
+      <title>C · 57.1961 · CNY 11.1532</title>
+      <circle r="5.5" fill="white" stroke="#243f5c" stroke-width="2.5"/>
+      <text x="14" y="6" font-size="18" font-weight="700" text-anchor="start">C</text>
+    </g>
+    <g transform="translate(501.00 205.16)" fill="#243f5c">
+      <title>D1 · 60.1135 · CNY 12.4600</title>
+      <circle r="5.5" fill="white" stroke="#243f5c" stroke-width="2.5"/>
+      <text x="0" y="-13" font-size="18" font-weight="700" text-anchor="middle">D1</text>
+    </g>
+    <g transform="translate(158.14 203.92)" fill="#903c1d">
+      <title>OpenCode · 60.1632 · CNY 5.6029</title>
+      <circle r="7.5" fill="#903c1d" stroke="white" stroke-width="2"/>
+      <text x="13" y="6" font-size="18" font-weight="700" text-anchor="start">OpenCode</text>
+    </g>
+    <g transform="translate(572.86 205.16)" fill="#243f5c">
+      <title>D1+V · 60.1135 · CNY 13.8973</title>
+      <circle r="5.5" fill="white" stroke="#243f5c" stroke-width="2.5"/>
+      <text x="14" y="6" font-size="18" font-weight="700" text-anchor="start">D1+V</text>
+    </g>
+    <g transform="translate(497.29 144.70)" fill="#006658">
+      <title>D2 · 62.5321 · CNY 12.3858</title>
+      <circle r="7.5" fill="#006658" stroke="white" stroke-width="2"/>
+      <text x="-13" y="6" font-size="18" font-weight="700" text-anchor="end">D2</text>
+    </g>
+    <g transform="translate(538.21 135.79)" fill="#243f5c">
+      <title>K · 62.8882 · CNY 13.2042</title>
+      <circle r="5.5" fill="white" stroke="#243f5c" stroke-width="2.5"/>
+      <text x="13" y="-1" font-size="18" font-weight="700" text-anchor="start">K</text>
+    </g>
+    <g transform="translate(757.01 107.35)" fill="#006658">
+      <title>M · 64.0259 · CNY 17.5801</title>
+      <circle r="7.5" fill="#006658" stroke="white" stroke-width="2"/>
+      <text x="0" y="-14" font-size="18" font-weight="700" text-anchor="middle">M</text>
+    </g>
+    <g transform="translate(801.66 128.43)" fill="#243f5c">
+      <title>KM · 63.1829 · CNY 18.4732</title>
+      <circle r="5.5" fill="white" stroke="#243f5c" stroke-width="2.5"/>
+      <text x="0" y="26" font-size="18" font-weight="700" text-anchor="middle">KM</text>
+    </g>
+    <g transform="translate(372.78 217.16)" fill="#243f5c">
+      <title>E · 59.6338 · CNY 9.8956</title>
+      <circle r="5.5" fill="white" stroke="#243f5c" stroke-width="2.5"/>
+      <text x="-13" y="6" font-size="18" font-weight="700" text-anchor="end">E</text>
+    </g>
+    <g transform="translate(381.74 265.15)" fill="#243f5c">
+      <title>Q · 57.7139 · CNY 10.0748</title>
+      <circle r="5.5" fill="white" stroke="#243f5c" stroke-width="2.5"/>
+      <text x="-13" y="6" font-size="18" font-weight="700" text-anchor="end">Q</text>
+    </g>
+  </g>
+</svg>

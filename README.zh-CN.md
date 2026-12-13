@@ -4,6 +4,8 @@
 
 Open Math Model Agent 是一个本地优先的数学建模工作台。用户提供问题和相关材料后，Agent 可以完成问题分析、模型建立与实验、论文写作、结果验证，并交付最终 PDF。
 
+[TB-MathModel 17 题实测](docs/tb-mathmodel/README.zh-CN.md)
+
 ## Motivation
 
 做一道数学建模题，中途常常要改假设、重跑实验。隔几天回到论文，可能还得翻聊天、脚本和数据，才能弄清一张图是哪次跑出来的，改过的假设又影响了哪些结论。
@@ -257,6 +259,21 @@ pnpm --dir mathmodel/dashboard/frontend dev
 默认情况下，每道 benchmark 题目会进行两次完全独立且并行的运行，分别保存在 `<case>-run-1` 和 `<case>-run-2`；两次运行拥有各自的 workspace、进程、日志和产物。默认两个 Worker 会先同时执行第一道题的两遍，再同时执行下一道题的两遍。实验保存在 `experiments/<experiment-id>/`。`manifest.json` 记录 Git 版本、工作区是否有未提交改动、源码哈希、模型配置和各次运行状态；每次运行的 `workspace/` 保存论文、结果、图表、完整 `events.jsonl`、模型请求上下文和最终摘要。若希望把内置验证也纳入实验，可在提交时增加 `--with-verification`。
 
 需要冻结另一份实验配置时使用 `--config path/to/config.yaml`；需要控制运行单元并行数时使用 `--max-workers 1`（串行）或其他正整数。特殊情况下可以用 `--repetitions N` 调整每道题的独立运行次数，默认值为 2。
+
+## TB-MathModel 数值评测
+
+2026 年 12 月，我们在固定的 17 道题上比较了不同的求解流程。下表采用 DeepSeek Flash High 和 Multi-O 数值评分。官方榜单有 18 题，后面的论文实验另有评分口径。
+
+| 配置 | 平均分 | 可评分 | 调用 | 总 token | 估算费用 |
+|---|---:|---:|---:|---:|---:|
+| OpenCode 1.19.6 | 60.16 | 16/17 | 705 | 43,927,995 | ¥5.60 |
+| D2 · 完整历史 | 62.53 | 17/17 | 1,321 | 127,426,679 | ¥12.39 |
+| K · 128K 交接 | 62.89 | 17/17 | 1,563 | 105,755,518 | ¥13.20 |
+| M · 完整历史与独立建模盲选 | 64.03 | 17/17 | 1,817 | 142,875,799 | ¥17.58 |
+
+M 相对 D2 的 1.49 分增益全部来自奥运奖牌一题。各组有共享请求，费用不能直接相加。
+
+[查看全部 13 组、逐题分差和评测方法](docs/tb-mathmodel/README.zh-CN.md) · [逐题 CSV](docs/tb-mathmodel/results.csv) · [离线核算](docs/tb-mathmodel/check.py)
 
 ## 实验与消融研究
 

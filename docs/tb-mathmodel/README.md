@@ -1,0 +1,134 @@
+# TB-MathModel · 17-task evaluation
+
+**English** · [简体中文](README.zh-CN.md) · [Per-task data](results.csv) · [Offline check](check.py) · [Project](../../README.md)
+
+December 11–13, 2026 · [Upstream revision f4ea69d](https://github.com/wxj630/terminal-bench-math-modeling/tree/f4ea69de420aff2a9b5cff92c5d76f953b171650#leaderboard) · [Task catalog](https://huggingface.co/datasets/IDEA-FinAI/TB-MathModel)
+
+**Does a second solution help?** The full-history solver D2 scored **62.53**. Adding an independent candidate and a blind choice (M) scored **64.03** and cost **41.94%** more. The entire gain came from MCM 2025 C, the Olympic medals problem. The other 16 scores stayed the same. We kept D as the single-solver baseline.
+
+![Mean score and total cost over 17 tasks. OpenCode costs CNY 5.60 at 60.16 points, D2 costs 12.39 at 62.53, and M costs 17.58 at 64.03.](score-cost.svg)
+
+Each point represents one DeepSeek Flash High configuration over the same tasks. The vertical axis is zoomed to 52–66. The separate Astra run is priced in USD.
+
+## Results
+
+Scores average all 17 tasks on a 0–100 scale. The remaining columns give totals for each configuration. **Rows overlap.** Summing the rows would count shared work multiple times.
+
+| Run | Multi-O | Valid | Calls | Tokens | Cost |
+|---|---:|---:|---:|---:|---:|
+| A | 53.9612 | 17/17 | 1,258 | 120,013,252 | CNY 11.6467 |
+| B | 56.5226 | 17/17 | 1,402 | 128,032,695 | CNY 12.5301 |
+| C | 57.1961 | 17/17 | 1,192 | 109,338,085 | CNY 11.1532 |
+| D1 | 60.1135 | 17/17 | 1,259 | 120,789,115 | CNY 12.4600 |
+| OpenCode | 60.1632 | 16/17 | 705 | 43,927,995 | CNY 5.6029 |
+| D1+V | 60.1135 | 17/17 | 1,413 | 123,765,813 | CNY 13.8973 |
+| D2 | 62.5321 | 17/17 | 1,321 | 127,426,679 | CNY 12.3858 |
+| K | 62.8882 | 17/17 | 1,563 | 105,755,518 | CNY 13.2042 |
+| M | 64.0259 | 17/17 | 1,817 | 142,875,799 | CNY 17.5801 |
+| KM | 63.1829 | 17/17 | 2,059 | 121,235,973 | CNY 18.4732 |
+| E | 59.6338 | 17/17 | 1,119 | 95,554,581 | CNY 9.8956 |
+| Q | 57.7139 | 17/17 | 1,186 | 106,803,334 | CNY 10.0748 |
+| Astra | 60.4305 | 17/17 | 719 | 18,602,662 | USD 40.0577 |
+
+<details>
+<summary>View scores for each task across seven runs</summary>
+
+| Task | A | D1 | OpenCode | D2 | K | M | Astra |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| CUMCM 2023 A | 64.88 | 83.93 | 84.17 | 77.12 | 74.54 | 77.12 | 87.64 |
+| CUMCM 2023 B | 69.14 | 59.31 | 68.94 | 56.23 | 56.23 | 56.23 | 97.18 |
+| CUMCM 2023 C | 64.35 | 64.35 | 64.35 | 64.35 | 64.35 | 64.35 | 64.35 |
+| CUMCM 2024 A | 83.37 | 83.37 | 83.37 | 83.37 | 83.37 | 83.37 | 83.37 |
+| CUMCM 2024 B | 73.37 | 100.00 | 87.24 | 100.00 | 100.00 | 100.00 | 87.24 |
+| CUMCM 2024 C | 70.68 | 66.91 | 86.72 | 64.20 | 63.59 | 64.20 | 64.32 |
+| CUMCM 2025 B | 69.45 | 89.65 | 83.82 | 80.51 | 80.51 | 80.51 | 89.93 |
+| CUMCM 2025 C | 36.86 | 75.18 | 75.18 | 75.18 | 75.18 | 75.18 | 75.18 |
+| MCM 2023 A | 30.78 | 32.81 | 30.78 | 30.78 | 30.78 | 30.78 | 30.78 |
+| MCM 2023 B | 43.13 | 43.13 | 43.13 | 43.13 | 43.13 | 43.13 | 43.13 |
+| MCM 2023 C | 50.41 | 49.57 | 53.95 | 54.50 | 54.57 | 54.50 | 49.78 |
+| MCM 2024 A | 15.43 | 40.95 | 0.00† | 42.95 | 39.13 | 42.95 | 19.96 |
+| MCM 2024 B | 100.00 | 100.00 | 100.00 | 100.00 | 100.00 | 100.00 | 100.00 |
+| MCM 2024 C | 9.09 | 9.09 | 9.09 | 90.91 | 90.91 | 90.91 | 9.09 |
+| MCM 2025 A | 21.73 | 17.85 | 37.92 | 11.40 | 11.40 | 11.40 | 10.77 |
+| MCM 2025 B | 42.86 | 42.86 | 42.86 | 42.86 | 42.86 | 42.86 | 42.86 |
+| MCM 2025 C | 71.81 | 62.96 | 71.26 | 45.56 | 58.55 | 70.96 | 71.74 |
+
+† OpenCode wrote a file under the wrong name for MCM 2024 A. The expected file was missing, so the submitted run received zero. No filename repair was applied. The [CSV](results.csv) includes all 13 rows per task to eight decimal places.
+
+</details>
+
+## What changed
+
+### One solver and an independent review
+
+- **A** used the original MATHEMODEL benchmark harness. **B** kept the initial plan and removed ongoing status tools, decision logging and stale-plan reminders in benchmark mode. B made 144 more calls than A. The website's progress display and paper review workflow were unchanged.
+- **C** built on B by prompting the agent to check generated plots numerically first and inspect them visually when needed. The agent still had access to problem figures. **D1** added a prompt to batch experiments and parameter sweeps in Python. The agent chose when to follow these suggestions.
+- **OpenCode 1.19.6** used the same Flash model alias and high text reasoning in our own run. Against D1 it scored within **0.05 points** and used **554 fewer calls**. A and OpenCode were earlier runs. Four OpenCode tasks resumed across machines. Runtime images and tool interfaces differed.
+- **D1+V** reused the 17 D1 submissions. A fresh reviewer saw the problem, inputs, code and numerical results, with no access to solver conversations or grades. It could request a reproducible correction for a material error. It left all submission hashes unchanged and added **154 calls, 2,976,698 tokens and CNY 1.4373**.
+
+<details>
+<summary>Where did the 553 extra calls in A versus OpenCode come from?</summary>
+
+A used 1,024 main-model turns with code or reads. OpenCode recorded 684 turns with tool events. Their difference accounts for 340 calls under these two logging conventions. A also logged 81 status or decision turns, 45 other turns requesting image analysis, 72 separate vision requests, 17 subagent calls and 2 dispatch or collection turns. Both logged 17 final answers. OpenCode had 4 interrupted turns during migration. The counts reconcile to 1,258 and 705. The event types differ across harnesses, so these counts alone cannot tell us how many calls removing a feature would save.
+
+</details>
+
+### Shared runs and blind selection
+
+**D2** was a fresh run of D with full history. Its 2.42-point lead over D1 illustrates run-to-run variability. D2 is the control for the following comparisons.
+
+- **K** branched once at a safe tool boundary after the main prompt reached 128,000 tokens. It kept the files, instructions, problem, plan and a compact handoff. Fifteen tasks branched. The other two reused D2. Cached input fell by 22,226,176 tokens, while uncached input rose by 319,041 and output rose by 235,974. Total tokens fell **17.01%** and cost rose **6.61%**.
+- **M** paired D2 with a separate solve from the raw problem and data. **KM** paired K with that same candidate. The candidate had up to 26 steps. A fresh judge had up to 6 steps to choose between anonymized submissions in randomized order, before grading. Neither the candidate nor the judge received references or prior scores. On the 6 tasks without a timely candidate, the main solution stood. A tie also kept the main solution. These rows include the cost of attempting the second solve.
+- After counting shared requests once, the original D2/K/M/KM experiment used **2,497 calls, 183,556,725 tokens and CNY 22.2201**. That figure comes from the request ledger. Late submissions and follow-up comparisons were excluded from this analysis.
+
+### Further tests
+
+**E** required model comparison and a fresh computation. **Q** used targeted reminders about data risks and delivery. Both were tried on other tasks first and compared here with historical D2. Both cost less and scored lower. The tennis task alone contributed −4.81 points to each mean difference. These 17 tasks have been used in development, so they cannot establish out-of-sample gains.
+
+**Astra** used the D harness with the recorded model label `gpt-6.3-astra` and high reasoning. It includes the initial tennis pilot once and 16 additional runs. Model interfaces, tokenizers, caching and cost controls differed. The 719 generation calls exclude 719 input-count preflights. The USD amount uses its own recorded rates.
+
+## How much does one task move the average?
+
+Each comparison subtracts the first run from the second on the same tasks. W/T/L counts wins, ties and losses after rounding each difference to 0.01 points. All means use the unrounded differences from the CSV. The last column gives the minimum and maximum mean difference after omitting each task in turn. This sensitivity check describes the observed tasks only. It gives no statistical coverage guarantee.
+
+| Base → Run | Δ pp | W/T/L | Δ calls | Δ tokens | Δ cost | Omit one task (pp) |
+|---|---:|---:|---:|---:|---:|---:|
+| A → B | +2.5614 | 6/6/5 | +144 | +6.68% | +7.59% | +0.84 to +3.86 |
+| B → C | +0.6735 | 7/5/5 | -210 | -14.60% | -10.99% | -1.73 to +2.60 |
+| C → D1 | +2.9174 | 6/7/4 | +67 | +10.47% | +11.72% | +1.37 to +3.74 |
+| A → D1 | +6.1523 | 6/6/5 | +1 | +0.65% | +6.98% | +4.14 to +7.15 |
+| D1 → OpenCode | +0.0497 | 6/7/4 | -554 | -63.63% | -55.03% | -1.20 to +2.61 |
+| D1 → D1+V | +0.0000 | 0/17/0 | +154 | +2.46% | +11.54% | +0.00 to +0.00 |
+| D1 → D2 | +2.4187 | 3/7/7 | +62 | +5.50% | -0.60% | -2.54 to +3.66 |
+| D2 → K | +0.3561 | 2/12/3 | +242 | -17.01% | +6.61% | -0.43 to +0.62 |
+| D2 → M | +1.4938 | 1/16/0 | +496 | +12.12% | +41.94% | +0.00 to +1.59 |
+| K → KM | +0.2947 | 1/16/0 | +496 | +14.64% | +39.90% | +0.00 to +0.31 |
+| D2 → KM | +0.6508 | 3/11/3 | +738 | -4.86% | +49.15% | -0.12 to +0.93 |
+| D2 → E | -2.8984 | 6/6/5 | -202 | -25.01% | -20.10% | -4.89 to +2.03 |
+| D2 → Q | -4.8182 | 5/6/6 | -135 | -16.18% | -18.66% | -6.77 to -0.01 |
+| D2 → Astra | -2.1016 | 5/7/5 | -602 | -85.40% | — | -4.79 to +2.88 |
+
+## Method and limits
+
+- **Scope.** We used a fixed subset of eight CUMCM and nine MCM tasks from 2023–2025, excluding CUMCM 2025 A. The [official board](https://github.com/wxj630/terminal-bench-math-modeling/tree/f4ea69de420aff2a9b5cff92c5d76f953b171650#leaderboard) covers 18 tasks. These are local measurements. Each run contributes one submission per task, including failures. There was no per-task choice based on the eventual grade.
+- **Score.** We used [Multi-O Eval](https://github.com/wxj630/terminal-bench-math-modeling/tree/f4ea69de420aff2a9b5cff92c5d76f953b171650#leaderboard). Each task's scored numerical answer is compared with eligible O-award papers, giving each paper one vote within the task. We then weight the 17 tasks equally. A missing submission stays in the denominator at zero. A valid numeric submission can also score zero. The score measures the final quantitative target. Paper quality, typesetting and PDF delivery are outside this evaluation.
+- **Isolation.** Solvers received the problem, attachments, permitted preprocessing and output instructions in separate workspaces. Code ran without network access. Model calls went through the harness. Reference materials and scoring code stayed in a separate offline grading environment. The shared experiment froze choices before grading.
+- **Limits.** Main solves allowed up to 200 lead steps, 80 steps per subagent and 14,400 seconds per task. A step may involve several calls. Flash runs used `deepseek-flash` with high text reasoning. The dedicated image tool used non-thinking requests where applicable. These run labels describe the recorded experiments. Model aliases, cache reuse and sampled strategies can change.
+- **Accounting.** Calls count successful generation receipts, including applicable subagent and vision requests. Prices below are historical rates per million tokens used to reconstruct costs. These are estimates from usage receipts. They exclude infrastructure and do not represent a provider invoice.
+
+| Currency | Cached input | New input | Separate cache writes | Output incl. reasoning |
+|---|---:|---:|---:|---:|
+| CNY · Flash | 0.02 | 1 | — | 4 |
+| USD · Astra | 0.40 | 8 | 10 (30 min) | 40 |
+
+## Check the numbers offline
+
+Run from the repository root with Python 3.9+ and the standard library.
+
+```bash
+python3 docs/tb-mathmodel/check.py
+```
+
+The [checker](check.py) reads only [results.csv](results.csv). It validates the 17 × 13 grid, no-handoff reuse, candidate fallback, token sums and costs, then prints the two aggregate tables. It makes no API calls. This release supports checking the reported aggregates. Regrading submissions or deduplicating shared requests would require the original private artifacts.
+
+`multi_o` is in points. `valid` indicates a scorable submission. `total_tokens` equals `cached_input + new_input + cache_write + output`. Blank flags are inapplicable. `handoff` records an actual context handoff, and `candidate_ready` records a timely, scorable second solution regardless of whether it was selected.

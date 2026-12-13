@@ -4,6 +4,8 @@
 
 Open Math Model Agent is a local-first workspace for mathematical modeling. Give it a problem and supporting materials, and it can analyze the task, build and test models, write a paper, verify the result, and deliver the final PDF.
 
+[TB-MathModel results on 17 tasks](docs/tb-mathmodel/README.md)
+
 ## Motivation
 
 A mathematical modeling project changes as you work. An experiment can overturn an assumption, and a figure in the paper might come from a run you need to revisit days later. It gets hard to tell which results still hold once the conversation, scripts, and draft have moved on.
@@ -243,6 +245,21 @@ The benchmark runner does not require `localhost:8765`. Each submission freezes 
 By default, every case under `benchmark-v1/*/problem/` runs twice as two fully independent and concurrent units named `<case>-run-1` and `<case>-run-2`, each with its own workspace, process, logs, and artifacts. The default two-worker pool runs both repetitions of the first case together, then both repetitions of the next case. Experiments use 200 main-Agent steps and keep built-in verification disabled for later external scoring. Add `--with-verification` to include it. Outputs live under `experiments/<experiment-id>/`; `manifest.json` records the Git revision, dirty-tree flag, source hash, model settings, and run states. An optional case-level `task.md` overrides the default unattended benchmark instruction.
 
 Use `--config path/to/config.yaml` to freeze an alternate experiment configuration, `--max-workers 1` to run units sequentially, or `--repetitions N` to override the default two runs per case.
+
+## TB-MathModel numerical evaluation
+
+In December 2026 we compared solvers on a fixed 17-task subset with DeepSeek Flash High and the Multi-O numerical score. The official board covers 18 tasks. The paper experiments below use a different rubric.
+
+| Configuration | Mean | Valid | Calls | Tokens | Est. cost |
+|---|---:|---:|---:|---:|---:|
+| OpenCode 1.19.6 | 60.16 | 16/17 | 705 | 43,927,995 | CNY 5.60 |
+| D2 · Full history | 62.53 | 17/17 | 1,321 | 127,426,679 | CNY 12.39 |
+| K · 128K handoff | 62.89 | 17/17 | 1,563 | 105,755,518 | CNY 13.20 |
+| M · Full history and blind selection | 64.03 | 17/17 | 1,817 | 142,875,799 | CNY 17.58 |
+
+The entire 1.49-point gain from D2 to M came from one task on Olympic medals. Some runs share requests, so their costs overlap.
+
+[See all 13 runs, task comparisons and methods](docs/tb-mathmodel/README.md) · [Per-task CSV](docs/tb-mathmodel/results.csv) · [Offline check](docs/tb-mathmodel/check.py)
 
 ## Experiments and ablations
 
