@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="548" viewBox="0 0 1060 548" role="img" aria-labelledby="t d">
+<title id="t">Score and cost by experiment</title>
+<desc id="d">A to D1 shows successive changes. D2 and M compare full history with blind selection in a new run.</desc>
+<style>svg{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,'PingFang SC','Microsoft YaHei',sans-serif;font-variant-numeric:tabular-nums}
+.bg{fill:#fff}.border{stroke:#d6dee7}.rule{stroke:#dfe5ec}.mid{stroke:#e7ecf0}
+.band{fill:#e7f7f2}.wash{fill:#f5f8fb}.ink{color:#16283d}.muted{color:#51657b}
+.a{color:#00755d}.b{color:#6358bb}.other{color:#667f98}.cost{color:#a04b14}
+@media(prefers-color-scheme:dark){
+.bg{fill:#0d1117}.border{stroke:#313e4c}.rule{stroke:#2c3743}.mid{stroke:#263340}
+.band{fill:#123830}.wash{fill:#151e29}.ink{color:#eef4fb}.muted{color:#adbed1}
+.a{color:#51d9b6}.b{color:#b7afff}.other{color:#8fa8c2}.cost{color:#ffb67c}
+}</style>
+<rect class="bg" fill="currentColor" x="0" y="0" width="1060" height="548" rx="14"/>
+<text x="28" y="42" class="ink" fill="currentColor" font-weight="700" font-size="27" text-anchor="start">Score and cost by experiment</text>
+<text x="1032" y="41" class="muted" fill="currentColor" font-weight="600" font-size="19" text-anchor="end">DeepSeek Flash High</text>
+<rect class="band" fill="currentColor" x="712.5" y="67" width="319.5" height="464" rx="10"/>
+<text x="371" y="99" class="muted" fill="currentColor" font-weight="650" font-size="20" text-anchor="middle">Successive changes</text>
+<text x="884" y="99" class="a" fill="currentColor" font-weight="650" font-size="20" text-anchor="middle">Paired run</text>
+<path d="M711.5 74L711.5 501" class="border" fill="none" stroke-width="1.25" stroke-dasharray="4 5"/>
+<text x="28" y="118" class="a" fill="currentColor" font-weight="650" font-size="18" text-anchor="start">Mean Multi-O</text>
+<path d="M72 262L1027 262" class="rule" fill="none" stroke-width="1.25"/>
+<text x="56" y="267" class="muted" fill="currentColor" font-weight="500" font-size="16" text-anchor="end">50</text>
+<path d="M72 221.33L1027 221.33" class="rule" fill="none" stroke-width="1.25"/>
+<text x="56" y="226.33" class="muted" fill="currentColor" font-weight="500" font-size="16" text-anchor="end">55</text>
+<path d="M72 180.67L1027 180.67" class="rule" fill="none" stroke-width="1.25"/>
+<text x="56" y="185.67" class="muted" fill="currentColor" font-weight="500" font-size="16" text-anchor="end">60</text>
+<path d="M72 140L1027 140" class="rule" fill="none" stroke-width="1.25"/>
+<text x="56" y="145" class="muted" fill="currentColor" font-weight="500" font-size="16" text-anchor="end">65</text>
+<polyline points="130,229.78 286,208.95 450,203.47 612,179.74" class="a" stroke="currentColor" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="811,160.07 957,147.92" class="a" stroke="currentColor" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="130" cy="229.78" r="6" class="a" fill="currentColor"/>
+<text x="130" y="215.78" class="ink" fill="currentColor" font-weight="700" font-size="20" text-anchor="middle">53.96</text>
+<circle cx="286" cy="208.95" r="6" class="a" fill="currentColor"/>
+<text x="286" y="194.95" class="ink" fill="currentColor" font-weight="700" font-size="20" text-anchor="middle">56.52</text>
+<circle cx="450" cy="203.47" r="6" class="a" fill="currentColor"/>
+<text x="450" y="189.47" class="ink" fill="currentColor" font-weight="700" font-size="20" text-anchor="middle">57.20</text>
+<circle cx="612" cy="179.74" r="6" class="a" fill="currentColor"/>
+<text x="612" y="165.74" class="ink" fill="currentColor" font-weight="700" font-size="20" text-anchor="middle">60.11</text>
+<circle cx="811" cy="160.07" r="6" class="a" fill="currentColor"/>
+<text x="811" y="146.07" class="ink" fill="currentColor" font-weight="700" font-size="20" text-anchor="middle">62.53</text>
+<circle cx="957" cy="147.92" r="6" class="a" fill="currentColor"/>
+<text x="957" y="133.92" class="ink" fill="currentColor" font-weight="700" font-size="20" text-anchor="middle">64.03</text>
+<text x="28" y="316" class="cost" fill="currentColor" font-weight="650" font-size="18" text-anchor="start">Cost in CNY · 17 tasks</text>
+<path d="M72 460L1027 460" class="rule" fill="none" stroke-width="1.25"/>
+<text x="56" y="465" class="muted" fill="currentColor" font-weight="500" font-size="16" text-anchor="end">8</text>
+<path d="M72 419.33L1027 419.33" class="rule" fill="none" stroke-width="1.25"/>
+<text x="56" y="424.33" class="muted" fill="currentColor" font-weight="500" font-size="16" text-anchor="end">12</text>
+<path d="M72 378.67L1027 378.67" class="rule" fill="none" stroke-width="1.25"/>
+<text x="56" y="383.67" class="muted" fill="currentColor" font-weight="500" font-size="16" text-anchor="end">16</text>
+<path d="M72 338L1027 338" class="rule" fill="none" stroke-width="1.25"/>
+<text x="56" y="343" class="muted" fill="currentColor" font-weight="500" font-size="16" text-anchor="end">20</text>
+<polyline points="130,422.93 286,413.94 450,427.94 612,414.66" class="cost" stroke="currentColor" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="811,415.41 957,362.6" class="cost" stroke="currentColor" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="130" cy="422.93" r="6" class="cost" fill="currentColor"/>
+<text x="130" y="408.93" class="ink" fill="currentColor" font-weight="700" font-size="20" text-anchor="middle">11.65</text>
+<circle cx="286" cy="413.94" r="6" class="cost" fill="currentColor"/>
+<text x="286" y="399.94" class="ink" fill="currentColor" font-weight="700" font-size="20" text-anchor="middle">12.53</text>
+<circle cx="450" cy="427.94" r="6" class="cost" fill="currentColor"/>
+<text x="450" y="413.94" class="ink" fill="currentColor" font-weight="700" font-size="20" text-anchor="middle">11.15</text>
+<circle cx="612" cy="414.66" r="6" class="cost" fill="currentColor"/>
+<text x="612" y="400.66" class="ink" fill="currentColor" font-weight="700" font-size="20" text-anchor="middle">12.46</text>
+<circle cx="811" cy="415.41" r="6" class="cost" fill="currentColor"/>
+<text x="811" y="444.41" class="ink" fill="currentColor" font-weight="700" font-size="20" text-anchor="middle">12.39</text>
+<circle cx="957" cy="362.6" r="6" class="cost" fill="currentColor"/>
+<text x="957" y="348.6" class="ink" fill="currentColor" font-weight="700" font-size="20" text-anchor="middle">17.58</text>
+<text x="130" y="493" class="ink" fill="currentColor" font-weight="700" font-size="20" text-anchor="middle">A</text>
+<text x="130" y="519" class="muted" fill="currentColor" font-weight="550" font-size="17" text-anchor="middle">Baseline</text>
+<text x="286" y="493" class="ink" fill="currentColor" font-weight="700" font-size="20" text-anchor="middle">B</text>
+<text x="286" y="519" class="muted" fill="currentColor" font-weight="550" font-size="17" text-anchor="middle">Fewer status tools</text>
+<text x="450" y="493" class="ink" fill="currentColor" font-weight="700" font-size="20" text-anchor="middle">C</text>
+<text x="450" y="519" class="muted" fill="currentColor" font-weight="550" font-size="17" text-anchor="middle">On-demand vision</text>
+<text x="612" y="493" class="ink" fill="currentColor" font-weight="700" font-size="20" text-anchor="middle">D1</text>
+<text x="612" y="519" class="muted" fill="currentColor" font-weight="550" font-size="17" text-anchor="middle">Batched code</text>
+<text x="811" y="493" class="ink" fill="currentColor" font-weight="700" font-size="20" text-anchor="middle">D2</text>
+<text x="811" y="519" class="muted" fill="currentColor" font-weight="550" font-size="17" text-anchor="middle">Fresh D run</text>
+<text x="957" y="493" class="ink" fill="currentColor" font-weight="700" font-size="20" text-anchor="middle">M</text>
+<text x="957" y="519" class="muted" fill="currentColor" font-weight="550" font-size="17" text-anchor="middle">Blind selection</text>
+<rect class="border" x="0.75" y="0.75" rx="14" width="1058.5" height="546.5" fill="none" stroke-width="1.5"/>
+</svg>

@@ -6,9 +6,10 @@ December 11–13, 2026 · [Upstream revision f4ea69d](https://github.com/wxj630/
 
 **Does a second solution help?** The full-history solver D2 scored **62.53**. Adding an independent candidate and a blind choice (M) scored **64.03** and cost **41.94%** more. The entire gain came from MCM 2025 C, the Olympic medals problem. The other 16 scores stayed the same. We kept D as the single-solver baseline.
 
-![Mean score and total cost over 17 tasks. OpenCode costs CNY 5.60 at 60.16 points, D2 costs 12.39 at 62.53, and M costs 17.58 at 64.03.](score-cost.svg)
-
-Each point represents one DeepSeek Flash High configuration over the same tasks. The vertical axis is zoomed to 52–66. The separate Astra run is priced in USD.
+<picture>
+  <source media="(max-width: 680px)" srcset="comparison.small.svg">
+  <img src="comparison.svg" alt="Scores on the same 17 tasks. M 64.03, Claude Code 62.54, Codex Astra 59.20, OpenCode Flash 57.44, Codex GPT-5.5 57.38, OpenCode Flash Max 50.94." width="100%">
+</picture>
 
 ## Our best run against published results
 
@@ -21,6 +22,11 @@ Each point represents one DeepSeek Flash High configuration over the same tasks.
 | OpenCode + DeepSeek V4.1 Flash | 57.4423 | +6.5836 | 6/5/6 | +1.88 to +8.12 |
 | Codex + GPT-5.5 xhigh | 57.3794 | +6.6465 | 7/5/5 | +1.95 to +9.28 |
 | OpenCode + DeepSeek V4.1 Flash (max) | 50.9357 | +13.0901 | 8/5/4 | +8.79 to +14.51 |
+
+<picture>
+  <source media="(max-width: 680px)" srcset="task-scores.small.svg">
+  <img src="task-scores.svg" alt="M versus Claude Code on 17 tasks. Five wins, six ties and six losses. M scored 57.05 points less on lamprey and 81.82 more on tennis." width="100%">
+</picture>
 
 M finished **1.49 points above Claude Code + Fable 5.1**, the highest published baseline on this subset. M gained 81.82 points on the tennis task. Omitting that task would reverse the mean difference to −3.53 points. Each task has equal weight. We round per-task differences to 0.01 points to count wins, ties and losses.
 
@@ -73,7 +79,16 @@ Scores average all 17 tasks on a 0–100 scale. The remaining columns give total
 
 </details>
 
+![Mean score and total cost over 17 tasks. OpenCode costs CNY 5.60 at 60.16 points, D2 costs 12.39 at 62.53, and M costs 17.58 at 64.03.](score-cost.svg)
+
+Each point represents one DeepSeek Flash High configuration over the same tasks. The vertical axis is zoomed to 52–66. The separate Astra run is priced in USD.
+
 ## What changed
+
+<picture>
+  <source media="(max-width: 680px)" srcset="experiments.small.svg">
+  <img src="experiments.svg" alt="Mean Multi-O increased from 53.96 in A to 60.11 in D1. In a new run D2 scored 62.53 for CNY 12.39 and M scored 64.03 for CNY 17.58." width="100%">
+</picture>
 
 ### One solver and an independent review
 
@@ -143,7 +158,10 @@ Run from the repository root with Python 3.9+ and the standard library.
 
 ```bash
 python3 docs/tb-mathmodel/check.py
+python3 docs/tb-mathmodel/render.py --check
 ```
+
+The second command verifies the 12 line charts for both languages and screen sizes. Omit `--check` to regenerate them using the two CSVs.
 
 The [checker](check.py) reads only [results.csv](results.csv) and [published.csv](published.csv). It validates the 17 × 13 grid, no-handoff reuse, candidate fallback, token sums and costs, then selects the highest local mean and checks the published task IDs. It prints the local summary, paired differences and comparisons with the published runs. It makes no API calls. This release supports checking the reported aggregates. Regrading submissions or deduplicating shared requests would require the original private artifacts.
 

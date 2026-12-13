@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="436" height="586" viewBox="0 0 436 586" role="img" aria-labelledby="t d">
+<title id="t">TB-MathModel on 17 matched tasks</title>
+<desc id="d">Task scores for eight CUMCM and nine MCM problems. M has the highest observed mean.</desc>
+<style>svg{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,'PingFang SC','Microsoft YaHei',sans-serif;font-variant-numeric:tabular-nums}
+.bg{fill:#fff}.border{stroke:#d6dee7}.rule{stroke:#dfe5ec}.mid{stroke:#e7ecf0}
+.band{fill:#e7f7f2}.wash{fill:#f5f8fb}.ink{color:#16283d}.muted{color:#51657b}
+.a{color:#00755d}.b{color:#6358bb}.other{color:#667f98}.cost{color:#a04b14}
+@media(prefers-color-scheme:dark){
+.bg{fill:#0d1117}.border{stroke:#313e4c}.rule{stroke:#2c3743}.mid{stroke:#263340}
+.band{fill:#123830}.wash{fill:#151e29}.ink{color:#eef4fb}.muted{color:#adbed1}
+.a{color:#51d9b6}.b{color:#b7afff}.other{color:#8fa8c2}.cost{color:#ffb67c}
+}</style>
+<rect class="bg" fill="currentColor" x="0" y="0" width="436" height="586" rx="14"/>
+<text x="16" y="26" class="muted" fill="currentColor" font-weight="600" font-size="16" text-anchor="start">Harness and model</text>
+<text x="318" y="26" class="muted" fill="currentColor" font-weight="600" font-size="16" text-anchor="end">Mean</text>
+<text x="416" y="26" class="muted" fill="currentColor" font-weight="600" font-size="16" text-anchor="end">M’s lead</text>
+<rect class="band" fill="currentColor" x="1" y="40" width="434" height="84" rx="0"/>
+<rect class="a" fill="currentColor" x="1" y="40" width="5" height="84" rx="0"/>
+<path d="M17 40L419 40" class="rule" fill="none" stroke-width="1.25"/>
+<text x="16" y="62" class="a" fill="currentColor" font-weight="700" font-size="16" text-anchor="start">Open Math Model Agent · M</text>
+<text x="16" y="82" class="muted" fill="currentColor" font-weight="500" font-size="15" text-anchor="start">DeepSeek Flash High</text>
+<text x="318" y="73" class="a" fill="currentColor" font-weight="700" font-size="24" text-anchor="end">64.03</text>
+<text x="416" y="73" class="muted" fill="currentColor" font-weight="600" font-size="18" text-anchor="end">—</text>
+<path d="M18 103.5L191 103.5" class="border" fill="none" stroke-width="1.25" stroke-dasharray="3 4"/>
+<polyline points="18,97.26 42.71,102.07 67.43,100.2 92.14,95.82 116.86,92 141.57,100.23 166.29,96.48 191,97.71" class="a" stroke="currentColor" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="18" cy="97.26" r="3.0" class="a" fill="currentColor"/>
+<circle cx="42.71" cy="102.07" r="3.0" class="a" fill="currentColor"/>
+<circle cx="67.43" cy="100.2" r="3.0" class="a" fill="currentColor"/>
+<circle cx="92.14" cy="95.82" r="3.0" class="a" fill="currentColor"/>
+<circle cx="116.86" cy="92" r="3.0" class="a" fill="currentColor"/>
+<circle cx="141.57" cy="100.23" r="3.0" class="a" fill="currentColor"/>
+<circle cx="166.29" cy="96.48" r="3.0" class="a" fill="currentColor"/>
+<circle cx="191" cy="97.71" r="3.0" class="a" fill="currentColor"/>
+<path d="M220 103.5L416 103.5" class="border" fill="none" stroke-width="1.25" stroke-dasharray="3 4"/>
+<polyline points="220,107.92 244.5,105.08 269,102.46 293.5,105.12 318,92 342.5,94.09 367,112.38 391.5,105.14 416,98.68" class="a" stroke="currentColor" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="220" cy="107.92" r="3.0" class="a" fill="currentColor"/>
+<circle cx="244.5" cy="105.08" r="3.0" class="a" fill="currentColor"/>
+<circle cx="269" cy="102.46" r="3.0" class="a" fill="currentColor"/>
+<circle cx="293.5" cy="105.12" r="3.0" class="a" fill="currentColor"/>
+<circle cx="318" cy="92" r="3.0" class="a" fill="currentColor"/>
+<circle cx="342.5" cy="94.09" r="3.0" class="a" fill="currentColor"/>
+<circle cx="367" cy="112.38" r="3.0" class="a" fill="currentColor"/>
+<circle cx="391.5" cy="105.14" r="3.0" class="a" fill="currentColor"/>
+<circle cx="416" cy="98.68" r="3.0" class="a" fill="currentColor"/>
+<path d="M17 124L419 124" class="rule" fill="none" stroke-width="1.25"/>
+<text x="16" y="146" class="ink" fill="currentColor" font-weight="700" font-size="16" text-anchor="start">Claude Code</text>
+<text x="16" y="166" class="muted" fill="currentColor" font-weight="500" font-size="15" text-anchor="start">Fable 5.1</text>
+<text x="318" y="157" class="ink" fill="currentColor" font-weight="700" font-size="24" text-anchor="end">62.54</text>
+<text x="416" y="157" class="muted" fill="currentColor" font-weight="600" font-size="18" text-anchor="end">+1.49</text>
+<path d="M18 187.5L191 187.5" class="border" fill="none" stroke-width="1.25" stroke-dasharray="3 4"/>
+<polyline points="18,182.37 42.71,180.9 67.43,184.2 92.14,179.82 116.86,176 141.57,178.51 166.29,178.94 191,181.71" class="b" stroke="currentColor" fill="none" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="18" cy="182.37" r="2.5" class="b" fill="currentColor"/>
+<circle cx="42.71" cy="180.9" r="2.5" class="b" fill="currentColor"/>
+<circle cx="67.43" cy="184.2" r="2.5" class="b" fill="currentColor"/>
+<circle cx="92.14" cy="179.82" r="2.5" class="b" fill="currentColor"/>
+<circle cx="116.86" cy="176" r="2.5" class="b" fill="currentColor"/>
+<circle cx="141.57" cy="178.51" r="2.5" class="b" fill="currentColor"/>
+<circle cx="166.29" cy="178.94" r="2.5" class="b" fill="currentColor"/>
+<circle cx="191" cy="181.71" r="2.5" class="b" fill="currentColor"/>
+<path d="M220 187.5L416 187.5" class="border" fill="none" stroke-width="1.25" stroke-dasharray="3 4"/>
+<polyline points="220,196.16 244.5,188.55 269,187.62 293.5,176 318,176 342.5,196.91 367,196.05 391.5,189.14 416,189.58" class="b" stroke="currentColor" fill="none" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="220" cy="196.16" r="2.5" class="b" fill="currentColor"/>
+<circle cx="244.5" cy="188.55" r="2.5" class="b" fill="currentColor"/>
+<circle cx="269" cy="187.62" r="2.5" class="b" fill="currentColor"/>
+<circle cx="293.5" cy="176" r="2.5" class="b" fill="currentColor"/>
+<circle cx="318" cy="176" r="2.5" class="b" fill="currentColor"/>
+<circle cx="342.5" cy="196.91" r="2.5" class="b" fill="currentColor"/>
+<circle cx="367" cy="196.05" r="2.5" class="b" fill="currentColor"/>
+<circle cx="391.5" cy="189.14" r="2.5" class="b" fill="currentColor"/>
+<circle cx="416" cy="189.58" r="2.5" class="b" fill="currentColor"/>
+<path d="M17 208L419 208" class="rule" fill="none" stroke-width="1.25"/>
+<text x="16" y="230" class="ink" fill="currentColor" font-weight="700" font-size="16" text-anchor="start">Codex</text>
+<text x="16" y="250" class="muted" fill="currentColor" font-weight="500" font-size="15" text-anchor="start">GPT-6 Astra</text>
+<text x="318" y="241" class="ink" fill="currentColor" font-weight="700" font-size="24" text-anchor="end">59.20</text>
+<text x="416" y="241" class="muted" fill="currentColor" font-weight="600" font-size="18" text-anchor="end">+4.82</text>
+<path d="M18 271.5L191 271.5" class="border" fill="none" stroke-width="1.25" stroke-dasharray="3 4"/>
+<polyline points="18,263.38 42.71,260 67.43,268.2 92.14,263.82 116.86,260 141.57,262.56 166.29,263.29 191,277.49" class="other" stroke="currentColor" fill="none" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="18" cy="263.38" r="2.5" class="other" fill="currentColor"/>
+<circle cx="42.71" cy="260" r="2.5" class="other" fill="currentColor"/>
+<circle cx="67.43" cy="268.2" r="2.5" class="other" fill="currentColor"/>
+<circle cx="92.14" cy="263.82" r="2.5" class="other" fill="currentColor"/>
+<circle cx="116.86" cy="260" r="2.5" class="other" fill="currentColor"/>
+<circle cx="141.57" cy="262.56" r="2.5" class="other" fill="currentColor"/>
+<circle cx="166.29" cy="263.29" r="2.5" class="other" fill="currentColor"/>
+<circle cx="191" cy="277.49" r="2.5" class="other" fill="currentColor"/>
+<path d="M220 271.5L416 271.5" class="border" fill="none" stroke-width="1.25" stroke-dasharray="3 4"/>
+<polyline points="220,282.47 244.5,279.05 269,274.89 293.5,263.63 318,260 342.5,280.91 367,279.46 391.5,273.14 416,267.21" class="other" stroke="currentColor" fill="none" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="220" cy="282.47" r="2.5" class="other" fill="currentColor"/>
+<circle cx="244.5" cy="279.05" r="2.5" class="other" fill="currentColor"/>
+<circle cx="269" cy="274.89" r="2.5" class="other" fill="currentColor"/>
+<circle cx="293.5" cy="263.63" r="2.5" class="other" fill="currentColor"/>
+<circle cx="318" cy="260" r="2.5" class="other" fill="currentColor"/>
+<circle cx="342.5" cy="280.91" r="2.5" class="other" fill="currentColor"/>
+<circle cx="367" cy="279.46" r="2.5" class="other" fill="currentColor"/>
+<circle cx="391.5" cy="273.14" r="2.5" class="other" fill="currentColor"/>
+<circle cx="416" cy="267.21" r="2.5" class="other" fill="currentColor"/>
+<path d="M17 292L419 292" class="rule" fill="none" stroke-width="1.25"/>
+<text x="16" y="314" class="ink" fill="currentColor" font-weight="700" font-size="16" text-anchor="start">OpenCode</text>
+<text x="16" y="334" class="muted" fill="currentColor" font-weight="500" font-size="15" text-anchor="start">DeepSeek V4.1 Flash</text>
+<text x="318" y="325" class="ink" fill="currentColor" font-weight="700" font-size="24" text-anchor="end">57.44</text>
+<text x="416" y="325" class="muted" fill="currentColor" font-weight="600" font-size="18" text-anchor="end">+6.58</text>
+<path d="M18 355.5L191 355.5" class="border" fill="none" stroke-width="1.25" stroke-dasharray="3 4"/>
+<polyline points="18,348.56 42.71,353.36 67.43,352.2 92.14,347.82 116.86,346.93 141.57,352.32 166.29,348.89 191,349.43" class="other" stroke="currentColor" fill="none" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="18" cy="348.56" r="2.5" class="other" fill="currentColor"/>
+<circle cx="42.71" cy="353.36" r="2.5" class="other" fill="currentColor"/>
+<circle cx="67.43" cy="352.2" r="2.5" class="other" fill="currentColor"/>
+<circle cx="92.14" cy="347.82" r="2.5" class="other" fill="currentColor"/>
+<circle cx="116.86" cy="346.93" r="2.5" class="other" fill="currentColor"/>
+<circle cx="141.57" cy="352.32" r="2.5" class="other" fill="currentColor"/>
+<circle cx="166.29" cy="348.89" r="2.5" class="other" fill="currentColor"/>
+<circle cx="191" cy="349.43" r="2.5" class="other" fill="currentColor"/>
+<path d="M220 355.5L416 355.5" class="border" fill="none" stroke-width="1.25" stroke-dasharray="3 4"/>
+<polyline points="220,360.62 244.5,357.08 269,354.02 293.5,352.99 318,344 342.5,364.91 367,364.05 391.5,357.14 416,360.07" class="other" stroke="currentColor" fill="none" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="220" cy="360.62" r="2.5" class="other" fill="currentColor"/>
+<circle cx="244.5" cy="357.08" r="2.5" class="other" fill="currentColor"/>
+<circle cx="269" cy="354.02" r="2.5" class="other" fill="currentColor"/>
+<circle cx="293.5" cy="352.99" r="2.5" class="other" fill="currentColor"/>
+<circle cx="318" cy="344" r="2.5" class="other" fill="currentColor"/>
+<circle cx="342.5" cy="364.91" r="2.5" class="other" fill="currentColor"/>
+<circle cx="367" cy="364.05" r="2.5" class="other" fill="currentColor"/>
+<circle cx="391.5" cy="357.14" r="2.5" class="other" fill="currentColor"/>
+<circle cx="416" cy="360.07" r="2.5" class="other" fill="currentColor"/>
+<path d="M17 376L419 376" class="rule" fill="none" stroke-width="1.25"/>
+<text x="16" y="398" class="ink" fill="currentColor" font-weight="700" font-size="16" text-anchor="start">Codex</text>
+<text x="16" y="418" class="muted" fill="currentColor" font-weight="500" font-size="15" text-anchor="start">GPT-5.5 xhigh</text>
+<text x="318" y="409" class="ink" fill="currentColor" font-weight="700" font-size="24" text-anchor="end">57.38</text>
+<text x="416" y="409" class="muted" fill="currentColor" font-weight="600" font-size="18" text-anchor="end">+6.65</text>
+<path d="M18 439.5L191 439.5" class="border" fill="none" stroke-width="1.25" stroke-dasharray="3 4"/>
+<polyline points="18,432.49 42.71,429.91 67.43,436.2 92.14,431.82 116.86,430.93 141.57,428.07 166.29,432.53 191,444.17" class="other" stroke="currentColor" fill="none" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="18" cy="432.49" r="2.5" class="other" fill="currentColor"/>
+<circle cx="42.71" cy="429.91" r="2.5" class="other" fill="currentColor"/>
+<circle cx="67.43" cy="436.2" r="2.5" class="other" fill="currentColor"/>
+<circle cx="92.14" cy="431.82" r="2.5" class="other" fill="currentColor"/>
+<circle cx="116.86" cy="430.93" r="2.5" class="other" fill="currentColor"/>
+<circle cx="141.57" cy="428.07" r="2.5" class="other" fill="currentColor"/>
+<circle cx="166.29" cy="432.53" r="2.5" class="other" fill="currentColor"/>
+<circle cx="191" cy="444.17" r="2.5" class="other" fill="currentColor"/>
+<path d="M220 439.5L416 439.5" class="border" fill="none" stroke-width="1.25" stroke-dasharray="3 4"/>
+<polyline points="220,444.62 244.5,441.08 269,441.58 293.5,448.53 318,428 342.5,448.91 367,448.03 391.5,441.14 416,434.63" class="other" stroke="currentColor" fill="none" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="220" cy="444.62" r="2.5" class="other" fill="currentColor"/>
+<circle cx="244.5" cy="441.08" r="2.5" class="other" fill="currentColor"/>
+<circle cx="269" cy="441.58" r="2.5" class="other" fill="currentColor"/>
+<circle cx="293.5" cy="448.53" r="2.5" class="other" fill="currentColor"/>
+<circle cx="318" cy="428" r="2.5" class="other" fill="currentColor"/>
+<circle cx="342.5" cy="448.91" r="2.5" class="other" fill="currentColor"/>
+<circle cx="367" cy="448.03" r="2.5" class="other" fill="currentColor"/>
+<circle cx="391.5" cy="441.14" r="2.5" class="other" fill="currentColor"/>
+<circle cx="416" cy="434.63" r="2.5" class="other" fill="currentColor"/>
+<path d="M17 460L419 460" class="rule" fill="none" stroke-width="1.25"/>
+<text x="16" y="482" class="ink" fill="currentColor" font-weight="700" font-size="16" text-anchor="start">OpenCode</text>
+<text x="16" y="502" class="muted" fill="currentColor" font-weight="500" font-size="15" text-anchor="start">DeepSeek V4.1 Flash (max)</text>
+<text x="318" y="493" class="ink" fill="currentColor" font-weight="700" font-size="24" text-anchor="end">50.94</text>
+<text x="416" y="493" class="muted" fill="currentColor" font-weight="600" font-size="18" text-anchor="end">+13.09</text>
+<path d="M18 523.5L191 523.5" class="border" fill="none" stroke-width="1.25" stroke-dasharray="3 4"/>
+<polyline points="18,516.23 42.71,519.87 67.43,520.2 92.14,515.82 116.86,514.93 141.57,535 166.29,514.72 191,524.84" class="other" stroke="currentColor" fill="none" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="18" cy="516.23" r="2.5" class="other" fill="currentColor"/>
+<circle cx="42.71" cy="519.87" r="2.5" class="other" fill="currentColor"/>
+<circle cx="67.43" cy="520.2" r="2.5" class="other" fill="currentColor"/>
+<circle cx="92.14" cy="515.82" r="2.5" class="other" fill="currentColor"/>
+<circle cx="116.86" cy="514.93" r="2.5" class="other" fill="currentColor"/>
+<circle cx="141.57" cy="535" r="2.5" class="other" fill="currentColor"/>
+<circle cx="166.29" cy="514.72" r="2.5" class="other" fill="currentColor"/>
+<circle cx="191" cy="524.84" r="2.5" class="other" fill="currentColor"/>
+<path d="M220 523.5L416 523.5" class="border" fill="none" stroke-width="1.25" stroke-dasharray="3 4"/>
+<polyline points="220,527.92 244.5,525.08 269,528 293.5,531.7 318,512 342.5,532.91 367,531.05 391.5,525.14 416,520.42" class="other" stroke="currentColor" fill="none" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="220" cy="527.92" r="2.5" class="other" fill="currentColor"/>
+<circle cx="244.5" cy="525.08" r="2.5" class="other" fill="currentColor"/>
+<circle cx="269" cy="528" r="2.5" class="other" fill="currentColor"/>
+<circle cx="293.5" cy="531.7" r="2.5" class="other" fill="currentColor"/>
+<circle cx="318" cy="512" r="2.5" class="other" fill="currentColor"/>
+<circle cx="342.5" cy="532.91" r="2.5" class="other" fill="currentColor"/>
+<circle cx="367" cy="531.05" r="2.5" class="other" fill="currentColor"/>
+<circle cx="391.5" cy="525.14" r="2.5" class="other" fill="currentColor"/>
+<circle cx="416" cy="520.42" r="2.5" class="other" fill="currentColor"/>
+<path d="M17 544L419 544" class="rule" fill="none" stroke-width="1.25"/>
+<text x="16" y="571" class="muted" fill="currentColor" font-weight="500" font-size="13" text-anchor="start">0–100 per task · 8 CUMCM (left), 9 MCM (right)</text>
+<rect class="border" x="0.75" y="0.75" rx="14" width="434.5" height="584.5" fill="none" stroke-width="1.5"/>
+</svg>

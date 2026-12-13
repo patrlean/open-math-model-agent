@@ -6,9 +6,10 @@
 
 **多做一份独立解，能提高多少分？** 保留完整历史的 D2 均分 **62.53**。增加独立建模和盲选后，M 得到 **64.03** 分，费用增加 **41.94%**。全部增益来自 MCM 2025 C 奥运奖牌题，其余 16 题得分相同。我们保留 D 作为单主解基线。
 
-![17 题均分与总费用。OpenCode 约 5.60 元、60.16 分，D2 约 12.39 元、62.53 分，M 约 17.58 元、64.03 分。](score-cost.svg)
-
-每个点代表一种 DeepSeek Flash High 配置。纵轴放大到 52 至 66 分。Astra 单独以美元计费，列在下表。
+<picture>
+  <source media="(max-width: 680px)" srcset="comparison.zh-CN.small.svg">
+  <img src="comparison.zh-CN.svg" alt="相同 17 题的逐题折线与均分。M 64.03，Claude Code 62.54，Codex Astra 59.20，OpenCode Flash 57.44，Codex GPT-5.5 57.38，OpenCode Flash Max 50.94。" width="100%">
+</picture>
 
 ## 最佳方案 M 与公开结果的同题比较
 
@@ -21,6 +22,11 @@
 | OpenCode + DeepSeek V4.1 Flash | 57.4423 | +6.5836 | 6/5/6 | +1.88 至 +8.12 |
 | Codex + GPT-5.5 xhigh | 57.3794 | +6.6465 | 7/5/5 | +1.95 至 +9.28 |
 | OpenCode + DeepSeek V4.1 Flash (max) | 50.9357 | +13.0901 | 8/5/4 | +8.79 至 +14.51 |
+
+<picture>
+  <source media="(max-width: 680px)" srcset="task-scores.zh-CN.small.svg">
+  <img src="task-scores.zh-CN.svg" alt="17 题分数对比。M 对 Claude Code 为 5 胜、6 平、6 负。七鳃鳗题低 57.05 分，网球题高 81.82 分。" width="100%">
+</picture>
 
 对得分最高的公开对照 Claude Code + Fable 5.1，M 均分高 **1.49 分**。M 在网球题上高 81.82 分，去掉这题后均分差变为 −3.53 分。单题对均值的影响较大。评分时逐题等权，胜平负按分差四舍五入至 0.01 分判断。
 
@@ -73,7 +79,16 @@ Multi-O 分数取 17 题的等权均值，满分 100。其余各列是单组跑�
 
 </details>
 
+![17 题均分与总费用。OpenCode 约 5.60 元、60.16 分，D2 约 12.39 元、62.53 分，M 约 17.58 元、64.03 分。](score-cost.svg)
+
+每个点代表一种 DeepSeek Flash High 配置。纵轴放大到 52 至 66 分。Astra 单独以美元计费，列在下表。
+
 ## 各组改动
+
+<picture>
+  <source media="(max-width: 680px)" srcset="experiments.zh-CN.small.svg">
+  <img src="experiments.zh-CN.svg" alt="A 到 D1 的均分从 53.96 提升到 60.11。同轮 D2 与 M 分别为 62.53 和 64.03 分，费用分别为 12.39 和 17.58 元。" width="100%">
+</picture>
 
 ### 单主解和独立复核
 
@@ -143,7 +158,10 @@ A 有 1,024 轮主模型请求涉及代码或文件读取。OpenCode 有 684 轮
 
 ```bash
 python3 docs/tb-mathmodel/check.py
+python3 docs/tb-mathmodel/render.py --check
 ```
+
+第二条命令核对中英文、桌面和手机的 12 张折线图。去掉 `--check` 可从两份 CSV 重新生成这些图。
 
 [核算脚本](check.py) 只读取[本地逐题数据](results.csv)和[公开逐题分数](published.csv)，检查 17 × 13 条记录是否齐全、未交接时是否复用同一结果、候选缺失时是否保留主解，以及 token 和费用是否一致，然后选出本地最高均分，核对各组题号，输出本地汇总、配对分差和公开对照三张表。运行无需密钥，不调用模型。重新评判原提交或核对跨组请求去重需要未公开的原始材料。
 

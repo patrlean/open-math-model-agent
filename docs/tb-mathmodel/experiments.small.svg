@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="436" height="516" viewBox="0 0 436 516" role="img" aria-labelledby="t d">
+<title id="t">Score and cost by experiment</title>
+<desc id="d">A to D1 shows successive changes. D2 and M compare full history with blind selection in a new run.</desc>
+<style>svg{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,'PingFang SC','Microsoft YaHei',sans-serif;font-variant-numeric:tabular-nums}
+.bg{fill:#fff}.border{stroke:#d6dee7}.rule{stroke:#dfe5ec}.mid{stroke:#e7ecf0}
+.band{fill:#e7f7f2}.wash{fill:#f5f8fb}.ink{color:#16283d}.muted{color:#51657b}
+.a{color:#00755d}.b{color:#6358bb}.other{color:#667f98}.cost{color:#a04b14}
+@media(prefers-color-scheme:dark){
+.bg{fill:#0d1117}.border{stroke:#313e4c}.rule{stroke:#2c3743}.mid{stroke:#263340}
+.band{fill:#123830}.wash{fill:#151e29}.ink{color:#eef4fb}.muted{color:#adbed1}
+.a{color:#51d9b6}.b{color:#b7afff}.other{color:#8fa8c2}.cost{color:#ffb67c}
+}</style>
+<rect class="bg" fill="currentColor" x="0" y="0" width="436" height="516" rx="14"/>
+<text x="17" y="34" class="ink" fill="currentColor" font-weight="700" font-size="21" text-anchor="start">Score and cost by experiment</text>
+<rect class="band" fill="currentColor" x="283.5" y="59" width="135.5" height="410" rx="10"/>
+<text x="153.5" y="82" class="muted" fill="currentColor" font-weight="650" font-size="15" text-anchor="middle">Successive changes</text>
+<text x="357.5" y="82" class="a" fill="currentColor" font-weight="650" font-size="15" text-anchor="middle">Paired run</text>
+<path d="M282.5 62L282.5 469" class="border" fill="none" stroke-width="1.25" stroke-dasharray="4 5"/>
+<text x="17" y="107" class="a" fill="currentColor" font-weight="650" font-size="15" text-anchor="start">Score</text>
+<path d="M41 249L414 249" class="rule" fill="none" stroke-width="1.25"/>
+<text x="32" y="254" class="muted" fill="currentColor" font-weight="500" font-size="13" text-anchor="end">50</text>
+<path d="M41 209.33L414 209.33" class="rule" fill="none" stroke-width="1.25"/>
+<text x="32" y="214.33" class="muted" fill="currentColor" font-weight="500" font-size="13" text-anchor="end">55</text>
+<path d="M41 169.67L414 169.67" class="rule" fill="none" stroke-width="1.25"/>
+<text x="32" y="174.67" class="muted" fill="currentColor" font-weight="500" font-size="13" text-anchor="end">60</text>
+<path d="M41 130L414 130" class="rule" fill="none" stroke-width="1.25"/>
+<text x="32" y="135" class="muted" fill="currentColor" font-weight="500" font-size="13" text-anchor="end">65</text>
+<polyline points="68,217.57 125,197.25 182,191.91 239,168.77" class="a" stroke="currentColor" fill="none" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="326,149.58 389,137.73" class="a" stroke="currentColor" fill="none" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="68" cy="217.57" r="4.7" class="a" fill="currentColor"/>
+<text x="68" y="206.57" class="ink" fill="currentColor" font-weight="700" font-size="14" text-anchor="middle">53.96</text>
+<circle cx="125" cy="197.25" r="4.7" class="a" fill="currentColor"/>
+<text x="125" y="186.25" class="ink" fill="currentColor" font-weight="700" font-size="14" text-anchor="middle">56.52</text>
+<circle cx="182" cy="191.91" r="4.7" class="a" fill="currentColor"/>
+<text x="182" y="180.91" class="ink" fill="currentColor" font-weight="700" font-size="14" text-anchor="middle">57.20</text>
+<circle cx="239" cy="168.77" r="4.7" class="a" fill="currentColor"/>
+<text x="239" y="157.77" class="ink" fill="currentColor" font-weight="700" font-size="14" text-anchor="middle">60.11</text>
+<circle cx="326" cy="149.58" r="4.7" class="a" fill="currentColor"/>
+<text x="326" y="138.58" class="ink" fill="currentColor" font-weight="700" font-size="14" text-anchor="middle">62.53</text>
+<circle cx="389" cy="137.73" r="4.7" class="a" fill="currentColor"/>
+<text x="389" y="126.73" class="ink" fill="currentColor" font-weight="700" font-size="14" text-anchor="middle">64.03</text>
+<text x="17" y="291" class="cost" fill="currentColor" font-weight="650" font-size="15" text-anchor="start">CNY</text>
+<path d="M41 433L414 433" class="rule" fill="none" stroke-width="1.25"/>
+<text x="32" y="438" class="muted" fill="currentColor" font-weight="500" font-size="13" text-anchor="end">8</text>
+<path d="M41 393.33L414 393.33" class="rule" fill="none" stroke-width="1.25"/>
+<text x="32" y="398.33" class="muted" fill="currentColor" font-weight="500" font-size="13" text-anchor="end">12</text>
+<path d="M41 353.67L414 353.67" class="rule" fill="none" stroke-width="1.25"/>
+<text x="32" y="358.67" class="muted" fill="currentColor" font-weight="500" font-size="13" text-anchor="end">16</text>
+<path d="M41 314L414 314" class="rule" fill="none" stroke-width="1.25"/>
+<text x="32" y="319" class="muted" fill="currentColor" font-weight="500" font-size="13" text-anchor="end">20</text>
+<polyline points="68,396.84 125,388.08 182,401.73 239,388.77" class="cost" stroke="currentColor" fill="none" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="326,389.51 389,338" class="cost" stroke="currentColor" fill="none" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="68" cy="396.84" r="4.7" class="cost" fill="currentColor"/>
+<text x="68" y="385.84" class="ink" fill="currentColor" font-weight="700" font-size="14" text-anchor="middle">11.65</text>
+<circle cx="125" cy="388.08" r="4.7" class="cost" fill="currentColor"/>
+<text x="125" y="377.08" class="ink" fill="currentColor" font-weight="700" font-size="14" text-anchor="middle">12.53</text>
+<circle cx="182" cy="401.73" r="4.7" class="cost" fill="currentColor"/>
+<text x="182" y="390.73" class="ink" fill="currentColor" font-weight="700" font-size="14" text-anchor="middle">11.15</text>
+<circle cx="239" cy="388.77" r="4.7" class="cost" fill="currentColor"/>
+<text x="239" y="377.77" class="ink" fill="currentColor" font-weight="700" font-size="14" text-anchor="middle">12.46</text>
+<circle cx="326" cy="389.51" r="4.7" class="cost" fill="currentColor"/>
+<text x="326" y="411.51" class="ink" fill="currentColor" font-weight="700" font-size="14" text-anchor="middle">12.39</text>
+<circle cx="389" cy="338" r="4.7" class="cost" fill="currentColor"/>
+<text x="389" y="327" class="ink" fill="currentColor" font-weight="700" font-size="14" text-anchor="middle">17.58</text>
+<text x="68" y="462" class="ink" fill="currentColor" font-weight="700" font-size="16" text-anchor="middle">A</text>
+<text x="125" y="462" class="ink" fill="currentColor" font-weight="700" font-size="16" text-anchor="middle">B</text>
+<text x="182" y="462" class="ink" fill="currentColor" font-weight="700" font-size="16" text-anchor="middle">C</text>
+<text x="239" y="462" class="ink" fill="currentColor" font-weight="700" font-size="16" text-anchor="middle">D1</text>
+<text x="326" y="462" class="ink" fill="currentColor" font-weight="700" font-size="16" text-anchor="middle">D2</text>
+<text x="389" y="462" class="ink" fill="currentColor" font-weight="700" font-size="16" text-anchor="middle">M</text>
+<text x="218" y="496" class="muted" fill="currentColor" font-weight="500" font-size="13" text-anchor="middle">D1 and D2 repeat the same setup in separate runs.</text>
+<rect class="border" x="0.75" y="0.75" rx="14" width="434.5" height="514.5" fill="none" stroke-width="1.5"/>
+</svg>
