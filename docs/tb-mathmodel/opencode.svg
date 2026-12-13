@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="493" viewBox="0 0 1060 493" role="img" aria-labelledby="t d">
+<title id="t">OpenCode on the same 17 tasks</title>
+<desc id="d">Our OpenCode 1.19.6 rerun versus the OpenCode result from TB-MathModel. 7 wins · 7 ties · 3 losses</desc>
+<style>svg{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,'PingFang SC','Microsoft YaHei',sans-serif;font-variant-numeric:tabular-nums}
+.bg{fill:#fff}.border{stroke:#d6dee7}.rule{stroke:#dfe5ec}.mid{stroke:#e7ecf0}
+.band{fill:#e7f7f2}.wash{fill:#f5f8fb}.ink{color:#16283d}.muted{color:#51657b}
+.a{color:#00755d}.b{color:#6358bb}.other{color:#667f98}.cost{color:#a04b14}
+@media(prefers-color-scheme:dark){
+.bg{fill:#0d1117}.border{stroke:#313e4c}.rule{stroke:#2c3743}.mid{stroke:#263340}
+.band{fill:#123830}.wash{fill:#151e29}.ink{color:#eef4fb}.muted{color:#adbed1}
+.a{color:#51d9b6}.b{color:#b7afff}.other{color:#8fa8c2}.cost{color:#ffb67c}
+}</style>
+<rect class="bg" fill="currentColor" x="0" y="0" width="1060" height="493" rx="14"/>
+<text x="28" y="42" class="ink" fill="currentColor" font-weight="700" font-size="27" text-anchor="start">OpenCode on the same 17 tasks</text>
+<text x="1032" y="41" class="muted" fill="currentColor" font-weight="600" font-size="20" text-anchor="end">7 wins · 7 ties · 3 losses</text>
+<polyline points="28,81 59,81" class="a" stroke="currentColor" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="43" cy="81" r="5.0" class="a" fill="currentColor"/>
+<text x="68" y="87" class="ink" fill="currentColor" font-weight="600" font-size="18" text-anchor="start">OpenCode 1.19.6 · DeepSeek Flash High · 60.16</text>
+<text x="68" y="110" class="a" fill="currentColor" font-weight="600" font-size="16" text-anchor="start">Our run</text>
+<polyline points="538,81 569,81" class="b" stroke="currentColor" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<rect x="548" y="76" width="10.0" height="10.0" rx="1" transform="rotate(45 553 81)" class="bg b" stroke="currentColor" stroke-width="2.5"/>
+<text x="578" y="87" class="ink" fill="currentColor" font-weight="600" font-size="18" text-anchor="start">OpenCode · DeepSeek V4.1 Flash · 57.44</text>
+<text x="578" y="110" class="b" fill="currentColor" font-weight="600" font-size="16" text-anchor="start">TB-MathModel</text>
+<g transform="translate(0,24)">
+<text x="76" y="126" class="muted" fill="currentColor" font-weight="650" font-size="19" text-anchor="start">CUMCM</text>
+<path d="M71 351L489 351" class="border" fill="none" stroke-width="1.25"/>
+<text x="64" y="356" class="muted" fill="currentColor" font-weight="500" font-size="16" text-anchor="end">0</text>
+<path d="M71 300.25L489 300.25" class="rule" fill="none" stroke-width="1.25"/>
+<text x="64" y="305.25" class="muted" fill="currentColor" font-weight="500" font-size="16" text-anchor="end">25</text>
+<path d="M71 249.5L489 249.5" class="rule" fill="none" stroke-width="1.25"/>
+<text x="64" y="254.5" class="muted" fill="currentColor" font-weight="500" font-size="16" text-anchor="end">50</text>
+<path d="M71 198.75L489 198.75" class="rule" fill="none" stroke-width="1.25"/>
+<text x="64" y="203.75" class="muted" fill="currentColor" font-weight="500" font-size="16" text-anchor="end">75</text>
+<path d="M71 148L489 148" class="rule" fill="none" stroke-width="1.25"/>
+<text x="64" y="153" class="muted" fill="currentColor" font-weight="500" font-size="16" text-anchor="end">100</text>
+<text x="76" y="377" class="muted" fill="currentColor" font-weight="500" font-size="17" text-anchor="middle">23A</text>
+<text x="134.29" y="377" class="muted" fill="currentColor" font-weight="500" font-size="17" text-anchor="middle">23B</text>
+<text x="192.57" y="377" class="muted" fill="currentColor" font-weight="500" font-size="17" text-anchor="middle">23C</text>
+<text x="250.86" y="377" class="muted" fill="currentColor" font-weight="500" font-size="17" text-anchor="middle">24A</text>
+<text x="309.14" y="377" class="muted" fill="currentColor" font-weight="500" font-size="17" text-anchor="middle">24B</text>
+<text x="367.43" y="377" class="muted" fill="currentColor" font-weight="500" font-size="17" text-anchor="middle">24C</text>
+<text x="425.71" y="377" class="muted" fill="currentColor" font-weight="500" font-size="17" text-anchor="middle">25B</text>
+<text x="484" y="377" class="muted" fill="currentColor" font-weight="500" font-size="17" text-anchor="middle">25C</text>
+<polyline points="76,188.22 134.29,230.6 192.57,220.37 250.86,181.75 309.14,173.9 367.43,221.48 425.71,191.14 484,195.91" class="b" stroke="currentColor" fill="none" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 6"/>
+<polyline points="76,180.14 134.29,211.05 192.57,220.37 250.86,181.75 309.14,173.9 367.43,174.97 425.71,180.85 484,198.39" class="a" stroke="currentColor" fill="none" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="69.8" y="182.02" width="12.4" height="12.4" rx="1" transform="rotate(45 76 188.22)" class="bg b" stroke="currentColor" stroke-width="2.5"/>
+<rect x="128.09" y="224.4" width="12.4" height="12.4" rx="1" transform="rotate(45 134.29 230.6)" class="bg b" stroke="currentColor" stroke-width="2.5"/>
+<rect x="186.37" y="214.17" width="12.4" height="12.4" rx="1" transform="rotate(45 192.57 220.37)" class="bg b" stroke="currentColor" stroke-width="2.5"/>
+<rect x="244.66" y="175.55" width="12.4" height="12.4" rx="1" transform="rotate(45 250.86 181.75)" class="bg b" stroke="currentColor" stroke-width="2.5"/>
+<rect x="302.94" y="167.7" width="12.4" height="12.4" rx="1" transform="rotate(45 309.14 173.9)" class="bg b" stroke="currentColor" stroke-width="2.5"/>
+<rect x="361.23" y="215.28" width="12.4" height="12.4" rx="1" transform="rotate(45 367.43 221.48)" class="bg b" stroke="currentColor" stroke-width="2.5"/>
+<rect x="419.51" y="184.94" width="12.4" height="12.4" rx="1" transform="rotate(45 425.71 191.14)" class="bg b" stroke="currentColor" stroke-width="2.5"/>
+<rect x="477.8" y="189.71" width="12.4" height="12.4" rx="1" transform="rotate(45 484 195.91)" class="bg b" stroke="currentColor" stroke-width="2.5"/>
+<circle cx="76" cy="180.14" r="5.7" class="a" fill="currentColor"/>
+<circle cx="134.29" cy="211.05" r="5.7" class="a" fill="currentColor"/>
+<circle cx="192.57" cy="220.37" r="3.3" class="a" fill="currentColor"/>
+<circle cx="250.86" cy="181.75" r="3.3" class="a" fill="currentColor"/>
+<circle cx="309.14" cy="173.9" r="3.3" class="a" fill="currentColor"/>
+<circle cx="367.43" cy="174.97" r="5.7" class="a" fill="currentColor"/>
+<circle cx="425.71" cy="180.85" r="5.7" class="a" fill="currentColor"/>
+<circle cx="484" cy="198.39" r="5.7" class="a" fill="currentColor"/>
+<text x="568" y="126" class="muted" fill="currentColor" font-weight="650" font-size="19" text-anchor="start">MCM</text>
+<path d="M563 351L1035 351" class="border" fill="none" stroke-width="1.25"/>
+<text x="556" y="356" class="muted" fill="currentColor" font-weight="500" font-size="16" text-anchor="end">0</text>
+<path d="M563 300.25L1035 300.25" class="rule" fill="none" stroke-width="1.25"/>
+<text x="556" y="305.25" class="muted" fill="currentColor" font-weight="500" font-size="16" text-anchor="end">25</text>
+<path d="M563 249.5L1035 249.5" class="rule" fill="none" stroke-width="1.25"/>
+<text x="556" y="254.5" class="muted" fill="currentColor" font-weight="500" font-size="16" text-anchor="end">50</text>
+<path d="M563 198.75L1035 198.75" class="rule" fill="none" stroke-width="1.25"/>
+<text x="556" y="203.75" class="muted" fill="currentColor" font-weight="500" font-size="16" text-anchor="end">75</text>
+<path d="M563 148L1035 148" class="rule" fill="none" stroke-width="1.25"/>
+<text x="556" y="153" class="muted" fill="currentColor" font-weight="500" font-size="16" text-anchor="end">100</text>
+<text x="568" y="377" class="muted" fill="currentColor" font-weight="500" font-size="17" text-anchor="middle">23A</text>
+<text x="625.75" y="377" class="muted" fill="currentColor" font-weight="500" font-size="17" text-anchor="middle">23B</text>
+<text x="683.5" y="377" class="muted" fill="currentColor" font-weight="500" font-size="17" text-anchor="middle">23C</text>
+<text x="741.25" y="377" class="ink" fill="currentColor" font-weight="700" font-size="17" text-anchor="middle">24A</text>
+<text x="799" y="377" class="muted" fill="currentColor" font-weight="500" font-size="17" text-anchor="middle">24B</text>
+<text x="856.75" y="377" class="muted" fill="currentColor" font-weight="500" font-size="17" text-anchor="middle">24C</text>
+<text x="914.5" y="377" class="muted" fill="currentColor" font-weight="500" font-size="17" text-anchor="middle">25A</text>
+<text x="972.25" y="377" class="muted" fill="currentColor" font-weight="500" font-size="17" text-anchor="middle">25B</text>
+<text x="1030" y="377" class="ink" fill="currentColor" font-weight="700" font-size="17" text-anchor="middle">25C</text>
+<path d="M741.25 351L741.25 227.33" class="border" fill="none" stroke-width="1.25" stroke-dasharray="3 3"/>
+<path d="M1030 206.34L1030 289.8" class="border" fill="none" stroke-width="1.25" stroke-dasharray="3 3"/>
+<polyline points="568,294.7 625.75,263.45 683.5,236.47 741.25,227.33 799,148 856.75,332.55 914.5,325.01 972.25,264 1030,289.8" class="b" stroke="currentColor" fill="none" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 6"/>
+<polyline points="568,288.51 625.75,263.45 683.5,241.47 741.25,351 799,148 856.75,332.55 914.5,274.02 972.25,264 1030,206.34" class="a" stroke="currentColor" fill="none" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="561.8" y="288.5" width="12.4" height="12.4" rx="1" transform="rotate(45 568 294.7)" class="bg b" stroke="currentColor" stroke-width="2.5"/>
+<rect x="619.55" y="257.25" width="12.4" height="12.4" rx="1" transform="rotate(45 625.75 263.45)" class="bg b" stroke="currentColor" stroke-width="2.5"/>
+<rect x="677.3" y="230.27" width="12.4" height="12.4" rx="1" transform="rotate(45 683.5 236.47)" class="bg b" stroke="currentColor" stroke-width="2.5"/>
+<rect x="735.05" y="221.13" width="12.4" height="12.4" rx="1" transform="rotate(45 741.25 227.33)" class="bg b" stroke="currentColor" stroke-width="2.5"/>
+<rect x="792.8" y="141.8" width="12.4" height="12.4" rx="1" transform="rotate(45 799 148)" class="bg b" stroke="currentColor" stroke-width="2.5"/>
+<rect x="850.55" y="326.35" width="12.4" height="12.4" rx="1" transform="rotate(45 856.75 332.55)" class="bg b" stroke="currentColor" stroke-width="2.5"/>
+<rect x="908.3" y="318.81" width="12.4" height="12.4" rx="1" transform="rotate(45 914.5 325.01)" class="bg b" stroke="currentColor" stroke-width="2.5"/>
+<rect x="966.05" y="257.8" width="12.4" height="12.4" rx="1" transform="rotate(45 972.25 264)" class="bg b" stroke="currentColor" stroke-width="2.5"/>
+<rect x="1023.8" y="283.6" width="12.4" height="12.4" rx="1" transform="rotate(45 1030 289.8)" class="bg b" stroke="currentColor" stroke-width="2.5"/>
+<circle cx="568" cy="288.51" r="5.7" class="a" fill="currentColor"/>
+<circle cx="625.75" cy="263.45" r="3.3" class="a" fill="currentColor"/>
+<circle cx="683.5" cy="241.47" r="5.7" class="a" fill="currentColor"/>
+<circle cx="741.25" cy="351" r="5.7" class="a" fill="currentColor"/>
+<circle cx="799" cy="148" r="3.3" class="a" fill="currentColor"/>
+<circle cx="856.75" cy="332.55" r="3.3" class="a" fill="currentColor"/>
+<circle cx="914.5" cy="274.02" r="5.7" class="a" fill="currentColor"/>
+<circle cx="972.25" cy="264" r="3.3" class="a" fill="currentColor"/>
+<circle cx="1030" cy="206.34" r="5.7" class="a" fill="currentColor"/>
+<path d="M28 399L506 399" class="rule" fill="none" stroke-width="1.25"/>
+<text x="28" y="428" class="ink" fill="currentColor" font-weight="600" font-size="18" text-anchor="start">MCM 24A · Lamprey</text>
+<text x="236" y="428" class="muted" fill="currentColor" font-weight="500" font-size="18" text-anchor="start">0.00 vs 60.92</text>
+<text x="506" y="428" class="b" fill="currentColor" font-weight="700" font-size="21" text-anchor="end">−60.92</text>
+<path d="M554 399L1032 399" class="rule" fill="none" stroke-width="1.25"/>
+<text x="554" y="428" class="ink" fill="currentColor" font-weight="600" font-size="18" text-anchor="start">MCM 25C · Olympics</text>
+<text x="762" y="428" class="muted" fill="currentColor" font-weight="500" font-size="18" text-anchor="start">71.26 vs 30.15</text>
+<text x="1032" y="428" class="a" fill="currentColor" font-weight="700" font-size="21" text-anchor="end">+41.11</text>
+</g>
+<rect class="border" x="0.75" y="0.75" rx="14" width="1058.5" height="491.5" fill="none" stroke-width="1.5"/>
+</svg>

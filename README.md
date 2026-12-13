@@ -4,11 +4,11 @@
 
 Open Math Model Agent is a local-first workspace for mathematical modeling. Give it a problem and supporting materials, and it can analyze the task, build and test models, write a paper, verify the result, and deliver the final PDF.
 
-**TB-MathModel · 64.03/100** with DeepSeek Flash High. Independent modeling and blind selection put our best run **1.49 points ahead of Claude Code + Fable 5.1** on [the same 17 tasks](https://github.com/wxj630/terminal-bench-math-modeling/blob/f4ea69de420aff2a9b5cff92c5d76f953b171650/jobs/multimodal-multi-oracle-2023-2025.md#aggregation-sensitivity).
+**TB-MathModel · 64.03/100** with independent modeling and blind selection (M). On the same 17 tasks with DeepSeek Flash High, M scored **3.86 points above our OpenCode 1.19.6 rerun** (60.16).
 
 <picture>
   <source media="(max-width: 680px)" srcset="docs/tb-mathmodel/comparison.small.svg">
-  <img src="docs/tb-mathmodel/comparison.svg" alt="Our M run scored 64.03. TB-MathModel published the next five runs on the same tasks. Claude Code 62.54, Codex Astra 59.20, OpenCode Flash 57.44, Codex GPT-5.5 57.38, OpenCode Flash Max 50.94." width="100%">
+  <img src="docs/tb-mathmodel/comparison.svg" alt="Our M run scored 64.03 and our OpenCode 1.19.6 rerun scored 60.16. TB-MathModel published Claude Code 62.54, Codex Astra 59.20, OpenCode Flash 57.44, Codex GPT-5.5 57.38 and OpenCode Flash Max 50.94." width="100%">
 </picture>
 
 ## Motivation
@@ -253,7 +253,7 @@ Use `--config path/to/config.yaml` to freeze an alternate experiment configurati
 
 ## TB-MathModel numerical evaluation
 
-**M had the highest mean across 13 local runs.** It paired a full-history solver with an independent second solution. A second submission arrived in time for 11 tasks. Blind selection switched to it on three tasks before grading.
+**M had the highest mean across 13 local runs.** It paired a full-history solver with an independent second solution. A second submission arrived in time for 11 tasks. Blind selection switched to it on three tasks before grading. M cost an estimated CNY 17.58, or 3.14 times the CNY 5.60 for our OpenCode run.
 
 <picture>
   <source media="(max-width: 680px)" srcset="docs/tb-mathmodel/task-scores.small.svg">
@@ -270,18 +270,31 @@ M led Claude Code + Fable 5.1 by **1.49 points**. Excluding tennis would put M 3
 D1 and D2 repeated the same setup in separate runs. The entire gain from D2 to M came from the Olympic medals task, at a **41.94% increase in total cost**.
 
 <details>
+<summary>OpenCode by task · our rerun 60.16, published run 57.44</summary>
+
+<picture>
+  <source media="(max-width: 680px)" srcset="docs/tb-mathmodel/opencode.small.svg">
+  <img src="docs/tb-mathmodel/opencode.svg" alt="Over 17 tasks our OpenCode 1.19.6 and DeepSeek Flash High run averaged 60.16 versus 57.44 for the published OpenCode and DeepSeek V4.1 Flash run. Seven wins, seven ties and three losses." width="100%">
+</picture>
+
+Our OpenCode 1.19.6 rerun scored **60.16**. [TB-MathModel reports **57.44** on the same 17 tasks](https://github.com/wxj630/terminal-bench-math-modeling/blob/f4ea69de420aff2a9b5cff92c5d76f953b171650/jobs/multimodal-multi-oracle-2023-2025.md#aggregation-sensitivity). Our lamprey submission had the wrong filename and counted as zero. We cannot isolate the cause of the 2.72-point difference across runs. Runtime details, model snapshots and sampling were not fully controlled.
+
+</details>
+
+<details>
 <summary>See all 5 published baselines and 13 local runs with usage and costs</summary>
 
 | Source | Harness and model | Same 17 tasks | M's lead (points) |
 |---|---|---:|---:|
 | Our run | **Open Math Model Agent · M + DeepSeek Flash High** | **64.03** | — |
 | TB-MathModel | Claude Code + Fable 5.1 | 62.54 | +1.49 |
+| Our run | OpenCode 1.19.6 + DeepSeek Flash High | 60.16 | +3.86 |
 | TB-MathModel | Codex + GPT-6 Astra | 59.20 | +4.82 |
 | TB-MathModel | OpenCode + DeepSeek V4.1 Flash | 57.44 | +6.58 |
 | TB-MathModel | Codex + GPT-5.5 xhigh | 57.38 | +6.65 |
 | TB-MathModel | OpenCode + DeepSeek V4.1 Flash (max) | 50.94 | +13.09 |
 
-**We ran all 13 experiments below**, including the OpenCode rerun (60.16). TB-MathModel reports 57.44 for OpenCode + DeepSeek V4.1 Flash on the same tasks.
+**We ran all 13 experiments below.** The OpenCode row repeats the local run shown above.
 
 | Our run | Multi-O | Valid | Calls | Tokens | Est. cost |
 |---|---:|---:|---:|---:|---:|
@@ -299,7 +312,7 @@ D1 and D2 repeated the same setup in separate runs. The entire gain from D2 to M
 | Q | 57.7139 | 17/17 | 1,186 | 106,803,334 | CNY 10.0748 |
 | Astra | 60.4305 | 17/17 | 719 | 18,602,662 | USD 40.0577 |
 
-M scored 3.86 points above our OpenCode rerun at 3.14 times the estimated cost. Some local runs share requests, so their costs overlap. The [experiment notes](docs/tb-mathmodel/README.md) describe the changes, failures and accounting. The [offline checker](docs/tb-mathmodel/check.py) uses the [local results](docs/tb-mathmodel/results.csv) and [published scores](docs/tb-mathmodel/published.csv).
+Some local runs share requests, so their costs overlap. The [experiment notes](docs/tb-mathmodel/README.md) describe the changes, failures and accounting. The [offline checker](docs/tb-mathmodel/check.py) uses the [local results](docs/tb-mathmodel/results.csv) and [published scores](docs/tb-mathmodel/published.csv).
 
 </details>
 

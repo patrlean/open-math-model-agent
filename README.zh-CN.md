@@ -4,11 +4,11 @@
 
 Open Math Model Agent 是一个本地优先的数学建模工作台。用户提供问题和相关材料后，Agent 可以完成问题分析、模型建立与实验、论文写作、结果验证，并交付最终 PDF。
 
-**TB-MathModel · 64.03/100**　DeepSeek Flash High 独立建模并盲选，比[同一组 17 题](https://github.com/wxj630/terminal-bench-math-modeling/blob/f4ea69de420aff2a9b5cff92c5d76f953b171650/jobs/multimodal-multi-oracle-2023-2025.md#aggregation-sensitivity)上的最佳公开对照 Claude Code + Fable 5.1 高 **1.49 分**。
+**TB-MathModel · 64.03/100**　我们用 DeepSeek Flash High 跑了同一组 17 题。独立建模盲选方案 M 比复跑的 OpenCode 1.19.6（60.16 分）高 **3.86 分**。
 
 <picture>
   <source media="(max-width: 680px)" srcset="docs/tb-mathmodel/comparison.zh-CN.small.svg">
-  <img src="docs/tb-mathmodel/comparison.zh-CN.svg" alt="我们实测 M 得 64.03，以下 5 组为 TB-MathModel 官方同题数据。Claude Code 62.54，Codex Astra 59.20，OpenCode Flash 57.44，Codex GPT-5.5 57.38，OpenCode Flash Max 50.94。" width="100%">
+  <img src="docs/tb-mathmodel/comparison.zh-CN.svg" alt="我们实测 M 64.03 分，OpenCode 1.19.6 60.16 分。TB-MathModel 官方同题成绩为 Claude Code 62.54，Codex Astra 59.20，OpenCode Flash 57.44，Codex GPT-5.5 57.38，OpenCode Flash Max 50.94。" width="100%">
 </picture>
 
 ## Motivation
@@ -267,11 +267,11 @@ pnpm --dir mathmodel/dashboard/frontend dev
 
 ## TB-MathModel 数值评测
 
-**13 组中，完整上下文加独立建模盲选（M）得分最高。** 11 题按时拿到了独立生成的第二份方案。评分前匿名比较，最终有 3 题改用第二份方案，其余保留主解。
+**13 组中，完整上下文加独立建模盲选（M）得分最高。** 11 题按时拿到了独立生成的第二份方案。评分前匿名比较，最终有 3 题改用第二份方案，其余保留主解。M 的估算费用为 ¥17.58，约为我们复跑 OpenCode（¥5.60）的 3.14 倍。
 
 <picture>
   <source media="(max-width: 680px)" srcset="docs/tb-mathmodel/task-scores.zh-CN.small.svg">
-  <img src="docs/tb-mathmodel/task-scores.zh-CN.svg" alt="我们实测的 M 与 TB-MathModel 官方的 Claude Code 比较，结果 为 5 胜、6 平、6 负。七鳃鳗题低 57.05 分，网球题高 81.82 分。" width="100%">
+  <img src="docs/tb-mathmodel/task-scores.zh-CN.svg" alt="我们实测的 M 与 TB-MathModel 官方的 Claude Code 比较，结果为 5 胜、6 平、6 负。七鳃鳗题低 57.05 分，网球题高 81.82 分。" width="100%">
 </picture>
 
 M 对 Claude Code + Fable 5.1 的平均优势是 **1.49 分**。网球题贡献最大，去掉它后 M 低 3.53 分。这里采用[官方至少有两篇参考论文的 17 题子集](https://github.com/wxj630/terminal-bench-math-modeling/blob/f4ea69de420aff2a9b5cff92c5d76f953b171650/jobs/multimodal-multi-oracle-2023-2025.md#aggregation-sensitivity)，模型和计算预算有差异，不能据此推断 18 题总榜名次。
@@ -284,18 +284,31 @@ M 对 Claude Code + Fable 5.1 的平均优势是 **1.49 分**。网球题贡献�
 D1 和 D2 是相同配置的两次运行。M 相对同轮单主解 D2 的提分全部来自奥运奖牌题，费用增加 **41.94%**。
 
 <details>
+<summary>两次 OpenCode 逐题对比 · 我们复跑 60.16，官方同题 57.44</summary>
+
+<picture>
+  <source media="(max-width: 680px)" srcset="docs/tb-mathmodel/opencode.zh-CN.small.svg">
+  <img src="docs/tb-mathmodel/opencode.zh-CN.svg" alt="同一组 17 题，我们复跑的 OpenCode 1.19.6 + DeepSeek Flash High 得 60.16 分，TB-MathModel 官方 OpenCode + DeepSeek V4.1 Flash 得 57.44 分。复跑 7 胜、7 平、3 负。" width="100%">
+</picture>
+
+我们复跑的 OpenCode 1.19.6 得 **60.16 分**，[TB-MathModel 官方同题结果](https://github.com/wxj630/terminal-bench-math-modeling/blob/f4ea69de420aff2a9b5cff92c5d76f953b171650/jobs/multimodal-multi-oracle-2023-2025.md#aggregation-sensitivity)为 **57.44 分**。复跑中，七鳃鳗题因文件名有误记 0 分，仍计入 17 题均值。两次运行的环境细节、模型版本和采样过程未逐项对齐，无法把 2.72 分的差距归因于某个单独因素。
+
+</details>
+
+<details>
 <summary>查看 5 组公开对照、13 组本地实验与费用明细</summary>
 
 | 来源 | 框架与模型 | 同题均分 | M 领先分数 |
 |---|---|---:|---:|
 | 我们实测 | **Open Math Model Agent · M + DeepSeek Flash High** | **64.03** | — |
 | TB-MathModel 官方 | Claude Code + Fable 5.1 | 62.54 | +1.49 |
+| 我们实测 | OpenCode 1.19.6 + DeepSeek Flash High | 60.16 | +3.86 |
 | TB-MathModel 官方 | Codex + GPT-6 Astra | 59.20 | +4.82 |
 | TB-MathModel 官方 | OpenCode + DeepSeek V4.1 Flash | 57.44 | +6.58 |
 | TB-MathModel 官方 | Codex + GPT-5.5 xhigh | 57.38 | +6.65 |
 | TB-MathModel 官方 | OpenCode + DeepSeek V4.1 Flash (max) | 50.94 | +13.09 |
 
-**以下 13 组均为我们实测**，包括独立复跑的 OpenCode（60.16 分）。TB-MathModel 官方 OpenCode + DeepSeek V4.1 Flash 在同一组题上为 57.44 分。
+**以下 13 组均为我们实测**，表中 OpenCode 为上面的同一次复跑。
 
 | 我们实测 | Multi-O | 可评分 | 调用 | 总 token | 估算费用 |
 |---|---:|---:|---:|---:|---:|
@@ -313,7 +326,7 @@ D1 和 D2 是相同配置的两次运行。M 相对同轮单主解 D2 的提分�
 | Q | 57.7139 | 17/17 | 1,186 | 106,803,334 | CNY 10.0748 |
 | Astra | 60.4305 | 17/17 | 719 | 18,602,662 | USD 40.0577 |
 
-M 比我们复跑的 OpenCode 高 3.86 分，估算费用约为它的 3.14 倍。部分本地实验复用了相同请求，费用不能相加。[实验记录](docs/tb-mathmodel/README.zh-CN.md)说明了各组改动、失败和计费口径，可用[核算脚本](docs/tb-mathmodel/check.py)从[本地逐题结果](docs/tb-mathmodel/results.csv)和[公开对照分数](docs/tb-mathmodel/published.csv)复算。
+部分本地实验复用了相同请求，费用不能相加。[实验记录](docs/tb-mathmodel/README.zh-CN.md)说明了各组改动、失败和计费口径，可用[核算脚本](docs/tb-mathmodel/check.py)从[本地逐题结果](docs/tb-mathmodel/results.csv)和[公开对照分数](docs/tb-mathmodel/published.csv)复算。
 
 </details>
 

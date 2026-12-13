@@ -8,7 +8,7 @@ December 11–13, 2026 · [Upstream revision f4ea69d](https://github.com/wxj630/
 
 <picture>
   <source media="(max-width: 680px)" srcset="comparison.small.svg">
-  <img src="comparison.svg" alt="Our M run scored 64.03. TB-MathModel published the next five runs on the same tasks. Claude Code 62.54, Codex Astra 59.20, OpenCode Flash 57.44, Codex GPT-5.5 57.38, OpenCode Flash Max 50.94." width="100%">
+  <img src="comparison.svg" alt="Our M run scored 64.03 and our OpenCode 1.19.6 rerun scored 60.16. TB-MathModel published Claude Code 62.54, Codex Astra 59.20, OpenCode Flash 57.44, Codex GPT-5.5 57.38 and OpenCode Flash Max 50.94." width="100%">
 </picture>
 
 ## Our best run against published results
@@ -30,7 +30,18 @@ December 11–13, 2026 · [Upstream revision f4ea69d](https://github.com/wxj630/
 
 M finished **1.49 points above Claude Code + Fable 5.1**, the highest published baseline on this subset. M gained 81.82 points on the tennis task. Omitting that task would reverse the mean difference to −3.53 points. Each task has equal weight. We round per-task differences to 0.01 points to count wins, ties and losses.
 
-We selected M as the highest observed mean during development. It had extra compute for an independent solution and a judge. The upstream runs used different models, sampling, tools and budgets. Our OpenCode rerun (60.16) and the upstream OpenCode + DeepSeek V4.1 Flash run (57.44) are separate measurements. Our Astra model label also differs from the one on the published Codex run.
+We selected M as the highest observed mean during development. It had extra compute for an independent solution and a judge. The upstream runs used different models, sampling, tools and budgets. Our Astra model label also differs from the one on the published Codex run.
+
+## Our OpenCode rerun and the published result
+
+<picture>
+  <source media="(max-width: 680px)" srcset="opencode.small.svg">
+  <img src="opencode.svg" alt="Over 17 tasks our OpenCode 1.19.6 and DeepSeek Flash High run averaged 60.16 versus 57.44 for the published OpenCode and DeepSeek V4.1 Flash run. Seven wins, seven ties and three losses." width="100%">
+</picture>
+
+Our OpenCode 1.19.6 rerun scored **60.16**. [TB-MathModel reports **57.44** on the same 17 tasks](https://github.com/wxj630/terminal-bench-math-modeling/blob/f4ea69de420aff2a9b5cff92c5d76f953b171650/jobs/multimodal-multi-oracle-2023-2025.md#aggregation-sensitivity). Our lamprey submission had the wrong filename and counted as zero. We cannot isolate the cause of the 2.72-point difference across runs. Runtime details, model snapshots and sampling were not fully controlled.
+
+**Same-model comparison.** M and our OpenCode rerun both used DeepSeek Flash High with the same task inputs and offline scorer. M averaged 3.86 points more, with four wins, seven ties and six losses. M had extra compute for a second solution and a judge, at 3.14 times the total estimated cost.
 
 ## Our 13 runs
 
@@ -161,7 +172,7 @@ python3 docs/tb-mathmodel/check.py
 python3 docs/tb-mathmodel/render.py --check
 ```
 
-The second command verifies the 12 line charts for both languages and screen sizes. Omit `--check` to regenerate them using the two CSVs.
+The second command verifies the 16 line charts for both languages and screen sizes. Omit `--check` to regenerate them using the two CSVs.
 
 The [checker](check.py) reads only [results.csv](results.csv) and [published.csv](published.csv). It validates the 17 × 13 grid, no-handoff reuse, candidate fallback, token sums and costs, then selects the highest local mean and checks the published task IDs. It prints the local summary, paired differences and comparisons with the published runs. It makes no API calls. This release supports checking the reported aggregates. Regrading submissions or deduplicating shared requests would require the original private artifacts.
 

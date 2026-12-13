@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="436" height="666" viewBox="0 0 436 666" role="img" aria-labelledby="t d">
+<title id="t">两次 OpenCode</title>
+<desc id="d">我们复跑 OpenCode 1.19.6 对比 TB-MathModel 官方发布的 OpenCode 成绩。 7 胜 · 7 平 · 3 负</desc>
+<style>svg{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,'PingFang SC','Microsoft YaHei',sans-serif;font-variant-numeric:tabular-nums}
+.bg{fill:#fff}.border{stroke:#d6dee7}.rule{stroke:#dfe5ec}.mid{stroke:#e7ecf0}
+.band{fill:#e7f7f2}.wash{fill:#f5f8fb}.ink{color:#16283d}.muted{color:#51657b}
+.a{color:#00755d}.b{color:#6358bb}.other{color:#667f98}.cost{color:#a04b14}
+@media(prefers-color-scheme:dark){
+.bg{fill:#0d1117}.border{stroke:#313e4c}.rule{stroke:#2c3743}.mid{stroke:#263340}
+.band{fill:#123830}.wash{fill:#151e29}.ink{color:#eef4fb}.muted{color:#adbed1}
+.a{color:#51d9b6}.b{color:#b7afff}.other{color:#8fa8c2}.cost{color:#ffb67c}
+}</style>
+<rect class="bg" fill="currentColor" x="0" y="0" width="436" height="666" rx="14"/>
+<text x="18" y="36" class="ink" fill="currentColor" font-weight="700" font-size="21" text-anchor="start">两次 OpenCode</text>
+<text x="418" y="35" class="muted" fill="currentColor" font-weight="600" font-size="15" text-anchor="end">7 胜 · 7 平 · 3 负</text>
+<polyline points="18,68 49,68" class="a" stroke="currentColor" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="33" cy="68" r="4.3" class="a" fill="currentColor"/>
+<text x="58" y="74" class="ink" fill="currentColor" font-weight="600" font-size="14" text-anchor="start">Flash High · 60.16</text>
+<text x="58" y="93" class="a" fill="currentColor" font-weight="600" font-size="13" text-anchor="start">我们实测</text>
+<polyline points="195,68 226,68" class="b" stroke="currentColor" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<rect x="205.7" y="63.7" width="8.6" height="8.6" rx="1" transform="rotate(45 210 68)" class="bg b" stroke="currentColor" stroke-width="2.5"/>
+<text x="235" y="74" class="ink" fill="currentColor" font-weight="600" font-size="14" text-anchor="start">V4.1 Flash · 57.44</text>
+<text x="235" y="93" class="b" fill="currentColor" font-weight="600" font-size="13" text-anchor="start">TB-MathModel 官方</text>
+<g transform="translate(0,24)">
+<text x="48" y="100" class="muted" fill="currentColor" font-weight="650" font-size="16" text-anchor="start">CUMCM</text>
+<path d="M43 275L416 275" class="border" fill="none" stroke-width="1.25"/>
+<text x="36" y="280" class="muted" fill="currentColor" font-weight="500" font-size="13" text-anchor="end">0</text>
+<path d="M43 236.75L416 236.75" class="rule" fill="none" stroke-width="1.25"/>
+<text x="36" y="241.75" class="muted" fill="currentColor" font-weight="500" font-size="13" text-anchor="end">25</text>
+<path d="M43 198.5L416 198.5" class="rule" fill="none" stroke-width="1.25"/>
+<text x="36" y="203.5" class="muted" fill="currentColor" font-weight="500" font-size="13" text-anchor="end">50</text>
+<path d="M43 160.25L416 160.25" class="rule" fill="none" stroke-width="1.25"/>
+<text x="36" y="165.25" class="muted" fill="currentColor" font-weight="500" font-size="13" text-anchor="end">75</text>
+<path d="M43 122L416 122" class="rule" fill="none" stroke-width="1.25"/>
+<text x="36" y="127" class="muted" fill="currentColor" font-weight="500" font-size="13" text-anchor="end">100</text>
+<text x="48" y="301" class="muted" fill="currentColor" font-weight="500" font-size="14" text-anchor="middle">23A</text>
+<text x="99.86" y="301" class="muted" fill="currentColor" font-weight="500" font-size="14" text-anchor="middle">23B</text>
+<text x="151.71" y="301" class="muted" fill="currentColor" font-weight="500" font-size="14" text-anchor="middle">23C</text>
+<text x="203.57" y="301" class="muted" fill="currentColor" font-weight="500" font-size="14" text-anchor="middle">24A</text>
+<text x="255.43" y="301" class="muted" fill="currentColor" font-weight="500" font-size="14" text-anchor="middle">24B</text>
+<text x="307.29" y="301" class="muted" fill="currentColor" font-weight="500" font-size="14" text-anchor="middle">24C</text>
+<text x="359.14" y="301" class="muted" fill="currentColor" font-weight="500" font-size="14" text-anchor="middle">25B</text>
+<text x="411" y="301" class="muted" fill="currentColor" font-weight="500" font-size="14" text-anchor="middle">25C</text>
+<polyline points="48,152.31 99.86,184.26 151.71,176.55 203.57,147.44 255.43,141.52 307.29,177.38 359.14,154.52 411,158.11" class="b" stroke="currentColor" fill="none" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 6"/>
+<polyline points="48,146.23 99.86,169.52 151.71,176.55 203.57,147.44 255.43,141.52 307.29,142.33 359.14,146.76 411,159.98" class="a" stroke="currentColor" fill="none" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="42.7" y="147.01" width="10.6" height="10.6" rx="1" transform="rotate(45 48 152.31)" class="bg b" stroke="currentColor" stroke-width="2.5"/>
+<rect x="94.56" y="178.96" width="10.6" height="10.6" rx="1" transform="rotate(45 99.86 184.26)" class="bg b" stroke="currentColor" stroke-width="2.5"/>
+<rect x="146.41" y="171.25" width="10.6" height="10.6" rx="1" transform="rotate(45 151.71 176.55)" class="bg b" stroke="currentColor" stroke-width="2.5"/>
+<rect x="198.27" y="142.14" width="10.6" height="10.6" rx="1" transform="rotate(45 203.57 147.44)" class="bg b" stroke="currentColor" stroke-width="2.5"/>
+<rect x="250.13" y="136.22" width="10.6" height="10.6" rx="1" transform="rotate(45 255.43 141.52)" class="bg b" stroke="currentColor" stroke-width="2.5"/>
+<rect x="301.99" y="172.08" width="10.6" height="10.6" rx="1" transform="rotate(45 307.29 177.38)" class="bg b" stroke="currentColor" stroke-width="2.5"/>
+<rect x="353.84" y="149.22" width="10.6" height="10.6" rx="1" transform="rotate(45 359.14 154.52)" class="bg b" stroke="currentColor" stroke-width="2.5"/>
+<rect x="405.7" y="152.81" width="10.6" height="10.6" rx="1" transform="rotate(45 411 158.11)" class="bg b" stroke="currentColor" stroke-width="2.5"/>
+<circle cx="48" cy="146.23" r="4.8" class="a" fill="currentColor"/>
+<circle cx="99.86" cy="169.52" r="4.8" class="a" fill="currentColor"/>
+<circle cx="151.71" cy="176.55" r="3.3" class="a" fill="currentColor"/>
+<circle cx="203.57" cy="147.44" r="3.3" class="a" fill="currentColor"/>
+<circle cx="255.43" cy="141.52" r="3.3" class="a" fill="currentColor"/>
+<circle cx="307.29" cy="142.33" r="4.8" class="a" fill="currentColor"/>
+<circle cx="359.14" cy="146.76" r="4.8" class="a" fill="currentColor"/>
+<circle cx="411" cy="159.98" r="4.8" class="a" fill="currentColor"/>
+<text x="48" y="332" class="muted" fill="currentColor" font-weight="650" font-size="16" text-anchor="start">MCM</text>
+<path d="M43 507L416 507" class="border" fill="none" stroke-width="1.25"/>
+<text x="36" y="512" class="muted" fill="currentColor" font-weight="500" font-size="13" text-anchor="end">0</text>
+<path d="M43 468.75L416 468.75" class="rule" fill="none" stroke-width="1.25"/>
+<text x="36" y="473.75" class="muted" fill="currentColor" font-weight="500" font-size="13" text-anchor="end">25</text>
+<path d="M43 430.5L416 430.5" class="rule" fill="none" stroke-width="1.25"/>
+<text x="36" y="435.5" class="muted" fill="currentColor" font-weight="500" font-size="13" text-anchor="end">50</text>
+<path d="M43 392.25L416 392.25" class="rule" fill="none" stroke-width="1.25"/>
+<text x="36" y="397.25" class="muted" fill="currentColor" font-weight="500" font-size="13" text-anchor="end">75</text>
+<path d="M43 354L416 354" class="rule" fill="none" stroke-width="1.25"/>
+<text x="36" y="359" class="muted" fill="currentColor" font-weight="500" font-size="13" text-anchor="end">100</text>
+<text x="48" y="533" class="muted" fill="currentColor" font-weight="500" font-size="14" text-anchor="middle">23A</text>
+<text x="93.38" y="533" class="muted" fill="currentColor" font-weight="500" font-size="14" text-anchor="middle">23B</text>
+<text x="138.75" y="533" class="muted" fill="currentColor" font-weight="500" font-size="14" text-anchor="middle">23C</text>
+<text x="184.12" y="533" class="ink" fill="currentColor" font-weight="700" font-size="14" text-anchor="middle">24A</text>
+<text x="229.5" y="533" class="muted" fill="currentColor" font-weight="500" font-size="14" text-anchor="middle">24B</text>
+<text x="274.88" y="533" class="muted" fill="currentColor" font-weight="500" font-size="14" text-anchor="middle">24C</text>
+<text x="320.25" y="533" class="muted" fill="currentColor" font-weight="500" font-size="14" text-anchor="middle">25A</text>
+<text x="365.62" y="533" class="muted" fill="currentColor" font-weight="500" font-size="14" text-anchor="middle">25B</text>
+<text x="411" y="533" class="ink" fill="currentColor" font-weight="700" font-size="14" text-anchor="middle">25C</text>
+<path d="M184.12 507L184.12 413.79" class="border" fill="none" stroke-width="1.25" stroke-dasharray="3 3"/>
+<path d="M411 397.97L411 460.88" class="border" fill="none" stroke-width="1.25" stroke-dasharray="3 3"/>
+<polyline points="48,464.56 93.38,441.01 138.75,420.68 184.12,413.79 229.5,354 274.88,493.09 320.25,487.41 365.62,441.43 411,460.88" class="b" stroke="currentColor" fill="none" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 6"/>
+<polyline points="48,459.9 93.38,441.01 138.75,424.45 184.12,507 229.5,354 274.88,493.09 320.25,448.98 365.62,441.43 411,397.97" class="a" stroke="currentColor" fill="none" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="42.7" y="459.26" width="10.6" height="10.6" rx="1" transform="rotate(45 48 464.56)" class="bg b" stroke="currentColor" stroke-width="2.5"/>
+<rect x="88.08" y="435.71" width="10.6" height="10.6" rx="1" transform="rotate(45 93.38 441.01)" class="bg b" stroke="currentColor" stroke-width="2.5"/>
+<rect x="133.45" y="415.38" width="10.6" height="10.6" rx="1" transform="rotate(45 138.75 420.68)" class="bg b" stroke="currentColor" stroke-width="2.5"/>
+<rect x="178.82" y="408.49" width="10.6" height="10.6" rx="1" transform="rotate(45 184.12 413.79)" class="bg b" stroke="currentColor" stroke-width="2.5"/>
+<rect x="224.2" y="348.7" width="10.6" height="10.6" rx="1" transform="rotate(45 229.5 354)" class="bg b" stroke="currentColor" stroke-width="2.5"/>
+<rect x="269.57" y="487.79" width="10.6" height="10.6" rx="1" transform="rotate(45 274.88 493.09)" class="bg b" stroke="currentColor" stroke-width="2.5"/>
+<rect x="314.95" y="482.11" width="10.6" height="10.6" rx="1" transform="rotate(45 320.25 487.41)" class="bg b" stroke="currentColor" stroke-width="2.5"/>
+<rect x="360.32" y="436.13" width="10.6" height="10.6" rx="1" transform="rotate(45 365.62 441.43)" class="bg b" stroke="currentColor" stroke-width="2.5"/>
+<rect x="405.7" y="455.58" width="10.6" height="10.6" rx="1" transform="rotate(45 411 460.88)" class="bg b" stroke="currentColor" stroke-width="2.5"/>
+<circle cx="48" cy="459.9" r="4.8" class="a" fill="currentColor"/>
+<circle cx="93.38" cy="441.01" r="3.3" class="a" fill="currentColor"/>
+<circle cx="138.75" cy="424.45" r="4.8" class="a" fill="currentColor"/>
+<circle cx="184.12" cy="507" r="4.8" class="a" fill="currentColor"/>
+<circle cx="229.5" cy="354" r="3.3" class="a" fill="currentColor"/>
+<circle cx="274.88" cy="493.09" r="3.3" class="a" fill="currentColor"/>
+<circle cx="320.25" cy="448.98" r="4.8" class="a" fill="currentColor"/>
+<circle cx="365.62" cy="441.43" r="3.3" class="a" fill="currentColor"/>
+<circle cx="411" cy="397.97" r="4.8" class="a" fill="currentColor"/>
+<path d="M18 550L418 550" class="rule" fill="none" stroke-width="1.25"/>
+<text x="18" y="574" class="ink" fill="currentColor" font-weight="600" font-size="15" text-anchor="start">MCM 24A · 七鳃鳗</text>
+<text x="187" y="574" class="muted" fill="currentColor" font-weight="500" font-size="14" text-anchor="start">0.00 vs 60.92</text>
+<text x="418" y="574" class="b" fill="currentColor" font-weight="700" font-size="17" text-anchor="end">−60.92</text>
+<path d="M18 587L418 587" class="rule" fill="none" stroke-width="1.25"/>
+<text x="18" y="611" class="ink" fill="currentColor" font-weight="600" font-size="15" text-anchor="start">MCM 25C · 奥运奖牌</text>
+<text x="187" y="611" class="muted" fill="currentColor" font-weight="500" font-size="14" text-anchor="start">71.26 vs 30.15</text>
+<text x="418" y="611" class="a" fill="currentColor" font-weight="700" font-size="17" text-anchor="end">+41.11</text>
+</g>
+<rect class="border" x="0.75" y="0.75" rx="14" width="434.5" height="664.5" fill="none" stroke-width="1.5"/>
+</svg>

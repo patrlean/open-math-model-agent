@@ -8,7 +8,7 @@
 
 <picture>
   <source media="(max-width: 680px)" srcset="comparison.zh-CN.small.svg">
-  <img src="comparison.zh-CN.svg" alt="我们实测 M 得 64.03，以下 5 组为 TB-MathModel 官方同题数据。Claude Code 62.54，Codex Astra 59.20，OpenCode Flash 57.44，Codex GPT-5.5 57.38，OpenCode Flash Max 50.94。" width="100%">
+  <img src="comparison.zh-CN.svg" alt="我们实测 M 64.03 分，OpenCode 1.19.6 60.16 分。TB-MathModel 官方同题成绩为 Claude Code 62.54，Codex Astra 59.20，OpenCode Flash 57.44，Codex GPT-5.5 57.38，OpenCode Flash Max 50.94。" width="100%">
 </picture>
 
 ## 最佳方案 M 与公开结果的同题比较
@@ -25,12 +25,23 @@
 
 <picture>
   <source media="(max-width: 680px)" srcset="task-scores.zh-CN.small.svg">
-  <img src="task-scores.zh-CN.svg" alt="我们实测的 M 与 TB-MathModel 官方的 Claude Code 比较，结果 为 5 胜、6 平、6 负。七鳃鳗题低 57.05 分，网球题高 81.82 分。" width="100%">
+  <img src="task-scores.zh-CN.svg" alt="我们实测的 M 与 TB-MathModel 官方的 Claude Code 比较，结果为 5 胜、6 平、6 负。七鳃鳗题低 57.05 分，网球题高 81.82 分。" width="100%">
 </picture>
 
 对得分最高的公开对照 Claude Code + Fable 5.1，M 均分高 **1.49 分**。M 在网球题上高 81.82 分，去掉这题后均分差变为 −3.53 分。单题对均值的影响较大。评分时逐题等权，胜平负按分差四舍五入至 0.01 分判断。
 
-基准作者与我们分别运行了实验。M 在开发时比较过的方案中得分最高，也多用了一次独立建模和评选的预算。模型、采样、工具和计算量没有完全匹配。本地复跑的 OpenCode（60.16 分）和公开的 OpenCode + DeepSeek V4.1 Flash（57.44 分）是两份不同的运行记录。本地 Astra 也使用了不同于公开 Codex 实验的模型标识。
+基准作者与我们分别运行了实验。M 在开发时比较过的方案中得分最高，也多用了一次独立建模和评选的预算。模型、采样、工具和计算量没有完全匹配。本地 Astra 也使用了不同于公开 Codex 实验的模型标识。
+
+## OpenCode 复跑与官方同题结果
+
+<picture>
+  <source media="(max-width: 680px)" srcset="opencode.zh-CN.small.svg">
+  <img src="opencode.zh-CN.svg" alt="同一组 17 题，我们复跑的 OpenCode 1.19.6 + DeepSeek Flash High 得 60.16 分，TB-MathModel 官方 OpenCode + DeepSeek V4.1 Flash 得 57.44 分。复跑 7 胜、7 平、3 负。" width="100%">
+</picture>
+
+我们复跑的 OpenCode 1.19.6 得 **60.16 分**，[TB-MathModel 官方同题结果](https://github.com/wxj630/terminal-bench-math-modeling/blob/f4ea69de420aff2a9b5cff92c5d76f953b171650/jobs/multimodal-multi-oracle-2023-2025.md#aggregation-sensitivity)为 **57.44 分**。复跑中，七鳃鳗题因文件名有误记 0 分，仍计入 17 题均值。两次运行的环境细节、模型版本和采样过程未逐项对齐，无法把 2.72 分的差距归因于某个单独因素。
+
+**同模型对照。** M 和我们复跑的 OpenCode 都使用 DeepSeek Flash High、同一份题面和附件、相同的离线评分器。M 高 3.86 分，逐题 4 胜、7 平、6 负，费用约为复跑的 3.14 倍。M 另有一次独立求解和评选机会，计算量更大。
 
 ## 我们实测的 13 组结果
 
@@ -161,7 +172,7 @@ python3 docs/tb-mathmodel/check.py
 python3 docs/tb-mathmodel/render.py --check
 ```
 
-第二条命令核对中英文、桌面和手机的 12 张折线图。去掉 `--check` 可从两份 CSV 重新生成这些图。
+第二条命令核对中英文、桌面和手机的 16 张折线图。去掉 `--check` 可从两份 CSV 重新生成这些图。
 
 [核算脚本](check.py) 只读取[本地逐题数据](results.csv)和[公开逐题分数](published.csv)，检查 17 × 13 条记录是否齐全、未交接时是否复用同一结果、候选缺失时是否保留主解，以及 token 和费用是否一致，然后选出本地最高均分，核对各组题号，输出本地汇总、配对分差和公开对照三张表。运行无需密钥，不调用模型。重新评判原提交或核对跨组请求去重需要未公开的原始材料。
 

@@ -18,12 +18,14 @@ TASKS = [
 RUNS = [
     ("M", "Open Math Model Agent · M", "DeepSeek Flash High"),
     ("claude_fable51", "Claude Code", "Fable 5.1"),
+    ("OpenCode", "OpenCode 1.19.6", "DeepSeek Flash High"),
     ("codex_gpt6_astra", "Codex", "GPT-6 Astra"),
     ("flash_opencode", "OpenCode", "DeepSeek V4.1 Flash"),
     ("codex_gpt55_xhigh", "Codex", "GPT-5.5 xhigh"),
     ("flash_opencode_max", "OpenCode", "DeepSeek V4.1 Flash (max)"),
 ]
-FABLE = RUNS[1][0]
+OUR_ROWS = {"M", "OpenCode"}
+FABLE = "claude_fable51"
 STEPS = ("A", "B", "C", "D1", "D2", "M")
 THEME = """
 svg{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,'PingFang SC','Microsoft YaHei',sans-serif;font-variant-numeric:tabular-nums}
@@ -48,13 +50,15 @@ def read_data():
     if len(set(ids)) != len(ref) or len(ref) != 17 or set(ids) != {r["task"] for r in local}:
         raise ValueError("Mismatched task set")
     by_task = {r["task"]: r for r in ref}
-    data = {k: [D(by_task[t][k]) for t in ids] for k, _, _ in RUNS[1:]}
+    data = {k: [D(by_task[t][k]) for t in ids] for k, _, _ in RUNS if k not in OUR_ROWS}
     cost = {}
     for k in {r["variant"] for r in local}:
         subset = [r for r in local if r["variant"] == k]
         rows = {r["task"]: r for r in subset}
         if len(rows) != len(subset) or set(rows) != set(ids):
             raise ValueError(k)
+        if k in data:
+            raise ValueError("Local and published run IDs must be distinct")
         data[k] = [D(rows[t]["multi_o"]) for t in ids]
         if k in STEPS:
             if {r["currency"] for r in subset} != {"CNY"}:
@@ -157,12 +161,12 @@ def origin(zh, ours):
 
 def ranking(zh, small):
     w, header, row, foot = (436, 40, 84, 42) if small else (1060, 54, 70, 43)
-    height = header + 6 * row + foot
+    height = header + len(RUNS) * row + foot
     title = "TB-MathModel 同题均分" if zh else "TB-MathModel on 17 matched tasks"
     desc = (
-        "M 为我们实测，其他五组来自 TB-MathModel 官方。每行对比相同的 17 题。"
+        "M 和 OpenCode 1.19.6 是我们在 DeepSeek Flash High 上的实测。另五组为 TB-MathModel 官方同题结果。"
         if zh
-        else "M is our run. The five other results are from the official TB-MathModel report on the same 17 tasks."
+        else "We ran M and OpenCode 1.19.6 with DeepSeek Flash High. TB-MathModel published the other five runs."
     )
     g = SVG(w, height, title, desc)
     left, score_x, gap_x = (16, 318, 416) if small else (25, 883, 1029)
@@ -179,12 +183,12 @@ def ranking(zh, small):
     for i, (k, name, model) in enumerate(RUNS):
         top = header + i * row
         g.rule(17, top, w - 17, top)
-        hue = "a" if not i else "b" if i == 1 else "other"
+        hue = "a" if k in OUR_ROWS else "b" if k == FABLE else "other"
         face = "a" if not i else "ink"
         g.label(left, top + (22 if small else 29), name, 16 if small else 21, face, weight=700)
         g.label(left, top + (42 if small else 54), model, 15 if small else 18, "muted")
-        owner = origin(zh, k == "M")
-        source_color = "a" if k == "M" else "muted"
+        owner = origin(zh, k in OUR_ROWS)
+        source_color = "a" if k in OUR_ROWS else "muted"
         if small:
             source = ("来源 · " if zh else "Source · ") + owner
             g.label(gap_x, top + 44, source, 13, source_color, "end", 600)
@@ -221,14 +225,15 @@ def ranking(zh, small):
     return g.finish()
 
 
-def head_to_head(zh, small):
+def head_to_head(zh, small, *, opencode=False):
+    ours, other_run = ("OpenCode", "flash_opencode") if opencode else ("M", FABLE)
     w, h = (436, 666) if small else (1060, 493)
-    diff = [x - y for x, y in zip(S["M"], S[FABLE])]
+    diff = [x - y for x, y in zip(S[ours], S[other_run])]
     wins = sum(v >= D("0.005") for v in diff)
     losses = sum(v <= D("-0.005") for v in diff)
     ties = len(diff) - wins - losses
     hi, lo = diff.index(max(diff)), diff.index(min(diff))
-    if (TASKS[hi], TASKS[lo]) != ("mcm-2024-c", "mcm-2024-a"):
+    if TASKS[hi] != ("mcm-2025-c" if opencode else "mcm-2024-c") or TASKS[lo] != "mcm-2024-a":
         raise ValueError("Review task labels")
     tally = f"{wins} 胜 · {ties} 平 · {losses} 负" if zh else f"{wins} wins · {ties} ties · {losses} losses"
     title = "逐题得分" if zh else "Scores by task"
@@ -237,6 +242,13 @@ def head_to_head(zh, small):
         if zh
         else "Our M run against the Claude Code run published by TB-MathModel on the same 17 tasks."
     )
+    if opencode:
+        title = "两次 OpenCode" if zh else ("OpenCode" if small else "OpenCode on the same 17 tasks")
+        desc = (
+            "我们复跑 OpenCode 1.19.6 对比 TB-MathModel 官方发布的 OpenCode 成绩。"
+            if zh
+            else "Our OpenCode 1.19.6 rerun versus the OpenCode result from TB-MathModel."
+        )
     g = SVG(w, h, title, desc + " " + tally)
     pad = 18 if small else 28
     g.label(pad, 36 if small else 42, title, 21 if small else 27, weight=700)
@@ -253,9 +265,21 @@ def head_to_head(zh, small):
             x + 40, Y + (25 if small else 29), origin(zh, not other), 13 if small else 16, color, weight=600
         )
 
-    key(pad, "a", "M · Flash High" if small else "M · DeepSeek Flash High")
-    key(190 if small else 413, "b", "Claude Code · Fable 5.1")
-    if not small:
+    if opencode:
+        key(
+            pad,
+            "a",
+            f"{'Flash High' if small else 'OpenCode 1.19.6 · DeepSeek Flash High'} · {AVG[ours]:.2f}",
+        )
+        key(
+            195 if small else 538,
+            "b",
+            f"{'V4.1 Flash' if small else 'OpenCode · DeepSeek V4.1 Flash'} · {AVG[other_run]:.2f}",
+        )
+    else:
+        key(pad, "a", "M · Flash High" if small else "M · DeepSeek Flash High")
+        key(190 if small else 413, "b", "Claude Code · Fable 5.1")
+    if not small and not opencode:
         g.label(w - pad, Y + 6, "Multi-O  /  100", 18, "muted", "end")
     g.add('<g transform="translate(0,24)">')
     for j, (org, indices) in enumerate([("CUMCM", range(8)), ("MCM", range(8, 17))]):
@@ -285,24 +309,26 @@ def head_to_head(zh, small):
         if j:
             for i in [lo, hi]:
                 x = xs[i - 8]
-                y, y2 = y_of(S["M"][i]), y_of(S[FABLE][i])
+                y, y2 = y_of(S[ours][i]), y_of(S[other_run][i])
                 g.rule(x, y, x, y2, "border", "3 3")
-        for k, style in [(FABLE, "b"), ("M", "a")]:
+        for k, style in [(other_run, "b"), (ours, "a")]:
             ys = [y_of(S[k][i]) for i in indices]
-            g.line(xs, ys, style, 2.7 if k == FABLE else 3.6, "6 6" if k == FABLE else "")
-        for k, style in [(FABLE, "b"), ("M", "a")]:
+            g.line(xs, ys, style, 2.7 if k == other_run else 3.6, "6 6" if k == other_run else "")
+        for k, style in [(other_run, "b"), (ours, "a")]:
             for x, i in zip(xs, indices):
                 tied = abs(diff[i]) < D(".005")
-                r = (5.3 if small else 6.2) if k == FABLE else (3.3 if tied else 4.8 if small else 5.7)
-                g.dot(x, y_of(S[k][i]), style, r, k == FABLE)
+                r = (5.3 if small else 6.2) if k == other_run else (3.3 if tied else 4.8 if small else 5.7)
+                g.dot(x, y_of(S[k][i]), style, r, k == other_run)
     labels = ("MCM 24A · 七鳃鳗", "MCM 24C · 网球") if zh else ("MCM 24A · Lamprey", "MCM 24C · Tennis")
+    if opencode:
+        labels = (labels[0], "MCM 25C · 奥运奖牌" if zh else "MCM 25C · Olympics")
     for j, (i, name) in enumerate(zip([lo, hi], labels)):
         x = pad if small else (28 if not j else 554)
         y = (574 + 37 * j) if small else 428
         length = (w - 2 * pad) if small else 478
         g.rule(x, y - 24 if small else y - 29, x + length, y - 24 if small else y - 29)
         g.label(x, y, name, 15 if small else 18, weight=600)
-        v = f"{S['M'][i]:.2f} vs {S[FABLE][i]:.2f}"
+        v = f"{S[ours][i]:.2f} vs {S[other_run][i]:.2f}"
         g.label(x + (169 if small else 208), y, v, 14 if small else 18, "muted")
         g.label(
             x + length,
@@ -396,8 +422,17 @@ def experiments(zh, small):
     return g.finish()
 
 
+def opencode_scores(zh, small):
+    return head_to_head(zh, small, opencode=True)
+
+
 def render():
-    pictures = {"comparison": ranking, "task-scores": head_to_head, "experiments": experiments}
+    pictures = {
+        "comparison": ranking,
+        "task-scores": head_to_head,
+        "experiments": experiments,
+        "opencode": opencode_scores,
+    }
     for label, draw in pictures.items():
         for zh in (False, True):
             for small in (False, True):
