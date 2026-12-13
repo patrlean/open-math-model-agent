@@ -101,5 +101,43 @@ def report(runs):
               f"{change(a['total_tokens'], b['total_tokens'])} | {cost} | {low:+.2f} to {high:+.2f} |")
 
 
+PUBLISHED = DATA.with_name("published.csv")
+BASELINES = {
+    "claude_fable51": "Claude Code + Fable 5.1",
+    "codex_gpt6_astra": "Codex + GPT-6 Astra",
+    "flash_opencode": "OpenCode + DeepSeek V4.1 Flash",
+    "codex_gpt55_xhigh": "Codex + GPT-5.5 xhigh",
+    "flash_opencode_max": "OpenCode + DeepSeek V4.1 Flash (max)",
+}
+
+
+def report_published(runs):
+    """Compare the highest local mean with the five runs on the identical task set."""
+    winner = max(runs, key=lambda key: aggregate(runs[key])["multi_o"])
+    best = runs[winner]
+    refs = {key: {} for key in BASELINES}
+    with PUBLISHED.open(encoding="utf-8", newline="") as src:
+        reader = csv.DictReader(src)
+        require(reader.fieldnames == ["task", *BASELINES], "published columns")
+        for row in reader:
+            task = row["task"]
+            require(task in best and None not in row, ("published task", task))
+            for key, ref in refs.items():
+                score = D(row[key])
+                require(task not in ref and 0 <= score <= 100, (task, key))
+                ref[task] = {"multi_o": score}
+    print(f"\nBest local mean: {winner} ({aggregate(best)['multi_o']:.4f})")
+    print(f"\n| Published run | Same 17 | {winner} minus run | W/T/L | Omit one task (pp) |")
+    print("|---|---:|---:|---:|---:|")
+    for key, ref in refs.items():
+        require(set(ref) == set(best), (key, "published task set"))
+        score = sum(r["multi_o"] for r in ref.values()) / len(ref)
+        delta, counts, low, high = comparison(ref, best)
+        print(f"| {BASELINES[key]} | {score:.4f} | {delta:+.4f} | {counts} | "
+              f"{low:+.2f} to {high:+.2f} |")
+
+
 if __name__ == "__main__":
-    report(read_metrics(DATA))
+    metrics = read_metrics(DATA)
+    report(metrics)
+    report_published(metrics)

@@ -10,6 +10,22 @@ December 11–13, 2026 · [Upstream revision f4ea69d](https://github.com/wxj630/
 
 Each point represents one DeepSeek Flash High configuration over the same tasks. The vertical axis is zoomed to 52–66. The separate Astra run is priced in USD.
 
+## Our best run against published results
+
+**M scored 64.0259, the highest mean of our 13 local runs.** The [official report](https://github.com/wxj630/terminal-bench-math-modeling/blob/f4ea69de420aff2a9b5cff92c5d76f953b171650/jobs/multimodal-multi-oracle-2023-2025.md#aggregation-sensitivity) lists the 17 tasks with at least two reference papers per task. Their IDs match our task set exactly. We recomputed these means from the [published per-task scores](https://github.com/wxj630/terminal-bench-math-modeling/blob/f4ea69de420aff2a9b5cff92c5d76f953b171650/jobs/multi-oracle-eval.json) using `per_model.*.o_eval`. All five reproduce the corresponding 17-task column. The full leaderboard covers 18 tasks.
+
+| Published run | Same 17 | M minus run | W/T/L | Omit one task (pp) |
+|---|---:|---:|---:|---:|
+| Claude Code + Fable 5.1 | 62.5380 | +1.4878 | 5/6/6 | -3.53 to +5.15 |
+| Codex + GPT-6 Astra | 59.2021 | +4.8238 | 6/5/6 | +0.01 to +7.86 |
+| OpenCode + DeepSeek V4.1 Flash | 57.4423 | +6.5836 | 6/5/6 | +1.88 to +8.12 |
+| Codex + GPT-5.5 xhigh | 57.3794 | +6.6465 | 7/5/5 | +1.95 to +9.28 |
+| OpenCode + DeepSeek V4.1 Flash (max) | 50.9357 | +13.0901 | 8/5/4 | +8.79 to +14.51 |
+
+M finished **1.49 points above Claude Code + Fable 5.1**, the highest published baseline on this subset. M gained 81.82 points on the tennis task. Omitting that task would reverse the mean difference to −3.53 points. Each task has equal weight. We round per-task differences to 0.01 points to count wins, ties and losses.
+
+We selected M as the highest observed mean during development. It had extra compute for an independent solution and a judge. The upstream runs used different models, sampling, tools and budgets. Our OpenCode rerun (60.16) and the upstream OpenCode + DeepSeek V4.1 Flash run (57.44) are separate measurements. Our Astra model label also differs from the one on the published Codex run.
+
 ## Results
 
 Scores average all 17 tasks on a 0–100 scale. The remaining columns give totals for each configuration. **Rows overlap.** Summing the rows would count shared work multiple times.
@@ -129,6 +145,6 @@ Run from the repository root with Python 3.9+ and the standard library.
 python3 docs/tb-mathmodel/check.py
 ```
 
-The [checker](check.py) reads only [results.csv](results.csv). It validates the 17 × 13 grid, no-handoff reuse, candidate fallback, token sums and costs, then prints the two aggregate tables. It makes no API calls. This release supports checking the reported aggregates. Regrading submissions or deduplicating shared requests would require the original private artifacts.
+The [checker](check.py) reads only [results.csv](results.csv) and [published.csv](published.csv). It validates the 17 × 13 grid, no-handoff reuse, candidate fallback, token sums and costs, then selects the highest local mean and checks the published task IDs. It prints the local summary, paired differences and comparisons with the published runs. It makes no API calls. This release supports checking the reported aggregates. Regrading submissions or deduplicating shared requests would require the original private artifacts.
 
 `multi_o` is in points. `valid` indicates a scorable submission. `total_tokens` equals `cached_input + new_input + cache_write + output`. Blank flags are inapplicable. `handoff` records an actual context handoff, and `candidate_ready` records a timely, scorable second solution regardless of whether it was selected.

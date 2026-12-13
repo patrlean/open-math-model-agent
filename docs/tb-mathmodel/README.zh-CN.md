@@ -10,6 +10,22 @@
 
 每个点代表一种 DeepSeek Flash High 配置。纵轴放大到 52 至 66 分。Astra 单独以美元计费，列在下表。
 
+## 最佳方案 M 与公开结果的同题比较
+
+**M 在本地 13 组中最高，均分 64.0259。** [官方报告](https://github.com/wxj630/terminal-bench-math-modeling/blob/f4ea69de420aff2a9b5cff92c5d76f953b171650/jobs/multimodal-multi-oracle-2023-2025.md#aggregation-sensitivity)单列了每题至少有两篇参考论文的 17 题。这些题的 ID 与我们使用的 17 题逐一相同。下表用[上游逐题分数](https://github.com/wxj630/terminal-bench-math-modeling/blob/f4ea69de420aff2a9b5cff92c5d76f953b171650/jobs/multi-oracle-eval.json)中的 `per_model.*.o_eval` 重算，五组均分都与官方该列一致。完整 18 题总榜使用不同的题目范围。
+
+| 公开运行 | 相同 17 题均分 | M 减对照 | M 胜/平/负 | 去掉一题的分差范围 |
+|---|---:|---:|---:|---:|
+| Claude Code + Fable 5.1 | 62.5380 | +1.4878 | 5/6/6 | -3.53 至 +5.15 |
+| Codex + GPT-6 Astra | 59.2021 | +4.8238 | 6/5/6 | +0.01 至 +7.86 |
+| OpenCode + DeepSeek V4.1 Flash | 57.4423 | +6.5836 | 6/5/6 | +1.88 至 +8.12 |
+| Codex + GPT-5.5 xhigh | 57.3794 | +6.6465 | 7/5/5 | +1.95 至 +9.28 |
+| OpenCode + DeepSeek V4.1 Flash (max) | 50.9357 | +13.0901 | 8/5/4 | +8.79 至 +14.51 |
+
+对得分最高的公开对照 Claude Code + Fable 5.1，M 均分高 **1.49 分**。M 在网球题上高 81.82 分，去掉这题后均分差变为 −3.53 分。单题对均值的影响较大。评分时逐题等权，胜平负按分差四舍五入至 0.01 分判断。
+
+基准作者与我们分别运行了实验。M 在开发时比较过的方案中得分最高，也多用了一次独立建模和评选的预算。模型、采样、工具和计算量没有完全匹配。本地复跑的 OpenCode（60.16 分）和公开的 OpenCode + DeepSeek V4.1 Flash（57.44 分）是两份不同的运行记录。本地 Astra 也使用了不同于公开 Codex 实验的模型标识。
+
 ## 结果
 
 Multi-O 分数取 17 题的等权均值，满分 100。其余各列是单组跑完 17 题的合计值。**不同组复用了部分请求，直接相加会重复计算。**
@@ -129,6 +145,6 @@ A 有 1,024 轮主模型请求涉及代码或文件读取。OpenCode 有 684 轮
 python3 docs/tb-mathmodel/check.py
 ```
 
-[核算脚本](check.py) 只读取[逐题数据](results.csv)，检查 17 × 13 条记录是否齐全、未交接时是否复用同一结果、候选缺失时是否保留主解，以及 token 和费用是否一致，然后输出两张汇总表。运行无需密钥，不调用模型。重新评判原提交或核对跨组请求去重需要未公开的原始材料。
+[核算脚本](check.py) 只读取[本地逐题数据](results.csv)和[公开逐题分数](published.csv)，检查 17 × 13 条记录是否齐全、未交接时是否复用同一结果、候选缺失时是否保留主解，以及 token 和费用是否一致，然后选出本地最高均分，核对各组题号，输出本地汇总、配对分差和公开对照三张表。运行无需密钥，不调用模型。重新评判原提交或核对跨组请求去重需要未公开的原始材料。
 
 `multi_o` 是百分制得分，`valid` 表示提交可评分。`total_tokens` 等于 `cached_input + new_input + cache_write + output`。标志列留空表示不适用。`handoff` 表示确实发生过交接，`candidate_ready` 表示独立候选按时且可评分，与最终是否选中无关。

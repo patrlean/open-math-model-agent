@@ -4,7 +4,7 @@
 
 Open Math Model Agent is a local-first workspace for mathematical modeling. Give it a problem and supporting materials, and it can analyze the task, build and test models, write a paper, verify the result, and deliver the final PDF.
 
-[TB-MathModel results on 17 tasks](docs/tb-mathmodel/README.md)
+> **64.03/100 on TB-MathModel** with DeepSeek Flash High. Our best harness used independent modeling and blind selection. It scored **1.49 points above Claude Code + Fable 5.1** (62.54), the strongest published baseline on [the same 17 tasks](https://github.com/wxj630/terminal-bench-math-modeling/blob/f4ea69de420aff2a9b5cff92c5d76f953b171650/jobs/multimodal-multi-oracle-2023-2025.md#aggregation-sensitivity).
 
 ## Motivation
 
@@ -248,18 +248,43 @@ Use `--config path/to/config.yaml` to freeze an alternate experiment configurati
 
 ## TB-MathModel numerical evaluation
 
-In December 2026 we compared solvers on a fixed 17-task subset with DeepSeek Flash High and the Multi-O numerical score. The official board covers 18 tasks. The paper experiments below use a different rubric.
+We compared 13 local runs in December 2026. The scores below use equal task weights and Multi-O on [the 17 tasks with at least two references each](https://github.com/wxj630/terminal-bench-math-modeling/blob/f4ea69de420aff2a9b5cff92c5d76f953b171650/jobs/multimodal-multi-oracle-2023-2025.md#aggregation-sensitivity). We compute differences before rounding. The official leaderboard covers 18 tasks. We did not submit a full-board score.
 
-| Configuration | Mean | Valid | Calls | Tokens | Est. cost |
+| Harness and model | Same 17 tasks | M's lead (points) |
+|---|---:|---:|
+| **Open Math Model Agent · M + DeepSeek Flash High** | **64.03** | — |
+| Claude Code + Fable 5.1 | 62.54 | +1.49 |
+| Codex + GPT-6 Astra | 59.20 | +4.82 |
+| OpenCode + DeepSeek V4.1 Flash | 57.44 | +6.58 |
+| Codex + GPT-5.5 xhigh | 57.38 | +6.65 |
+| OpenCode + DeepSeek V4.1 Flash (max) | 50.94 | +13.09 |
+
+<details>
+<summary>See scores, generation calls and costs for all 13 local runs</summary>
+
+| Run | Multi-O | Valid | Calls | Tokens | Est. cost |
 |---|---:|---:|---:|---:|---:|
-| OpenCode 1.19.6 | 60.16 | 16/17 | 705 | 43,927,995 | CNY 5.60 |
-| D2 · Full history | 62.53 | 17/17 | 1,321 | 127,426,679 | CNY 12.39 |
-| K · 128K handoff | 62.89 | 17/17 | 1,563 | 105,755,518 | CNY 13.20 |
-| M · Full history and blind selection | 64.03 | 17/17 | 1,817 | 142,875,799 | CNY 17.58 |
+| A | 53.9612 | 17/17 | 1,258 | 120,013,252 | CNY 11.6467 |
+| B | 56.5226 | 17/17 | 1,402 | 128,032,695 | CNY 12.5301 |
+| C | 57.1961 | 17/17 | 1,192 | 109,338,085 | CNY 11.1532 |
+| D1 | 60.1135 | 17/17 | 1,259 | 120,789,115 | CNY 12.4600 |
+| OpenCode | 60.1632 | 16/17 | 705 | 43,927,995 | CNY 5.6029 |
+| D1+V | 60.1135 | 17/17 | 1,413 | 123,765,813 | CNY 13.8973 |
+| D2 | 62.5321 | 17/17 | 1,321 | 127,426,679 | CNY 12.3858 |
+| K | 62.8882 | 17/17 | 1,563 | 105,755,518 | CNY 13.2042 |
+| **M** | **64.0259** | 17/17 | 1,817 | 142,875,799 | CNY 17.5801 |
+| KM | 63.1829 | 17/17 | 2,059 | 121,235,973 | CNY 18.4732 |
+| E | 59.6338 | 17/17 | 1,119 | 95,554,581 | CNY 9.8956 |
+| Q | 57.7139 | 17/17 | 1,186 | 106,803,334 | CNY 10.0748 |
+| Astra | 60.4305 | 17/17 | 719 | 18,602,662 | USD 40.0577 |
 
-The entire 1.49-point gain from D2 to M came from one task on Olympic medals. Some runs share requests, so their costs overlap.
+Our own OpenCode rerun scored 60.16. M scored 3.86 points higher at 3.14 times the estimated cost. The published OpenCode results above come from separate runs. Some local runs share requests, so their costs overlap. The [experiment notes](docs/tb-mathmodel/README.md) describe the changes, failures and accounting. The [offline checker](docs/tb-mathmodel/check.py) uses the [local results](docs/tb-mathmodel/results.csv) and [published scores](docs/tb-mathmodel/published.csv).
 
-[See all 13 runs, task comparisons and methods](docs/tb-mathmodel/README.md) · [Per-task CSV](docs/tb-mathmodel/results.csv) · [Offline check](docs/tb-mathmodel/check.py)
+</details>
+
+**Our highest-scoring run, M, combined full history, an independent solve and blind selection.** A judge chose between anonymized submissions before grading. A second solution arrived in time on 11 tasks. The other six kept the main answer. The entire gain over the single solver D2 (62.53) came from the Olympic medals problem.
+
+M beat Claude Code + Fable 5.1 on five tasks, tied on six and lost on six, finishing **1.49 points ahead on average**. Models, budgets and run conditions differed. A single comparison cannot establish a consistent harness advantage.
 
 ## Experiments and ablations
 
