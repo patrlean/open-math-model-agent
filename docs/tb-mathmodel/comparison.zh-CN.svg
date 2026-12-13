@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="587" viewBox="0 0 1060 587" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="657" viewBox="0 0 1060 657" role="img" aria-labelledby="t d">
 <title id="t">TB-MathModel 同题均分</title>
-<desc id="d">M 和 OpenCode 1.19.6 是我们在 DeepSeek Flash High 上的实测。另五组为 TB-MathModel 官方同题结果。</desc>
+<desc id="d">我们实测了 M 和 OpenCode 1.19.6 搭配 DeepSeek Flash High，以及 D 搭配 GPT-6.3 Astra High。另五组由 TB-MathModel 官方发布。</desc>
 <style>svg{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,'PingFang SC','Microsoft YaHei',sans-serif;font-variant-numeric:tabular-nums}
 .bg{fill:#fff}.border{stroke:#d6dee7}.rule{stroke:#dfe5ec}.mid{stroke:#e7ecf0}
 .band{fill:#e7f7f2}.wash{fill:#f5f8fb}.ink{color:#16283d}.muted{color:#51657b}
@@ -10,7 +10,7 @@
 .band{fill:#123830}.wash{fill:#151e29}.ink{color:#eef4fb}.muted{color:#adbed1}
 .a{color:#51d9b6}.b{color:#b7afff}.other{color:#8fa8c2}.cost{color:#ffb67c}
 }</style>
-<rect class="bg" fill="currentColor" x="0" y="0" width="1060" height="587" rx="14"/>
+<rect class="bg" fill="currentColor" x="0" y="0" width="1060" height="657" rx="14"/>
 <text x="25" y="34" class="muted" fill="currentColor" font-weight="600" font-size="19" text-anchor="start">框架与模型</text>
 <text x="385" y="34" class="muted" fill="currentColor" font-weight="600" font-size="19" text-anchor="middle">来源</text>
 <text x="541" y="34" class="muted" fill="currentColor" font-weight="600" font-size="18" text-anchor="middle">CUMCM · 8</text>
@@ -74,141 +74,168 @@
 <circle cx="760.25" cy="162.14" r="2.5" class="b" fill="currentColor"/>
 <circle cx="779" cy="162.85" r="2.5" class="b" fill="currentColor"/>
 <path d="M17 194L1043 194" class="rule" fill="none" stroke-width="1.25"/>
-<text x="25" y="223" class="ink" fill="currentColor" font-weight="700" font-size="21" text-anchor="start">OpenCode 1.19.6</text>
-<text x="25" y="248" class="muted" fill="currentColor" font-weight="500" font-size="18" text-anchor="start">DeepSeek Flash High</text>
+<text x="25" y="223" class="ink" fill="currentColor" font-weight="700" font-size="21" text-anchor="start">Open Math Model Agent · D</text>
+<text x="25" y="248" class="muted" fill="currentColor" font-weight="500" font-size="18" text-anchor="start">GPT-6.3 Astra High</text>
 <text x="385" y="235" class="a" fill="currentColor" font-weight="600" font-size="16" text-anchor="middle">我们实测</text>
-<text x="883" y="239" class="ink" fill="currentColor" font-weight="700" font-size="29" text-anchor="end">60.16</text>
-<text x="1029" y="239" class="muted" fill="currentColor" font-weight="600" font-size="21" text-anchor="end">+3.86</text>
+<text x="883" y="239" class="ink" fill="currentColor" font-weight="700" font-size="29" text-anchor="end">60.43</text>
+<text x="1029" y="239" class="muted" fill="currentColor" font-weight="600" font-size="21" text-anchor="end">+3.60</text>
 <path d="M475 229.5L607 229.5" class="border" fill="none" stroke-width="1.25" stroke-dasharray="3 4"/>
-<polyline points="475,216.86 493.86,222.49 512.71,224.19 531.57,217.15 550.43,215.72 569.29,215.92 588.14,216.99 607,220.18" class="a" stroke="currentColor" fill="none" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="475" cy="216.86" r="2.5" class="a" fill="currentColor"/>
-<circle cx="493.86" cy="222.49" r="2.5" class="a" fill="currentColor"/>
+<polyline points="475,215.57 493.86,212.04 512.71,224.19 531.57,217.15 550.43,215.72 569.29,224.2 588.14,214.73 607,220.18" class="a" stroke="currentColor" fill="none" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="475" cy="215.57" r="2.5" class="a" fill="currentColor"/>
+<circle cx="493.86" cy="212.04" r="2.5" class="a" fill="currentColor"/>
 <circle cx="512.71" cy="224.19" r="2.5" class="a" fill="currentColor"/>
 <circle cx="531.57" cy="217.15" r="2.5" class="a" fill="currentColor"/>
 <circle cx="550.43" cy="215.72" r="2.5" class="a" fill="currentColor"/>
-<circle cx="569.29" cy="215.92" r="2.5" class="a" fill="currentColor"/>
-<circle cx="588.14" cy="216.99" r="2.5" class="a" fill="currentColor"/>
+<circle cx="569.29" cy="224.2" r="2.5" class="a" fill="currentColor"/>
+<circle cx="588.14" cy="214.73" r="2.5" class="a" fill="currentColor"/>
 <circle cx="607" cy="220.18" r="2.5" class="a" fill="currentColor"/>
 <path d="M629 229.5L779 229.5" class="border" fill="none" stroke-width="1.25" stroke-dasharray="3 4"/>
-<polyline points="629,236.61 647.75,232.04 666.5,228.04 685.25,248 704,211 722.75,244.64 741.5,233.97 760.25,232.14 779,221.63" class="a" stroke="currentColor" fill="none" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="629,236.61 647.75,232.04 666.5,229.58 685.25,240.62 704,211 722.75,244.64 741.5,244.01 760.25,232.14 779,221.46" class="a" stroke="currentColor" fill="none" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="629" cy="236.61" r="2.5" class="a" fill="currentColor"/>
 <circle cx="647.75" cy="232.04" r="2.5" class="a" fill="currentColor"/>
-<circle cx="666.5" cy="228.04" r="2.5" class="a" fill="currentColor"/>
-<circle cx="685.25" cy="248" r="2.5" class="a" fill="currentColor"/>
+<circle cx="666.5" cy="229.58" r="2.5" class="a" fill="currentColor"/>
+<circle cx="685.25" cy="240.62" r="2.5" class="a" fill="currentColor"/>
 <circle cx="704" cy="211" r="2.5" class="a" fill="currentColor"/>
 <circle cx="722.75" cy="244.64" r="2.5" class="a" fill="currentColor"/>
-<circle cx="741.5" cy="233.97" r="2.5" class="a" fill="currentColor"/>
+<circle cx="741.5" cy="244.01" r="2.5" class="a" fill="currentColor"/>
 <circle cx="760.25" cy="232.14" r="2.5" class="a" fill="currentColor"/>
-<circle cx="779" cy="221.63" r="2.5" class="a" fill="currentColor"/>
+<circle cx="779" cy="221.46" r="2.5" class="a" fill="currentColor"/>
 <path d="M17 264L1043 264" class="rule" fill="none" stroke-width="1.25"/>
-<text x="25" y="293" class="ink" fill="currentColor" font-weight="700" font-size="21" text-anchor="start">Codex</text>
-<text x="25" y="318" class="muted" fill="currentColor" font-weight="500" font-size="18" text-anchor="start">GPT-6 Astra</text>
-<text x="385" y="305" class="muted" fill="currentColor" font-weight="600" font-size="16" text-anchor="middle">TB-MathModel 官方</text>
-<text x="883" y="309" class="ink" fill="currentColor" font-weight="700" font-size="29" text-anchor="end">59.20</text>
-<text x="1029" y="309" class="muted" fill="currentColor" font-weight="600" font-size="21" text-anchor="end">+4.82</text>
+<text x="25" y="293" class="ink" fill="currentColor" font-weight="700" font-size="21" text-anchor="start">OpenCode 1.19.6</text>
+<text x="25" y="318" class="muted" fill="currentColor" font-weight="500" font-size="18" text-anchor="start">DeepSeek Flash High</text>
+<text x="385" y="305" class="a" fill="currentColor" font-weight="600" font-size="16" text-anchor="middle">我们实测</text>
+<text x="883" y="309" class="ink" fill="currentColor" font-weight="700" font-size="29" text-anchor="end">60.16</text>
+<text x="1029" y="309" class="muted" fill="currentColor" font-weight="600" font-size="21" text-anchor="end">+3.86</text>
 <path d="M475 299.5L607 299.5" class="border" fill="none" stroke-width="1.25" stroke-dasharray="3 4"/>
-<polyline points="475,286.44 493.86,281 512.71,294.19 531.57,287.15 550.43,281 569.29,285.12 588.14,286.29 607,309.14" class="other" stroke="currentColor" fill="none" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="475" cy="286.44" r="2.5" class="other" fill="currentColor"/>
-<circle cx="493.86" cy="281" r="2.5" class="other" fill="currentColor"/>
-<circle cx="512.71" cy="294.19" r="2.5" class="other" fill="currentColor"/>
-<circle cx="531.57" cy="287.15" r="2.5" class="other" fill="currentColor"/>
-<circle cx="550.43" cy="281" r="2.5" class="other" fill="currentColor"/>
-<circle cx="569.29" cy="285.12" r="2.5" class="other" fill="currentColor"/>
-<circle cx="588.14" cy="286.29" r="2.5" class="other" fill="currentColor"/>
-<circle cx="607" cy="309.14" r="2.5" class="other" fill="currentColor"/>
+<polyline points="475,286.86 493.86,292.49 512.71,294.19 531.57,287.15 550.43,285.72 569.29,285.92 588.14,286.99 607,290.18" class="a" stroke="currentColor" fill="none" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="475" cy="286.86" r="2.5" class="a" fill="currentColor"/>
+<circle cx="493.86" cy="292.49" r="2.5" class="a" fill="currentColor"/>
+<circle cx="512.71" cy="294.19" r="2.5" class="a" fill="currentColor"/>
+<circle cx="531.57" cy="287.15" r="2.5" class="a" fill="currentColor"/>
+<circle cx="550.43" cy="285.72" r="2.5" class="a" fill="currentColor"/>
+<circle cx="569.29" cy="285.92" r="2.5" class="a" fill="currentColor"/>
+<circle cx="588.14" cy="286.99" r="2.5" class="a" fill="currentColor"/>
+<circle cx="607" cy="290.18" r="2.5" class="a" fill="currentColor"/>
 <path d="M629 299.5L779 299.5" class="border" fill="none" stroke-width="1.25" stroke-dasharray="3 4"/>
-<polyline points="629,317.15 647.75,311.65 666.5,304.96 685.25,286.84 704,281 722.75,314.64 741.5,312.31 760.25,302.14 779,292.6" class="other" stroke="currentColor" fill="none" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="629" cy="317.15" r="2.5" class="other" fill="currentColor"/>
-<circle cx="647.75" cy="311.65" r="2.5" class="other" fill="currentColor"/>
-<circle cx="666.5" cy="304.96" r="2.5" class="other" fill="currentColor"/>
-<circle cx="685.25" cy="286.84" r="2.5" class="other" fill="currentColor"/>
-<circle cx="704" cy="281" r="2.5" class="other" fill="currentColor"/>
-<circle cx="722.75" cy="314.64" r="2.5" class="other" fill="currentColor"/>
-<circle cx="741.5" cy="312.31" r="2.5" class="other" fill="currentColor"/>
-<circle cx="760.25" cy="302.14" r="2.5" class="other" fill="currentColor"/>
-<circle cx="779" cy="292.6" r="2.5" class="other" fill="currentColor"/>
+<polyline points="629,306.61 647.75,302.04 666.5,298.04 685.25,318 704,281 722.75,314.64 741.5,303.97 760.25,302.14 779,291.63" class="a" stroke="currentColor" fill="none" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="629" cy="306.61" r="2.5" class="a" fill="currentColor"/>
+<circle cx="647.75" cy="302.04" r="2.5" class="a" fill="currentColor"/>
+<circle cx="666.5" cy="298.04" r="2.5" class="a" fill="currentColor"/>
+<circle cx="685.25" cy="318" r="2.5" class="a" fill="currentColor"/>
+<circle cx="704" cy="281" r="2.5" class="a" fill="currentColor"/>
+<circle cx="722.75" cy="314.64" r="2.5" class="a" fill="currentColor"/>
+<circle cx="741.5" cy="303.97" r="2.5" class="a" fill="currentColor"/>
+<circle cx="760.25" cy="302.14" r="2.5" class="a" fill="currentColor"/>
+<circle cx="779" cy="291.63" r="2.5" class="a" fill="currentColor"/>
 <path d="M17 334L1043 334" class="rule" fill="none" stroke-width="1.25"/>
-<text x="25" y="363" class="ink" fill="currentColor" font-weight="700" font-size="21" text-anchor="start">OpenCode</text>
-<text x="25" y="388" class="muted" fill="currentColor" font-weight="500" font-size="18" text-anchor="start">DeepSeek V4.1 Flash</text>
+<text x="25" y="363" class="ink" fill="currentColor" font-weight="700" font-size="21" text-anchor="start">Codex</text>
+<text x="25" y="388" class="muted" fill="currentColor" font-weight="500" font-size="18" text-anchor="start">GPT-6 Astra</text>
 <text x="385" y="375" class="muted" fill="currentColor" font-weight="600" font-size="16" text-anchor="middle">TB-MathModel 官方</text>
-<text x="883" y="379" class="ink" fill="currentColor" font-weight="700" font-size="29" text-anchor="end">57.44</text>
-<text x="1029" y="379" class="muted" fill="currentColor" font-weight="600" font-size="21" text-anchor="end">+6.58</text>
+<text x="883" y="379" class="ink" fill="currentColor" font-weight="700" font-size="29" text-anchor="end">59.20</text>
+<text x="1029" y="379" class="muted" fill="currentColor" font-weight="600" font-size="21" text-anchor="end">+4.82</text>
 <path d="M475 369.5L607 369.5" class="border" fill="none" stroke-width="1.25" stroke-dasharray="3 4"/>
-<polyline points="475,358.33 493.86,366.06 512.71,364.19 531.57,357.15 550.43,355.72 569.29,364.39 588.14,358.86 607,359.73" class="other" stroke="currentColor" fill="none" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="475" cy="358.33" r="2.5" class="other" fill="currentColor"/>
-<circle cx="493.86" cy="366.06" r="2.5" class="other" fill="currentColor"/>
+<polyline points="475,356.44 493.86,351 512.71,364.19 531.57,357.15 550.43,351 569.29,355.12 588.14,356.29 607,379.14" class="other" stroke="currentColor" fill="none" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="475" cy="356.44" r="2.5" class="other" fill="currentColor"/>
+<circle cx="493.86" cy="351" r="2.5" class="other" fill="currentColor"/>
 <circle cx="512.71" cy="364.19" r="2.5" class="other" fill="currentColor"/>
 <circle cx="531.57" cy="357.15" r="2.5" class="other" fill="currentColor"/>
-<circle cx="550.43" cy="355.72" r="2.5" class="other" fill="currentColor"/>
-<circle cx="569.29" cy="364.39" r="2.5" class="other" fill="currentColor"/>
-<circle cx="588.14" cy="358.86" r="2.5" class="other" fill="currentColor"/>
-<circle cx="607" cy="359.73" r="2.5" class="other" fill="currentColor"/>
+<circle cx="550.43" cy="351" r="2.5" class="other" fill="currentColor"/>
+<circle cx="569.29" cy="355.12" r="2.5" class="other" fill="currentColor"/>
+<circle cx="588.14" cy="356.29" r="2.5" class="other" fill="currentColor"/>
+<circle cx="607" cy="379.14" r="2.5" class="other" fill="currentColor"/>
 <path d="M629 369.5L779 369.5" class="border" fill="none" stroke-width="1.25" stroke-dasharray="3 4"/>
-<polyline points="629,377.74 647.75,372.04 666.5,367.13 685.25,365.46 704,351 722.75,384.64 741.5,383.26 760.25,372.14 779,376.85" class="other" stroke="currentColor" fill="none" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="629" cy="377.74" r="2.5" class="other" fill="currentColor"/>
-<circle cx="647.75" cy="372.04" r="2.5" class="other" fill="currentColor"/>
-<circle cx="666.5" cy="367.13" r="2.5" class="other" fill="currentColor"/>
-<circle cx="685.25" cy="365.46" r="2.5" class="other" fill="currentColor"/>
+<polyline points="629,387.15 647.75,381.65 666.5,374.96 685.25,356.84 704,351 722.75,384.64 741.5,382.31 760.25,372.14 779,362.6" class="other" stroke="currentColor" fill="none" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="629" cy="387.15" r="2.5" class="other" fill="currentColor"/>
+<circle cx="647.75" cy="381.65" r="2.5" class="other" fill="currentColor"/>
+<circle cx="666.5" cy="374.96" r="2.5" class="other" fill="currentColor"/>
+<circle cx="685.25" cy="356.84" r="2.5" class="other" fill="currentColor"/>
 <circle cx="704" cy="351" r="2.5" class="other" fill="currentColor"/>
 <circle cx="722.75" cy="384.64" r="2.5" class="other" fill="currentColor"/>
-<circle cx="741.5" cy="383.26" r="2.5" class="other" fill="currentColor"/>
+<circle cx="741.5" cy="382.31" r="2.5" class="other" fill="currentColor"/>
 <circle cx="760.25" cy="372.14" r="2.5" class="other" fill="currentColor"/>
-<circle cx="779" cy="376.85" r="2.5" class="other" fill="currentColor"/>
+<circle cx="779" cy="362.6" r="2.5" class="other" fill="currentColor"/>
 <path d="M17 404L1043 404" class="rule" fill="none" stroke-width="1.25"/>
-<text x="25" y="433" class="ink" fill="currentColor" font-weight="700" font-size="21" text-anchor="start">Codex</text>
-<text x="25" y="458" class="muted" fill="currentColor" font-weight="500" font-size="18" text-anchor="start">GPT-5.5 xhigh</text>
+<text x="25" y="433" class="ink" fill="currentColor" font-weight="700" font-size="21" text-anchor="start">OpenCode</text>
+<text x="25" y="458" class="muted" fill="currentColor" font-weight="500" font-size="18" text-anchor="start">DeepSeek V4.1 Flash</text>
 <text x="385" y="445" class="muted" fill="currentColor" font-weight="600" font-size="16" text-anchor="middle">TB-MathModel 官方</text>
-<text x="883" y="449" class="ink" fill="currentColor" font-weight="700" font-size="29" text-anchor="end">57.38</text>
-<text x="1029" y="449" class="muted" fill="currentColor" font-weight="600" font-size="21" text-anchor="end">+6.65</text>
+<text x="883" y="449" class="ink" fill="currentColor" font-weight="700" font-size="29" text-anchor="end">57.44</text>
+<text x="1029" y="449" class="muted" fill="currentColor" font-weight="600" font-size="21" text-anchor="end">+6.58</text>
 <path d="M475 439.5L607 439.5" class="border" fill="none" stroke-width="1.25" stroke-dasharray="3 4"/>
-<polyline points="475,428.23 493.86,424.07 512.71,434.19 531.57,427.15 550.43,425.72 569.29,421.11 588.14,428.28 607,447.01" class="other" stroke="currentColor" fill="none" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="475" cy="428.23" r="2.5" class="other" fill="currentColor"/>
-<circle cx="493.86" cy="424.07" r="2.5" class="other" fill="currentColor"/>
+<polyline points="475,428.33 493.86,436.06 512.71,434.19 531.57,427.15 550.43,425.72 569.29,434.39 588.14,428.86 607,429.73" class="other" stroke="currentColor" fill="none" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="475" cy="428.33" r="2.5" class="other" fill="currentColor"/>
+<circle cx="493.86" cy="436.06" r="2.5" class="other" fill="currentColor"/>
 <circle cx="512.71" cy="434.19" r="2.5" class="other" fill="currentColor"/>
 <circle cx="531.57" cy="427.15" r="2.5" class="other" fill="currentColor"/>
 <circle cx="550.43" cy="425.72" r="2.5" class="other" fill="currentColor"/>
-<circle cx="569.29" cy="421.11" r="2.5" class="other" fill="currentColor"/>
-<circle cx="588.14" cy="428.28" r="2.5" class="other" fill="currentColor"/>
-<circle cx="607" cy="447.01" r="2.5" class="other" fill="currentColor"/>
+<circle cx="569.29" cy="434.39" r="2.5" class="other" fill="currentColor"/>
+<circle cx="588.14" cy="428.86" r="2.5" class="other" fill="currentColor"/>
+<circle cx="607" cy="429.73" r="2.5" class="other" fill="currentColor"/>
 <path d="M629 439.5L779 439.5" class="border" fill="none" stroke-width="1.25" stroke-dasharray="3 4"/>
-<polyline points="629,447.74 647.75,442.04 666.5,442.85 685.25,454.03 704,421 722.75,454.64 741.5,453.23 760.25,442.14 779,431.66" class="other" stroke="currentColor" fill="none" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="629,447.74 647.75,442.04 666.5,437.13 685.25,435.46 704,421 722.75,454.64 741.5,453.26 760.25,442.14 779,446.85" class="other" stroke="currentColor" fill="none" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="629" cy="447.74" r="2.5" class="other" fill="currentColor"/>
 <circle cx="647.75" cy="442.04" r="2.5" class="other" fill="currentColor"/>
-<circle cx="666.5" cy="442.85" r="2.5" class="other" fill="currentColor"/>
-<circle cx="685.25" cy="454.03" r="2.5" class="other" fill="currentColor"/>
+<circle cx="666.5" cy="437.13" r="2.5" class="other" fill="currentColor"/>
+<circle cx="685.25" cy="435.46" r="2.5" class="other" fill="currentColor"/>
 <circle cx="704" cy="421" r="2.5" class="other" fill="currentColor"/>
 <circle cx="722.75" cy="454.64" r="2.5" class="other" fill="currentColor"/>
-<circle cx="741.5" cy="453.23" r="2.5" class="other" fill="currentColor"/>
+<circle cx="741.5" cy="453.26" r="2.5" class="other" fill="currentColor"/>
 <circle cx="760.25" cy="442.14" r="2.5" class="other" fill="currentColor"/>
-<circle cx="779" cy="431.66" r="2.5" class="other" fill="currentColor"/>
+<circle cx="779" cy="446.85" r="2.5" class="other" fill="currentColor"/>
 <path d="M17 474L1043 474" class="rule" fill="none" stroke-width="1.25"/>
-<text x="25" y="503" class="ink" fill="currentColor" font-weight="700" font-size="21" text-anchor="start">OpenCode</text>
-<text x="25" y="528" class="muted" fill="currentColor" font-weight="500" font-size="18" text-anchor="start">DeepSeek V4.1 Flash (max)</text>
+<text x="25" y="503" class="ink" fill="currentColor" font-weight="700" font-size="21" text-anchor="start">Codex</text>
+<text x="25" y="528" class="muted" fill="currentColor" font-weight="500" font-size="18" text-anchor="start">GPT-5.5 xhigh</text>
 <text x="385" y="515" class="muted" fill="currentColor" font-weight="600" font-size="16" text-anchor="middle">TB-MathModel 官方</text>
-<text x="883" y="519" class="ink" fill="currentColor" font-weight="700" font-size="29" text-anchor="end">50.94</text>
-<text x="1029" y="519" class="muted" fill="currentColor" font-weight="600" font-size="21" text-anchor="end">+13.09</text>
+<text x="883" y="519" class="ink" fill="currentColor" font-weight="700" font-size="29" text-anchor="end">57.38</text>
+<text x="1029" y="519" class="muted" fill="currentColor" font-weight="600" font-size="21" text-anchor="end">+6.65</text>
 <path d="M475 509.5L607 509.5" class="border" fill="none" stroke-width="1.25" stroke-dasharray="3 4"/>
-<polyline points="475,497.81 493.86,503.66 512.71,504.19 531.57,497.15 550.43,495.72 569.29,528 588.14,495.38 607,511.65" class="other" stroke="currentColor" fill="none" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="475" cy="497.81" r="2.5" class="other" fill="currentColor"/>
-<circle cx="493.86" cy="503.66" r="2.5" class="other" fill="currentColor"/>
+<polyline points="475,498.23 493.86,494.07 512.71,504.19 531.57,497.15 550.43,495.72 569.29,491.11 588.14,498.28 607,517.01" class="other" stroke="currentColor" fill="none" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="475" cy="498.23" r="2.5" class="other" fill="currentColor"/>
+<circle cx="493.86" cy="494.07" r="2.5" class="other" fill="currentColor"/>
 <circle cx="512.71" cy="504.19" r="2.5" class="other" fill="currentColor"/>
 <circle cx="531.57" cy="497.15" r="2.5" class="other" fill="currentColor"/>
 <circle cx="550.43" cy="495.72" r="2.5" class="other" fill="currentColor"/>
-<circle cx="569.29" cy="528" r="2.5" class="other" fill="currentColor"/>
-<circle cx="588.14" cy="495.38" r="2.5" class="other" fill="currentColor"/>
-<circle cx="607" cy="511.65" r="2.5" class="other" fill="currentColor"/>
+<circle cx="569.29" cy="491.11" r="2.5" class="other" fill="currentColor"/>
+<circle cx="588.14" cy="498.28" r="2.5" class="other" fill="currentColor"/>
+<circle cx="607" cy="517.01" r="2.5" class="other" fill="currentColor"/>
 <path d="M629 509.5L779 509.5" class="border" fill="none" stroke-width="1.25" stroke-dasharray="3 4"/>
-<polyline points="629,516.61 647.75,512.04 666.5,516.75 685.25,522.69 704,491 722.75,524.64 741.5,521.64 760.25,512.14 779,504.54" class="other" stroke="currentColor" fill="none" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="629" cy="516.61" r="2.5" class="other" fill="currentColor"/>
+<polyline points="629,517.74 647.75,512.04 666.5,512.85 685.25,524.03 704,491 722.75,524.64 741.5,523.23 760.25,512.14 779,501.66" class="other" stroke="currentColor" fill="none" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="629" cy="517.74" r="2.5" class="other" fill="currentColor"/>
 <circle cx="647.75" cy="512.04" r="2.5" class="other" fill="currentColor"/>
-<circle cx="666.5" cy="516.75" r="2.5" class="other" fill="currentColor"/>
-<circle cx="685.25" cy="522.69" r="2.5" class="other" fill="currentColor"/>
+<circle cx="666.5" cy="512.85" r="2.5" class="other" fill="currentColor"/>
+<circle cx="685.25" cy="524.03" r="2.5" class="other" fill="currentColor"/>
 <circle cx="704" cy="491" r="2.5" class="other" fill="currentColor"/>
 <circle cx="722.75" cy="524.64" r="2.5" class="other" fill="currentColor"/>
-<circle cx="741.5" cy="521.64" r="2.5" class="other" fill="currentColor"/>
+<circle cx="741.5" cy="523.23" r="2.5" class="other" fill="currentColor"/>
 <circle cx="760.25" cy="512.14" r="2.5" class="other" fill="currentColor"/>
-<circle cx="779" cy="504.54" r="2.5" class="other" fill="currentColor"/>
+<circle cx="779" cy="501.66" r="2.5" class="other" fill="currentColor"/>
 <path d="M17 544L1043 544" class="rule" fill="none" stroke-width="1.25"/>
-<text x="25" y="572" class="muted" fill="currentColor" font-weight="500" font-size="17" text-anchor="start">每个点代表一题，纵轴统一为 0–100 分，虚线为 50 分。分差按未舍入的均分计算。</text>
-<rect class="border" x="0.75" y="0.75" rx="14" width="1058.5" height="585.5" fill="none" stroke-width="1.5"/>
+<text x="25" y="573" class="ink" fill="currentColor" font-weight="700" font-size="21" text-anchor="start">OpenCode</text>
+<text x="25" y="598" class="muted" fill="currentColor" font-weight="500" font-size="18" text-anchor="start">DeepSeek V4.1 Flash (max)</text>
+<text x="385" y="585" class="muted" fill="currentColor" font-weight="600" font-size="16" text-anchor="middle">TB-MathModel 官方</text>
+<text x="883" y="589" class="ink" fill="currentColor" font-weight="700" font-size="29" text-anchor="end">50.94</text>
+<text x="1029" y="589" class="muted" fill="currentColor" font-weight="600" font-size="21" text-anchor="end">+13.09</text>
+<path d="M475 579.5L607 579.5" class="border" fill="none" stroke-width="1.25" stroke-dasharray="3 4"/>
+<polyline points="475,567.81 493.86,573.66 512.71,574.19 531.57,567.15 550.43,565.72 569.29,598 588.14,565.38 607,581.65" class="other" stroke="currentColor" fill="none" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="475" cy="567.81" r="2.5" class="other" fill="currentColor"/>
+<circle cx="493.86" cy="573.66" r="2.5" class="other" fill="currentColor"/>
+<circle cx="512.71" cy="574.19" r="2.5" class="other" fill="currentColor"/>
+<circle cx="531.57" cy="567.15" r="2.5" class="other" fill="currentColor"/>
+<circle cx="550.43" cy="565.72" r="2.5" class="other" fill="currentColor"/>
+<circle cx="569.29" cy="598" r="2.5" class="other" fill="currentColor"/>
+<circle cx="588.14" cy="565.38" r="2.5" class="other" fill="currentColor"/>
+<circle cx="607" cy="581.65" r="2.5" class="other" fill="currentColor"/>
+<path d="M629 579.5L779 579.5" class="border" fill="none" stroke-width="1.25" stroke-dasharray="3 4"/>
+<polyline points="629,586.61 647.75,582.04 666.5,586.75 685.25,592.69 704,561 722.75,594.64 741.5,591.64 760.25,582.14 779,574.54" class="other" stroke="currentColor" fill="none" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="629" cy="586.61" r="2.5" class="other" fill="currentColor"/>
+<circle cx="647.75" cy="582.04" r="2.5" class="other" fill="currentColor"/>
+<circle cx="666.5" cy="586.75" r="2.5" class="other" fill="currentColor"/>
+<circle cx="685.25" cy="592.69" r="2.5" class="other" fill="currentColor"/>
+<circle cx="704" cy="561" r="2.5" class="other" fill="currentColor"/>
+<circle cx="722.75" cy="594.64" r="2.5" class="other" fill="currentColor"/>
+<circle cx="741.5" cy="591.64" r="2.5" class="other" fill="currentColor"/>
+<circle cx="760.25" cy="582.14" r="2.5" class="other" fill="currentColor"/>
+<circle cx="779" cy="574.54" r="2.5" class="other" fill="currentColor"/>
+<path d="M17 614L1043 614" class="rule" fill="none" stroke-width="1.25"/>
+<text x="25" y="642" class="muted" fill="currentColor" font-weight="500" font-size="17" text-anchor="start">每个点代表一题，纵轴统一为 0–100 分，虚线为 50 分。分差按未舍入的均分计算。</text>
+<rect class="border" x="0.75" y="0.75" rx="14" width="1058.5" height="655.5" fill="none" stroke-width="1.5"/>
 </svg>

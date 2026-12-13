@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="493" viewBox="0 0 1060 493" role="img" aria-labelledby="t d">
+<title id="t">同一 D 框架下的两种模型</title>
+<desc id="d">我们实测 GPT-6.3 Astra High 与 DeepSeek Flash High（D2），两组均为 D 框架、相同 17 题。 Astra 5 胜 · 7 平 · 5 负</desc>
+<style>svg{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,'PingFang SC','Microsoft YaHei',sans-serif;font-variant-numeric:tabular-nums}
+.bg{fill:#fff}.border{stroke:#d6dee7}.rule{stroke:#dfe5ec}.mid{stroke:#e7ecf0}
+.band{fill:#e7f7f2}.wash{fill:#f5f8fb}.ink{color:#16283d}.muted{color:#51657b}
+.a{color:#00755d}.b{color:#6358bb}.other{color:#667f98}.cost{color:#a04b14}
+@media(prefers-color-scheme:dark){
+.bg{fill:#0d1117}.border{stroke:#313e4c}.rule{stroke:#2c3743}.mid{stroke:#263340}
+.band{fill:#123830}.wash{fill:#151e29}.ink{color:#eef4fb}.muted{color:#adbed1}
+.a{color:#51d9b6}.b{color:#b7afff}.other{color:#8fa8c2}.cost{color:#ffb67c}
+}</style>
+<rect class="bg" fill="currentColor" x="0" y="0" width="1060" height="493" rx="14"/>
+<text x="28" y="42" class="ink" fill="currentColor" font-weight="700" font-size="27" text-anchor="start">同一 D 框架下的两种模型</text>
+<text x="1032" y="41" class="muted" fill="currentColor" font-weight="600" font-size="20" text-anchor="end">Astra 5 胜 · 7 平 · 5 负</text>
+<polyline points="28,81 59,81" class="a" stroke="currentColor" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="43" cy="81" r="5.0" class="a" fill="currentColor"/>
+<text x="68" y="87" class="ink" fill="currentColor" font-weight="600" font-size="18" text-anchor="start">GPT-6.3 Astra High · 60.43</text>
+<text x="68" y="110" class="a" fill="currentColor" font-weight="600" font-size="16" text-anchor="start">我们实测</text>
+<polyline points="524,81 555,81" class="other" stroke="currentColor" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<rect x="534" y="76" width="10.0" height="10.0" rx="1" transform="rotate(45 539 81)" class="bg other" stroke="currentColor" stroke-width="2.5"/>
+<text x="564" y="87" class="ink" fill="currentColor" font-weight="600" font-size="18" text-anchor="start">DeepSeek Flash High (D2) · 62.53</text>
+<text x="564" y="110" class="a" fill="currentColor" font-weight="600" font-size="16" text-anchor="start">我们实测</text>
+<g transform="translate(0,24)">
+<text x="76" y="126" class="muted" fill="currentColor" font-weight="650" font-size="19" text-anchor="start">CUMCM</text>
+<path d="M71 351L489 351" class="border" fill="none" stroke-width="1.25"/>
+<text x="64" y="356" class="muted" fill="currentColor" font-weight="500" font-size="16" text-anchor="end">0</text>
+<path d="M71 300.25L489 300.25" class="rule" fill="none" stroke-width="1.25"/>
+<text x="64" y="305.25" class="muted" fill="currentColor" font-weight="500" font-size="16" text-anchor="end">25</text>
+<path d="M71 249.5L489 249.5" class="rule" fill="none" stroke-width="1.25"/>
+<text x="64" y="254.5" class="muted" fill="currentColor" font-weight="500" font-size="16" text-anchor="end">50</text>
+<path d="M71 198.75L489 198.75" class="rule" fill="none" stroke-width="1.25"/>
+<text x="64" y="203.75" class="muted" fill="currentColor" font-weight="500" font-size="16" text-anchor="end">75</text>
+<path d="M71 148L489 148" class="rule" fill="none" stroke-width="1.25"/>
+<text x="64" y="153" class="muted" fill="currentColor" font-weight="500" font-size="16" text-anchor="end">100</text>
+<text x="76" y="377" class="muted" fill="currentColor" font-weight="500" font-size="17" text-anchor="middle">23A</text>
+<text x="134.29" y="377" class="ink" fill="currentColor" font-weight="700" font-size="17" text-anchor="middle">23B</text>
+<text x="192.57" y="377" class="muted" fill="currentColor" font-weight="500" font-size="17" text-anchor="middle">23C</text>
+<text x="250.86" y="377" class="muted" fill="currentColor" font-weight="500" font-size="17" text-anchor="middle">24A</text>
+<text x="309.14" y="377" class="muted" fill="currentColor" font-weight="500" font-size="17" text-anchor="middle">24B</text>
+<text x="367.43" y="377" class="muted" fill="currentColor" font-weight="500" font-size="17" text-anchor="middle">24C</text>
+<text x="425.71" y="377" class="muted" fill="currentColor" font-weight="500" font-size="17" text-anchor="middle">25B</text>
+<text x="484" y="377" class="muted" fill="currentColor" font-weight="500" font-size="17" text-anchor="middle">25C</text>
+<path d="M134.29 153.72L134.29 236.86" class="border" fill="none" stroke-width="1.25" stroke-dasharray="3 3"/>
+<polyline points="76,194.45 134.29,236.86 192.57,220.37 250.86,181.75 309.14,148 367.43,220.67 425.71,187.56 484,198.39" class="other" stroke="currentColor" fill="none" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 6"/>
+<polyline points="76,173.09 134.29,153.72 192.57,220.37 250.86,181.75 309.14,173.9 367.43,220.43 425.71,168.44 484,198.39" class="a" stroke="currentColor" fill="none" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="69.8" y="188.25" width="12.4" height="12.4" rx="1" transform="rotate(45 76 194.45)" class="bg other" stroke="currentColor" stroke-width="2.5"/>
+<rect x="128.09" y="230.66" width="12.4" height="12.4" rx="1" transform="rotate(45 134.29 236.86)" class="bg other" stroke="currentColor" stroke-width="2.5"/>
+<rect x="186.37" y="214.17" width="12.4" height="12.4" rx="1" transform="rotate(45 192.57 220.37)" class="bg other" stroke="currentColor" stroke-width="2.5"/>
+<rect x="244.66" y="175.55" width="12.4" height="12.4" rx="1" transform="rotate(45 250.86 181.75)" class="bg other" stroke="currentColor" stroke-width="2.5"/>
+<rect x="302.94" y="141.8" width="12.4" height="12.4" rx="1" transform="rotate(45 309.14 148)" class="bg other" stroke="currentColor" stroke-width="2.5"/>
+<rect x="361.23" y="214.47" width="12.4" height="12.4" rx="1" transform="rotate(45 367.43 220.67)" class="bg other" stroke="currentColor" stroke-width="2.5"/>
+<rect x="419.51" y="181.36" width="12.4" height="12.4" rx="1" transform="rotate(45 425.71 187.56)" class="bg other" stroke="currentColor" stroke-width="2.5"/>
+<rect x="477.8" y="192.19" width="12.4" height="12.4" rx="1" transform="rotate(45 484 198.39)" class="bg other" stroke="currentColor" stroke-width="2.5"/>
+<circle cx="76" cy="173.09" r="5.7" class="a" fill="currentColor"/>
+<circle cx="134.29" cy="153.72" r="5.7" class="a" fill="currentColor"/>
+<circle cx="192.57" cy="220.37" r="3.3" class="a" fill="currentColor"/>
+<circle cx="250.86" cy="181.75" r="3.3" class="a" fill="currentColor"/>
+<circle cx="309.14" cy="173.9" r="5.7" class="a" fill="currentColor"/>
+<circle cx="367.43" cy="220.43" r="5.7" class="a" fill="currentColor"/>
+<circle cx="425.71" cy="168.44" r="5.7" class="a" fill="currentColor"/>
+<circle cx="484" cy="198.39" r="3.3" class="a" fill="currentColor"/>
+<text x="568" y="126" class="muted" fill="currentColor" font-weight="650" font-size="19" text-anchor="start">MCM</text>
+<path d="M563 351L1035 351" class="border" fill="none" stroke-width="1.25"/>
+<text x="556" y="356" class="muted" fill="currentColor" font-weight="500" font-size="16" text-anchor="end">0</text>
+<path d="M563 300.25L1035 300.25" class="rule" fill="none" stroke-width="1.25"/>
+<text x="556" y="305.25" class="muted" fill="currentColor" font-weight="500" font-size="16" text-anchor="end">25</text>
+<path d="M563 249.5L1035 249.5" class="rule" fill="none" stroke-width="1.25"/>
+<text x="556" y="254.5" class="muted" fill="currentColor" font-weight="500" font-size="16" text-anchor="end">50</text>
+<path d="M563 198.75L1035 198.75" class="rule" fill="none" stroke-width="1.25"/>
+<text x="556" y="203.75" class="muted" fill="currentColor" font-weight="500" font-size="16" text-anchor="end">75</text>
+<path d="M563 148L1035 148" class="rule" fill="none" stroke-width="1.25"/>
+<text x="556" y="153" class="muted" fill="currentColor" font-weight="500" font-size="16" text-anchor="end">100</text>
+<text x="568" y="377" class="muted" fill="currentColor" font-weight="500" font-size="17" text-anchor="middle">23A</text>
+<text x="625.75" y="377" class="muted" fill="currentColor" font-weight="500" font-size="17" text-anchor="middle">23B</text>
+<text x="683.5" y="377" class="muted" fill="currentColor" font-weight="500" font-size="17" text-anchor="middle">23C</text>
+<text x="741.25" y="377" class="muted" fill="currentColor" font-weight="500" font-size="17" text-anchor="middle">24A</text>
+<text x="799" y="377" class="muted" fill="currentColor" font-weight="500" font-size="17" text-anchor="middle">24B</text>
+<text x="856.75" y="377" class="ink" fill="currentColor" font-weight="700" font-size="17" text-anchor="middle">24C</text>
+<text x="914.5" y="377" class="muted" fill="currentColor" font-weight="500" font-size="17" text-anchor="middle">25A</text>
+<text x="972.25" y="377" class="muted" fill="currentColor" font-weight="500" font-size="17" text-anchor="middle">25B</text>
+<text x="1030" y="377" class="muted" fill="currentColor" font-weight="500" font-size="17" text-anchor="middle">25C</text>
+<path d="M856.75 332.55L856.75 166.45" class="border" fill="none" stroke-width="1.25" stroke-dasharray="3 3"/>
+<polyline points="568,288.51 625.75,263.45 683.5,240.36 741.25,263.81 799,148 856.75,166.45 914.5,327.87 972.25,264 1030,258.51" class="other" stroke="currentColor" fill="none" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 6"/>
+<polyline points="568,288.51 625.75,263.45 683.5,249.95 741.25,310.49 799,148 856.75,332.55 914.5,329.13 972.25,264 1030,205.37" class="a" stroke="currentColor" fill="none" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="561.8" y="282.31" width="12.4" height="12.4" rx="1" transform="rotate(45 568 288.51)" class="bg other" stroke="currentColor" stroke-width="2.5"/>
+<rect x="619.55" y="257.25" width="12.4" height="12.4" rx="1" transform="rotate(45 625.75 263.45)" class="bg other" stroke="currentColor" stroke-width="2.5"/>
+<rect x="677.3" y="234.16" width="12.4" height="12.4" rx="1" transform="rotate(45 683.5 240.36)" class="bg other" stroke="currentColor" stroke-width="2.5"/>
+<rect x="735.05" y="257.61" width="12.4" height="12.4" rx="1" transform="rotate(45 741.25 263.81)" class="bg other" stroke="currentColor" stroke-width="2.5"/>
+<rect x="792.8" y="141.8" width="12.4" height="12.4" rx="1" transform="rotate(45 799 148)" class="bg other" stroke="currentColor" stroke-width="2.5"/>
+<rect x="850.55" y="160.25" width="12.4" height="12.4" rx="1" transform="rotate(45 856.75 166.45)" class="bg other" stroke="currentColor" stroke-width="2.5"/>
+<rect x="908.3" y="321.67" width="12.4" height="12.4" rx="1" transform="rotate(45 914.5 327.87)" class="bg other" stroke="currentColor" stroke-width="2.5"/>
+<rect x="966.05" y="257.8" width="12.4" height="12.4" rx="1" transform="rotate(45 972.25 264)" class="bg other" stroke="currentColor" stroke-width="2.5"/>
+<rect x="1023.8" y="252.31" width="12.4" height="12.4" rx="1" transform="rotate(45 1030 258.51)" class="bg other" stroke="currentColor" stroke-width="2.5"/>
+<circle cx="568" cy="288.51" r="3.3" class="a" fill="currentColor"/>
+<circle cx="625.75" cy="263.45" r="3.3" class="a" fill="currentColor"/>
+<circle cx="683.5" cy="249.95" r="5.7" class="a" fill="currentColor"/>
+<circle cx="741.25" cy="310.49" r="5.7" class="a" fill="currentColor"/>
+<circle cx="799" cy="148" r="3.3" class="a" fill="currentColor"/>
+<circle cx="856.75" cy="332.55" r="5.7" class="a" fill="currentColor"/>
+<circle cx="914.5" cy="329.13" r="5.7" class="a" fill="currentColor"/>
+<circle cx="972.25" cy="264" r="3.3" class="a" fill="currentColor"/>
+<circle cx="1030" cy="205.37" r="5.7" class="a" fill="currentColor"/>
+<path d="M28 399L506 399" class="rule" fill="none" stroke-width="1.25"/>
+<text x="28" y="428" class="ink" fill="currentColor" font-weight="600" font-size="18" text-anchor="start">MCM 24C · 网球</text>
+<text x="236" y="428" class="muted" fill="currentColor" font-weight="500" font-size="18" text-anchor="start">9.09 vs 90.91</text>
+<text x="506" y="428" class="muted" fill="currentColor" font-weight="700" font-size="21" text-anchor="end">−81.82</text>
+<path d="M554 399L1032 399" class="rule" fill="none" stroke-width="1.25"/>
+<text x="554" y="428" class="ink" fill="currentColor" font-weight="600" font-size="18" text-anchor="start">CUMCM 23B · 测线</text>
+<text x="762" y="428" class="muted" fill="currentColor" font-weight="500" font-size="18" text-anchor="start">97.18 vs 56.23</text>
+<text x="1032" y="428" class="a" fill="currentColor" font-weight="700" font-size="21" text-anchor="end">+40.95</text>
+</g>
+<rect class="border" x="0.75" y="0.75" rx="14" width="1058.5" height="491.5" fill="none" stroke-width="1.5"/>
+</svg>

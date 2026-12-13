@@ -8,7 +8,7 @@ December 11–13, 2026 · [Upstream revision f4ea69d](https://github.com/wxj630/
 
 <picture>
   <source media="(max-width: 680px)" srcset="comparison.small.svg">
-  <img src="comparison.svg" alt="Our M run scored 64.03 and our OpenCode 1.19.6 rerun scored 60.16. TB-MathModel published Claude Code 62.54, Codex Astra 59.20, OpenCode Flash 57.44, Codex GPT-5.5 57.38 and OpenCode Flash Max 50.94." width="100%">
+  <img src="comparison.svg" alt="Our runs scored 64.03 for M with DeepSeek Flash High, 60.43 for D with GPT-6.3 Astra High and 60.16 for OpenCode 1.19.6 with DeepSeek Flash High. TB-MathModel published Claude Code 62.54, Codex + GPT-6 Astra 59.20, OpenCode Flash 57.44, Codex GPT-5.5 57.38 and OpenCode Flash Max 50.94." width="100%">
 </picture>
 
 ## Our best run against published results
@@ -30,7 +30,7 @@ December 11–13, 2026 · [Upstream revision f4ea69d](https://github.com/wxj630/
 
 M finished **1.49 points above Claude Code + Fable 5.1**, the highest published baseline on this subset. M gained 81.82 points on the tennis task. Omitting that task would reverse the mean difference to −3.53 points. Each task has equal weight. We round per-task differences to 0.01 points to count wins, ties and losses.
 
-We selected M as the highest observed mean during development. It had extra compute for an independent solution and a judge. The upstream runs used different models, sampling, tools and budgets. Our Astra model label also differs from the one on the published Codex run.
+We selected M as the highest observed mean during development. It had extra compute for an independent solution and a judge. The upstream runs used different models, sampling, tools and budgets.
 
 ## Our OpenCode rerun and the published result
 
@@ -42,6 +42,19 @@ We selected M as the highest observed mean during development. It had extra comp
 Our OpenCode 1.19.6 rerun scored **60.16**. [TB-MathModel reports **57.44** on the same 17 tasks](https://github.com/wxj630/terminal-bench-math-modeling/blob/f4ea69de420aff2a9b5cff92c5d76f953b171650/jobs/multimodal-multi-oracle-2023-2025.md#aggregation-sensitivity). Our lamprey submission had the wrong filename and counted as zero. We cannot isolate the cause of the 2.72-point difference across runs. Runtime details, model snapshots and sampling were not fully controlled.
 
 **Same-model comparison.** M and our OpenCode rerun both used DeepSeek Flash High with the same task inputs and offline scorer. M averaged 3.86 points more, with four wins, seven ties and six losses. M had extra compute for a second solution and a judge, at 3.14 times the total estimated cost.
+
+## GPT-6.3 Astra High and DeepSeek Flash High in the D harness
+
+We scored **60.43 with GPT-6.3 Astra High in the D harness**. TB-MathModel reported **59.20 for Codex with GPT-6 Astra**. The two runs differ in both harness and model label, so the 1.23-point gap cannot isolate a harness effect.
+
+<picture>
+  <source media="(max-width: 680px)" srcset="astra.small.svg">
+  <img src="astra.svg" alt="Our D harness on 17 tasks. GPT-6.3 Astra High averaged 60.43 and DeepSeek Flash High (D2) averaged 62.53. Astra had five wins, seven ties and five losses." width="100%">
+</picture>
+
+In the D harness, Astra trailed DeepSeek Flash High (D2) by **2.10 points**. Each won five tasks and seven were ties. Astra scored 81.82 points lower on tennis and 40.95 higher on the multibeam survey. Without tennis, Astra would lead by 2.88 points. Its mean falls between the two DeepSeek runs with the same configuration, 60.11 (D1) and 62.53 (D2).
+
+Astra used **719 generation calls and 18,602,662 tokens** at an estimated **USD 40.06**. That is 45.57% fewer calls and 85.40% fewer tokens than D2. Different tokenizers and pricing prevent translating the token reduction directly into cost savings.
 
 ## Our 13 runs
 
@@ -61,12 +74,12 @@ Scores average all 17 tasks on a 0–100 scale. The remaining columns give total
 | KM | 63.1829 | 17/17 | 2,059 | 121,235,973 | CNY 18.4732 |
 | E | 59.6338 | 17/17 | 1,119 | 95,554,581 | CNY 9.8956 |
 | Q | 57.7139 | 17/17 | 1,186 | 106,803,334 | CNY 10.0748 |
-| Astra | 60.4305 | 17/17 | 719 | 18,602,662 | USD 40.0577 |
+| D + GPT-6.3 Astra High | 60.4305 | 17/17 | 719 | 18,602,662 | USD 40.0577 |
 
 <details>
 <summary>View scores for each task across seven runs</summary>
 
-| Task | A | D1 | OpenCode (our run) | D2 | K | M | Astra |
+| Task | A | D1 | OpenCode (our run) | D2 | K | M | GPT-6.3 Astra High |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | CUMCM 2023 A | 64.88 | 83.93 | 84.17 | 77.12 | 74.54 | 77.12 | 87.64 |
 | CUMCM 2023 B | 69.14 | 59.31 | 68.94 | 56.23 | 56.23 | 56.23 | 97.18 |
@@ -92,7 +105,7 @@ Scores average all 17 tasks on a 0–100 scale. The remaining columns give total
 
 ![Our mean score and total cost over 17 tasks. OpenCode costs CNY 5.60 at 60.16 points, D2 costs 12.39 at 62.53, and M costs 17.58 at 64.03.](score-cost.svg)
 
-Each point is one of our DeepSeek Flash High runs, including our own OpenCode rerun. The vertical axis is zoomed to 52–66. The separate Astra run is priced in USD.
+Each point is one of our DeepSeek Flash High runs, including our own OpenCode rerun. The vertical axis is zoomed to 52–66. The table lists the cost of GPT-6.3 Astra High separately in USD.
 
 ## What changed
 
@@ -127,7 +140,7 @@ A used 1,024 main-model turns with code or reads. OpenCode recorded 684 turns wi
 
 **E** required model comparison and a fresh computation. **Q** used targeted reminders about data risks and delivery. Both were tried on other tasks first and compared here with historical D2. Both cost less and scored lower. The tennis task alone contributed −4.81 points to each mean difference. These 17 tasks have been used in development, so they cannot establish out-of-sample gains.
 
-**Astra** used the D harness with the recorded model label `gpt-6.3-astra` and high reasoning. It includes the initial tennis pilot once and 16 additional runs. Model interfaces, tokenizers, caching and cost controls differed. The 719 generation calls exclude 719 input-count preflights. The USD amount uses its own recorded rates.
+**GPT-6.3 Astra High** (`Astra` in the CSV) used the D harness with the recorded model label `gpt-6.3-astra` and high reasoning. It includes the initial tennis pilot once and 16 additional runs. Model interfaces, tokenizers, caching and cost controls differed. The 719 generation calls exclude 719 input-count preflights. The USD amount uses its own recorded rates.
 
 ## How much does one task move the average?
 
@@ -172,7 +185,7 @@ python3 docs/tb-mathmodel/check.py
 python3 docs/tb-mathmodel/render.py --check
 ```
 
-The second command verifies the 16 line charts for both languages and screen sizes. Omit `--check` to regenerate them using the two CSVs.
+The second command verifies the 20 line charts for both languages and screen sizes. Omit `--check` to regenerate them using the two CSVs.
 
 The [checker](check.py) reads only [results.csv](results.csv) and [published.csv](published.csv). It validates the 17 × 13 grid, no-handoff reuse, candidate fallback, token sums and costs, then selects the highest local mean and checks the published task IDs. It prints the local summary, paired differences and comparisons with the published runs. It makes no API calls. This release supports checking the reported aggregates. Regrading submissions or deduplicating shared requests would require the original private artifacts.
 

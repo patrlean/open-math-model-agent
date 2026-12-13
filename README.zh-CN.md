@@ -4,11 +4,11 @@
 
 Open Math Model Agent 是一个本地优先的数学建模工作台。用户提供问题和相关材料后，Agent 可以完成问题分析、模型建立与实验、论文写作、结果验证，并交付最终 PDF。
 
-**TB-MathModel · 64.03/100**　我们用 DeepSeek Flash High 跑了同一组 17 题。独立建模盲选方案 M 比复跑的 OpenCode 1.19.6（60.16 分）高 **3.86 分**。
+**TB-MathModel · 64.03/100**　我们用 DeepSeek Flash High 跑了同一组 17 题。独立建模盲选方案 M 比复跑的 OpenCode 1.19.6（60.16 分）高 **3.86 分**。D 框架搭配 GPT-6.3 Astra High 得 60.43 分。
 
 <picture>
   <source media="(max-width: 680px)" srcset="docs/tb-mathmodel/comparison.zh-CN.small.svg">
-  <img src="docs/tb-mathmodel/comparison.zh-CN.svg" alt="我们实测 M 64.03 分，OpenCode 1.19.6 60.16 分。TB-MathModel 官方同题成绩为 Claude Code 62.54，Codex Astra 59.20，OpenCode Flash 57.44，Codex GPT-5.5 57.38，OpenCode Flash Max 50.94。" width="100%">
+  <img src="docs/tb-mathmodel/comparison.zh-CN.svg" alt="我们实测 M + DeepSeek Flash High 64.03 分，D + GPT-6.3 Astra High 60.43 分，OpenCode 1.19.6 + DeepSeek Flash High 60.16 分。TB-MathModel 官方同题成绩为 Claude Code 62.54，Codex + GPT-6 Astra 59.20，OpenCode Flash 57.44，Codex GPT-5.5 57.38，OpenCode Flash Max 50.94。" width="100%">
 </picture>
 
 ## Motivation
@@ -296,19 +296,34 @@ D1 和 D2 是相同配置的两次运行。M 相对同轮单主解 D2 的提分�
 </details>
 
 <details>
+<summary>同一 D 框架逐题对比 · 我们实测 GPT-6.3 Astra High 60.43，DeepSeek Flash High 62.53</summary>
+
+<picture>
+  <source media="(max-width: 680px)" srcset="docs/tb-mathmodel/astra.zh-CN.small.svg">
+  <img src="docs/tb-mathmodel/astra.zh-CN.svg" alt="我们在同一 D 框架下实测 17 题，GPT-6.3 Astra High 均分 60.43，DeepSeek Flash High（D2）均分 62.53。Astra 5 胜、7 平、5 负。" width="100%">
+</picture>
+
+我们用 D 框架实测的 **GPT-6.3 Astra High 得 60.43 分**。TB-MathModel 官方的 **Codex + GPT-6 Astra 得 59.20 分**。两组的框架和模型标识都不同，1.23 分的差距不能单独归因于框架。
+
+同用 D 框架，Astra 比 DeepSeek Flash High（D2）低 **2.10 分**。两者各赢 5 题，另有 7 题打平。Astra 在网球题落后 81.82 分，在多波束测线题领先 40.95 分。
+
+</details>
+
+<details>
 <summary>查看 5 组公开对照、13 组本地实验与费用明细</summary>
 
 | 来源 | 框架与模型 | 同题均分 | M 领先分数 |
 |---|---|---:|---:|
 | 我们实测 | **Open Math Model Agent · M + DeepSeek Flash High** | **64.03** | — |
 | TB-MathModel 官方 | Claude Code + Fable 5.1 | 62.54 | +1.49 |
+| 我们实测 | Open Math Model Agent · D + GPT-6.3 Astra High | 60.43 | +3.60 |
 | 我们实测 | OpenCode 1.19.6 + DeepSeek Flash High | 60.16 | +3.86 |
 | TB-MathModel 官方 | Codex + GPT-6 Astra | 59.20 | +4.82 |
 | TB-MathModel 官方 | OpenCode + DeepSeek V4.1 Flash | 57.44 | +6.58 |
 | TB-MathModel 官方 | Codex + GPT-5.5 xhigh | 57.38 | +6.65 |
 | TB-MathModel 官方 | OpenCode + DeepSeek V4.1 Flash (max) | 50.94 | +13.09 |
 
-**以下 13 组均为我们实测**，表中 OpenCode 为上面的同一次复跑。
+**以下 13 组均为我们实测。** 除 GPT-6.3 Astra High 外，其余 12 组均使用 DeepSeek Flash High。上表的三组实测都计入这 13 组。
 
 | 我们实测 | Multi-O | 可评分 | 调用 | 总 token | 估算费用 |
 |---|---:|---:|---:|---:|---:|
@@ -324,7 +339,7 @@ D1 和 D2 是相同配置的两次运行。M 相对同轮单主解 D2 的提分�
 | KM | 63.1829 | 17/17 | 2,059 | 121,235,973 | CNY 18.4732 |
 | E | 59.6338 | 17/17 | 1,119 | 95,554,581 | CNY 9.8956 |
 | Q | 57.7139 | 17/17 | 1,186 | 106,803,334 | CNY 10.0748 |
-| Astra | 60.4305 | 17/17 | 719 | 18,602,662 | USD 40.0577 |
+| D + GPT-6.3 Astra High | 60.4305 | 17/17 | 719 | 18,602,662 | USD 40.0577 |
 
 部分本地实验复用了相同请求，费用不能相加。[实验记录](docs/tb-mathmodel/README.zh-CN.md)说明了各组改动、失败和计费口径，可用[核算脚本](docs/tb-mathmodel/check.py)从[本地逐题结果](docs/tb-mathmodel/results.csv)和[公开对照分数](docs/tb-mathmodel/published.csv)复算。
 

@@ -18,13 +18,14 @@ TASKS = [
 RUNS = [
     ("M", "Open Math Model Agent · M", "DeepSeek Flash High"),
     ("claude_fable51", "Claude Code", "Fable 5.1"),
+    ("Astra", "Open Math Model Agent · D", "GPT-6.3 Astra High"),
     ("OpenCode", "OpenCode 1.19.6", "DeepSeek Flash High"),
     ("codex_gpt6_astra", "Codex", "GPT-6 Astra"),
     ("flash_opencode", "OpenCode", "DeepSeek V4.1 Flash"),
     ("codex_gpt55_xhigh", "Codex", "GPT-5.5 xhigh"),
     ("flash_opencode_max", "OpenCode", "DeepSeek V4.1 Flash (max)"),
 ]
-OUR_ROWS = {"M", "OpenCode"}
+OUR_ROWS = {"M", "Astra", "OpenCode"}
 FABLE = "claude_fable51"
 STEPS = ("A", "B", "C", "D1", "D2", "M")
 THEME = """
@@ -164,9 +165,9 @@ def ranking(zh, small):
     height = header + len(RUNS) * row + foot
     title = "TB-MathModel 同题均分" if zh else "TB-MathModel on 17 matched tasks"
     desc = (
-        "M 和 OpenCode 1.19.6 是我们在 DeepSeek Flash High 上的实测。另五组为 TB-MathModel 官方同题结果。"
+        "我们实测了 M 和 OpenCode 1.19.6 搭配 DeepSeek Flash High，以及 D 搭配 GPT-6.3 Astra High。另五组由 TB-MathModel 官方发布。"
         if zh
-        else "We ran M and OpenCode 1.19.6 with DeepSeek Flash High. TB-MathModel published the other five runs."
+        else "We ran M and OpenCode 1.19.6 with DeepSeek Flash High and D with GPT-6.3 Astra High. TB-MathModel published the other five runs."
     )
     g = SVG(w, height, title, desc)
     left, score_x, gap_x = (16, 318, 416) if small else (25, 883, 1029)
@@ -225,16 +226,26 @@ def ranking(zh, small):
     return g.finish()
 
 
-def head_to_head(zh, small, *, opencode=False):
-    ours, other_run = ("OpenCode", "flash_opencode") if opencode else ("M", FABLE)
+def head_to_head(zh, small, *, pair="task-scores"):
+    ours, other_run = {
+        "task-scores": ("M", FABLE),
+        "opencode": ("OpenCode", "flash_opencode"),
+        "astra": ("Astra", "D2"),
+    }[pair]
+    local_pair = pair == "astra"
+    secondary = "other" if local_pair else "b"
     w, h = (436, 666) if small else (1060, 493)
     diff = [x - y for x, y in zip(S[ours], S[other_run])]
     wins = sum(v >= D("0.005") for v in diff)
     losses = sum(v <= D("-0.005") for v in diff)
     ties = len(diff) - wins - losses
     hi, lo = diff.index(max(diff)), diff.index(min(diff))
-    if TASKS[hi] != ("mcm-2025-c" if opencode else "mcm-2024-c") or TASKS[lo] != "mcm-2024-a":
-        raise ValueError("Review task labels")
+    callouts = {
+        "mcm-2024-a": "MCM 24A · 七鳃鳗" if zh else "MCM 24A · Lamprey",
+        "mcm-2024-c": "MCM 24C · 网球" if zh else "MCM 24C · Tennis",
+        "mcm-2025-c": "MCM 25C · 奥运奖牌" if zh else "MCM 25C · Olympics",
+        "cumcm-2023-b": "CUMCM 23B · 测线" if zh else "CUMCM 23B · Sonar",
+    }
     tally = f"{wins} 胜 · {ties} 平 · {losses} 负" if zh else f"{wins} wins · {ties} ties · {losses} losses"
     title = "逐题得分" if zh else "Scores by task"
     desc = (
@@ -242,7 +253,17 @@ def head_to_head(zh, small, *, opencode=False):
         if zh
         else "Our M run against the Claude Code run published by TB-MathModel on the same 17 tasks."
     )
-    if opencode:
+    if local_pair:
+        title = ("D 框架" if zh else "D harness") if small else (
+            "同一 D 框架下的两种模型" if zh else "Two models in the D harness"
+        )
+        tally = "Astra " + tally
+        desc = (
+            "我们实测 GPT-6.3 Astra High 与 DeepSeek Flash High（D2），两组均为 D 框架、相同 17 题。"
+            if zh
+            else "Our D harness on the same 17 tasks with GPT-6.3 Astra High and DeepSeek Flash High (D2)."
+        )
+    elif pair == "opencode":
         title = "两次 OpenCode" if zh else ("OpenCode" if small else "OpenCode on the same 17 tasks")
         desc = (
             "我们复跑 OpenCode 1.19.6 对比 TB-MathModel 官方发布的 OpenCode 成绩。"
@@ -256,16 +277,27 @@ def head_to_head(zh, small, *, opencode=False):
     Y = 68 if small else 81
 
     def key(x, color, txt):
-        other = color == "b"
+        other = color != "a"
         g.line([x, x + 31], [Y] * 2, color, 3, "6 5" if other else "")
         g.dot(x + 15, Y, color, 4.3 if small else 5.0, other)
         g.label(x + 40, Y + 6, txt, 14 if small else 18, weight=600)
 
+        source = origin(zh, local_pair or not other)
+        if local_pair and small:
+            source += (" · D2" if other else "") + f" · {AVG[other_run if other else ours]:.2f}"
         g.label(
-            x + 40, Y + (25 if small else 29), origin(zh, not other), 13 if small else 16, color, weight=600
+            x + 40, Y + (25 if small else 29), source, 13 if small else 16,
+            "a" if local_pair else color, weight=600
         )
 
-    if opencode:
+    if local_pair:
+        key(pad, "a", "GPT-6.3 Astra High" if small else f"GPT-6.3 Astra High · {AVG[ours]:.2f}")
+        key(
+            204 if small else 524,
+            secondary,
+            "DeepSeek Flash High" if small else f"DeepSeek Flash High (D2) · {AVG[other_run]:.2f}",
+        )
+    elif pair == "opencode":
         key(
             pad,
             "a",
@@ -279,7 +311,7 @@ def head_to_head(zh, small, *, opencode=False):
     else:
         key(pad, "a", "M · Flash High" if small else "M · DeepSeek Flash High")
         key(190 if small else 413, "b", "Claude Code · Fable 5.1")
-    if not small and not opencode:
+    if not small and pair == "task-scores":
         g.label(w - pad, Y + 6, "Multi-O  /  100", 18, "muted", "end")
     g.add('<g transform="translate(0,24)">')
     for j, (org, indices) in enumerate([("CUMCM", range(8)), ("MCM", range(8, 17))]):
@@ -306,23 +338,21 @@ def head_to_head(zh, small, *, opencode=False):
                 700 if i in (lo, hi) else 500,
             )
         y_of = axis(top, bottom)
-        if j:
-            for i in [lo, hi]:
-                x = xs[i - 8]
+        for i in (lo, hi):
+            if i in indices:
+                x = xs[i - indices.start]
                 y, y2 = y_of(S[ours][i]), y_of(S[other_run][i])
                 g.rule(x, y, x, y2, "border", "3 3")
-        for k, style in [(other_run, "b"), (ours, "a")]:
+        for k, style in [(other_run, secondary), (ours, "a")]:
             ys = [y_of(S[k][i]) for i in indices]
             g.line(xs, ys, style, 2.7 if k == other_run else 3.6, "6 6" if k == other_run else "")
-        for k, style in [(other_run, "b"), (ours, "a")]:
+        for k, style in [(other_run, secondary), (ours, "a")]:
             for x, i in zip(xs, indices):
                 tied = abs(diff[i]) < D(".005")
                 r = (5.3 if small else 6.2) if k == other_run else (3.3 if tied else 4.8 if small else 5.7)
                 g.dot(x, y_of(S[k][i]), style, r, k == other_run)
-    labels = ("MCM 24A · 七鳃鳗", "MCM 24C · 网球") if zh else ("MCM 24A · Lamprey", "MCM 24C · Tennis")
-    if opencode:
-        labels = (labels[0], "MCM 25C · 奥运奖牌" if zh else "MCM 25C · Olympics")
-    for j, (i, name) in enumerate(zip([lo, hi], labels)):
+    for j, i in enumerate((lo, hi)):
+        name = callouts[TASKS[i]]
         x = pad if small else (28 if not j else 554)
         y = (574 + 37 * j) if small else 428
         length = (w - 2 * pad) if small else 478
@@ -335,7 +365,7 @@ def head_to_head(zh, small, *, opencode=False):
             y,
             f"{diff[i]:+.2f}".replace("-", "−"),
             17 if small else 21,
-            "a" if j else "b",
+            "a" if j else ("muted" if local_pair else secondary),
             "end",
             700,
         )
@@ -422,16 +452,13 @@ def experiments(zh, small):
     return g.finish()
 
 
-def opencode_scores(zh, small):
-    return head_to_head(zh, small, opencode=True)
-
-
 def render():
     pictures = {
         "comparison": ranking,
         "task-scores": head_to_head,
         "experiments": experiments,
-        "opencode": opencode_scores,
+        "opencode": lambda zh, small: head_to_head(zh, small, pair="opencode"),
+        "astra": lambda zh, small: head_to_head(zh, small, pair="astra"),
     }
     for label, draw in pictures.items():
         for zh in (False, True):

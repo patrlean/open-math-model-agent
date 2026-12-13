@@ -8,7 +8,7 @@
 
 <picture>
   <source media="(max-width: 680px)" srcset="comparison.zh-CN.small.svg">
-  <img src="comparison.zh-CN.svg" alt="我们实测 M 64.03 分，OpenCode 1.19.6 60.16 分。TB-MathModel 官方同题成绩为 Claude Code 62.54，Codex Astra 59.20，OpenCode Flash 57.44，Codex GPT-5.5 57.38，OpenCode Flash Max 50.94。" width="100%">
+  <img src="comparison.zh-CN.svg" alt="我们实测 M + DeepSeek Flash High 64.03 分，D + GPT-6.3 Astra High 60.43 分，OpenCode 1.19.6 + DeepSeek Flash High 60.16 分。TB-MathModel 官方同题成绩为 Claude Code 62.54，Codex + GPT-6 Astra 59.20，OpenCode Flash 57.44，Codex GPT-5.5 57.38，OpenCode Flash Max 50.94。" width="100%">
 </picture>
 
 ## 最佳方案 M 与公开结果的同题比较
@@ -30,7 +30,7 @@
 
 对得分最高的公开对照 Claude Code + Fable 5.1，M 均分高 **1.49 分**。M 在网球题上高 81.82 分，去掉这题后均分差变为 −3.53 分。单题对均值的影响较大。评分时逐题等权，胜平负按分差四舍五入至 0.01 分判断。
 
-基准作者与我们分别运行了实验。M 在开发时比较过的方案中得分最高，也多用了一次独立建模和评选的预算。模型、采样、工具和计算量没有完全匹配。本地 Astra 也使用了不同于公开 Codex 实验的模型标识。
+基准作者与我们分别运行了实验。M 在开发时比较过的方案中得分最高，也多用了一次独立建模和评选的预算。模型、采样、工具和计算量没有完全匹配。
 
 ## OpenCode 复跑与官方同题结果
 
@@ -42,6 +42,19 @@
 我们复跑的 OpenCode 1.19.6 得 **60.16 分**，[TB-MathModel 官方同题结果](https://github.com/wxj630/terminal-bench-math-modeling/blob/f4ea69de420aff2a9b5cff92c5d76f953b171650/jobs/multimodal-multi-oracle-2023-2025.md#aggregation-sensitivity)为 **57.44 分**。复跑中，七鳃鳗题因文件名有误记 0 分，仍计入 17 题均值。两次运行的环境细节、模型版本和采样过程未逐项对齐，无法把 2.72 分的差距归因于某个单独因素。
 
 **同模型对照。** M 和我们复跑的 OpenCode 都使用 DeepSeek Flash High、同一份题面和附件、相同的离线评分器。M 高 3.86 分，逐题 4 胜、7 平、6 负，费用约为复跑的 3.14 倍。M 另有一次独立求解和评选机会，计算量更大。
+
+## 同一 D 框架下的 GPT-6.3 Astra High 与 DeepSeek Flash High
+
+我们用 D 框架实测的 **GPT-6.3 Astra High 得 60.43 分**。TB-MathModel 官方的 **Codex + GPT-6 Astra 得 59.20 分**。两组的框架和模型标识都不同，1.23 分的差距不能单独归因于框架。
+
+<picture>
+  <source media="(max-width: 680px)" srcset="astra.zh-CN.small.svg">
+  <img src="astra.zh-CN.svg" alt="我们在同一 D 框架下实测 17 题，GPT-6.3 Astra High 均分 60.43，DeepSeek Flash High（D2）均分 62.53。Astra 5 胜、7 平、5 负。" width="100%">
+</picture>
+
+同用 D 框架，Astra 比 DeepSeek Flash High（D2）低 **2.10 分**。两者各赢 5 题，另有 7 题打平。Astra 在网球题落后 81.82 分，在多波束测线题领先 40.95 分。去掉网球题，Astra 的均分会高出 2.88 分。DeepSeek 在相同配置的两次运行中分别得 60.11 分（D1）和 62.53 分（D2），Astra 的均分介于两者之间。
+
+Astra 用了 **719 次生成、18,602,662 个 token**，估算费用 **40.06 美元**。相比 D2，生成次数减少 45.57%，token 减少 85.40%。两种模型的分词器和计费方式不同，token 降幅不能直接换算成费用降幅。
 
 ## 我们实测的 13 组结果
 
@@ -61,12 +74,12 @@ Multi-O 分数取 17 题的等权均值，满分 100。其余各列是单组跑�
 | KM | 63.1829 | 17/17 | 2,059 | 121,235,973 | CNY 18.4732 |
 | E | 59.6338 | 17/17 | 1,119 | 95,554,581 | CNY 9.8956 |
 | Q | 57.7139 | 17/17 | 1,186 | 106,803,334 | CNY 10.0748 |
-| Astra | 60.4305 | 17/17 | 719 | 18,602,662 | USD 40.0577 |
+| D + GPT-6.3 Astra High | 60.4305 | 17/17 | 719 | 18,602,662 | USD 40.0577 |
 
 <details>
 <summary>展开七组逐题分数</summary>
 
-| 题号 | A | D1 | OpenCode（我们复跑） | D2 | K | M | Astra |
+| 题号 | A | D1 | OpenCode（我们复跑） | D2 | K | M | GPT-6.3 Astra High |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | CUMCM 2023 A | 64.88 | 83.93 | 84.17 | 77.12 | 74.54 | 77.12 | 87.64 |
 | CUMCM 2023 B | 69.14 | 59.31 | 68.94 | 56.23 | 56.23 | 56.23 | 97.18 |
@@ -92,7 +105,7 @@ Multi-O 分数取 17 题的等权均值，满分 100。其余各列是单组跑�
 
 ![我们实测的 17 题均分与总费用。OpenCode 约 5.60 元、60.16 分，D2 约 12.39 元、62.53 分，M 约 17.58 元、64.03 分。](score-cost.zh-CN.svg)
 
-图中所有点均为我们使用 DeepSeek Flash High 的实测结果，包括复跑的 OpenCode。纵轴放大到 52 至 66 分。Astra 以美元计费，仅列在上表。
+图中所有点均为我们使用 DeepSeek Flash High 的实测结果，包括复跑的 OpenCode。纵轴放大到 52 至 66 分。GPT-6.3 Astra High 以美元计费，费用单列在上表。
 
 ## 各组改动
 
@@ -127,7 +140,7 @@ A 有 1,024 轮主模型请求涉及代码或文件读取。OpenCode 有 684 轮
 
 **E** 强制对比模型并重新计算，**Q** 只在检测到数据或交付风险时提醒主解。两组均先试其他题目，再与历史 D2 比较。两组的费用和分数都下降了，单是网球题就分别拉低了两组均分各 4.81 分。开发过程中反复使用了这 17 题，仍需新题验证泛化能力。
 
-**Astra** 使用 D 框架，运行记录中的模型标识是 `gpt-6.3-astra`，推理强度 high。网球试跑只计一次，另跑 16 题。模型接口、分词器、缓存和预算保护有差异。719 次生成之外另有 719 次输入计数预检，计数预检不列入生成次数。金额按本次记录的美元单价计算。
+**GPT-6.3 Astra High**（逐题数据中的 `Astra`）使用 D 框架，运行记录中的模型标识是 `gpt-6.3-astra`，推理强度 high。网球试跑只计一次，另跑 16 题。模型接口、分词器、缓存和预算保护有差异。719 次生成之外另有 719 次输入计数预检，计数预检不列入生成次数。金额按本次记录的美元单价计算。
 
 ## 分差是否依赖个别题目
 
@@ -172,7 +185,7 @@ python3 docs/tb-mathmodel/check.py
 python3 docs/tb-mathmodel/render.py --check
 ```
 
-第二条命令核对中英文、桌面和手机的 16 张折线图。去掉 `--check` 可从两份 CSV 重新生成这些图。
+第二条命令核对中英文、桌面和手机的 20 张折线图。去掉 `--check` 可从两份 CSV 重新生成这些图。
 
 [核算脚本](check.py) 只读取[本地逐题数据](results.csv)和[公开逐题分数](published.csv)，检查 17 × 13 条记录是否齐全、未交接时是否复用同一结果、候选缺失时是否保留主解，以及 token 和费用是否一致，然后选出本地最高均分，核对各组题号，输出本地汇总、配对分差和公开对照三张表。运行无需密钥，不调用模型。重新评判原提交或核对跨组请求去重需要未公开的原始材料。
 
