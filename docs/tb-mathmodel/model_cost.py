@@ -22,11 +22,22 @@ def table(name):
         return list(csv.DictReader(src))
 
 
-def metrics():
+LAMPREY = "mcm-2024-a-lamprey"
+
+
+def metrics(adjusted=False):
     published = table("published.csv")
     ids = {r["task"] for r in published}
     assert len(ids) == len(published) == 17
-    values = {k: [mean(D(r[k]) for r in published), None] for k in (*RATES, *sorted(PROVIDER))}
+    assert LAMPREY in ids
+    selected = ids - {LAMPREY} if adjusted else ids
+
+    def task_mean(rows, column):
+        matched = [D(r[column]) for r in rows if r["task"] in selected]
+        assert len(matched) == len(selected)
+        return mean(matched)
+
+    values = {k: [task_mean(published, k), None] for k in (*RATES, *sorted(PROVIDER))}
     local = table("results.csv")
     ref = table("published-usage.csv")
     assert len(ref) == len(ids) * len(RATES)
@@ -37,7 +48,7 @@ def metrics():
             counts = [int(row[k]) for k in ("cached_input", "new_input", "output_incl_reasoning")]
             assert min(counts) >= 0
             assert sum(n * rate for n, rate in zip(counts, rates)) == D(row["usd"]) * 1_000_000
-        values[name][1] = mean(D(r["usd"]) for r in records)
+        values[name][1] = task_mean(records, "usd")
     for name in ("D2", "M", "OpenCode", "Astra"):
         records = [r for r in local if r["variant"] == name]
         assert len(records) == 17 and {r["task"] for r in records} == ids
@@ -52,8 +63,9 @@ def metrics():
                 cost = (D(".003") * int(row["cached_input"]) + D(".15") * int(row["new_input"])
                         + D(".60") * int(row["output"])) / 1_000_000
                 assert cost == D(row["cost"]) * D(".15")
-            usd.append(cost)
-        values[name] = [mean(D(r["multi_o"]) for r in records), mean(usd)]
+            if row["task"] in selected:
+                usd.append(cost)
+        values[name] = [task_mean(records, "multi_o"), mean(usd)]
     # Costs are full arm totals. Incremental M calls are included exactly once.
     by_task = {(r["task"], r["variant"]):r for r in local}
     for name, filename in [("AstraM", "astra-m.csv"), ("Flash1214D", "flash-1214-d.csv"),
@@ -86,16 +98,16 @@ def metrics():
             if row["picked"] == "0":
                 assert abs(D(row["multi_o"]) - D(d["multi_o"])) <= D("0.00000001")
         factor = 1 if name == "AstraM" else D(".15")
-        values[name] = [mean(D(r["multi_o"]) for r in records), factor * mean(D(r["cost"]) for r in records)]
+        values[name] = [task_mean(records, "multi_o"), factor * task_mean(records, "cost")]
     assert ("Flash1214M" in values) == ("Flash1214D" in values)
     return values
 
 
-def chart(data, zh, small):
+def chart(data, zh, small, adjusted=False):
     def tr(cn, en):
         return cn if zh else en
 
-    w, h = (464, 682) if small else (1200, 752)
+    w, h = (464, 728) if small else (1200, 814)
     left, right, top, bottom = (62, 438, 166, 504) if small else (112, 951, 180, 630)
     low, high = 48, 70
     xmin, xmax = .039, 8
@@ -111,7 +123,10 @@ def chart(data, zh, small):
         assert low <= score <= high and xmin <= price <= xmax
         return fx(price), fy(score)
 
-    title = tr("TB-MathModel · 17 题", "TB-MathModel · 17 tasks")
+    if adjusted:
+        title = tr("TB-MathModel · 修正后 16 题", "TB-MathModel · Adjusted · 16 tasks")
+    else:
+        title = tr("TB-MathModel · 修正前 17 题", "TB-MathModel · Original · 17 tasks")
     desc = tr("横轴为每题平均估算费用，纵轴为 Multi-O 均分。实测与官方分开标注。",
               "Estimated mean cost per task and mean Multi-O score. Local and reported results are labeled.")
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" '
@@ -155,7 +170,7 @@ def chart(data, zh, small):
         mark(x, y, style, color, (10 if small else 13) if style == "star" else (6 if small else 8))
         label(x + (14 if small else 20), y + (5 if small else 7), name, 15 if small else 21)
 
-    label(22 if small else 40, 38 if small else 54, title, 24 if small else 33, weight=700)
+    label(22 if small else 40, 38 if small else 54, title, 22 if small else 33, weight=700)
     ours = tr("我们实测", "Our runs")
     pub = tr("TB-MathModel 官方", "TB-MathModel")
     newer = "Flash1214M" in data
@@ -169,7 +184,7 @@ def chart(data, zh, small):
             legend(260, 94, "dot", cyan, "OpenCode · 1017")
         else:
             legend(105, 94, "dot", cyan, "OpenCode · deepseek-1017")
-        label(22, 130, tr("官方对照", "Reported"), 15, soft, weight=600)
+        label(22, 130, tr("官方对照*", "Reported*"), 14, soft, weight=600)
         legend(105, 125, "square", gray, "Flash")
         legend(191, 125, "triangle", gray, "Flash (max)")
         legend(325, 125, "plus", gray, "GPT-5.5 xhigh")
@@ -184,7 +199,7 @@ def chart(data, zh, small):
             legend(196, 92, "star", blue, "deepseek-1017 · D → M")
             legend(518, 92, "dot", cyan, "OpenCode · deepseek-1017")
             legend(881, 92, "diamond", purple, "GPT-6.3 Astra High · D" + (" → M" if "AstraM" in data else ""))
-        label(42, 139, tr("官方对照", "Reported"), 20, soft, weight=600)
+        label(42, 139, tr("官方对照*", "Reported*"), 20, soft, weight=600)
         legend(196, 132, "square", gray, "OpenCode · V4.1 Flash")
         legend(518, 132, "triangle", gray, "OpenCode · V4.1 Flash (max)")
         legend(881, 132, "plus", gray, "Codex · GPT-5.5 xhigh")
@@ -219,17 +234,29 @@ def chart(data, zh, small):
         out.append("</g>")
 
     line(*point("D2"), *point("M"), blue, 2.8 if small else 3.6)
-    series("D2", "star", blue, "D", 13 if small else 19, 11 if small else 12)
+    d_offset = (16, 5) if small else (24, 6)
+    if not adjusted:
+        d_offset = (13, 11) if small else (19, 12)
+    series("D2", "star", blue, "D", *d_offset)
     series("M", "star", blue, "M", 14 if small else 19, 5 if small else 7)
     if newer:
         line(*point("Flash1214D"), *point("Flash1214M"), orange, 2.8 if small else 3.6, "5 4")
-        x, y = point("Flash1214D")
-        line(x, y-11, x-(5 if small else 6), y-(22 if small else 19), orange, 1.25)
-        x, y = point("Flash1214M")
-        line(x+4, y-9, x+11, y-(17 if small else 24), orange, 1.25)
-        series("Flash1214D", "star", orange, "D", -6 if small else -8, -27 if small else -24, "middle")
-        series("Flash1214M", "star", orange, "M", 13 if small else 9, -22 if small else -30)
-    series("OpenCode", "dot", cyan, "OpenCode", 0, 24 if small else 31)
+        if adjusted:
+            series("Flash1214D", "star", orange, "D", 0, 28 if small else 36, "middle")
+            series("Flash1214M", "star", orange, "M", 14 if small else 20, 6)
+        else:
+            x, y = point("Flash1214D")
+            line(x, y-11, x-(5 if small else 6), y-(22 if small else 19), orange, 1.25)
+            x, y = point("Flash1214M")
+            line(x+4, y-9, x+11, y-(17 if small else 24), orange, 1.25)
+            series("Flash1214D", "star", orange, "D", -6 if small else -8, -27 if small else -24, "middle")
+            series("Flash1214M", "star", orange, "M", 13 if small else 9, -22 if small else -30)
+    if adjusted:
+        x, y = point("OpenCode")
+        line(x, y-10, x, y-39, cyan, 1.25)
+        series("OpenCode", "dot", cyan, "OpenCode", -6, -45)
+    else:
+        series("OpenCode", "dot", cyan, "OpenCode", 0, 24 if small else 31)
     if "AstraM" in data:
         line(*point("Astra"), *point("AstraM"), purple, 2.8 if small else 3.6, "7 5")
         series("AstraM", "diamond", purple, "M", 6, -17 if small else -22, "end")
@@ -239,7 +266,7 @@ def chart(data, zh, small):
     series("codex_gpt55_xhigh", "plus", gray, "GPT-5.5" if small else "Codex · GPT-5.5 xhigh", 4, 26 if small else 34, "end")
 
     # No x coordinate is assigned to the two runs lacking a matched cost.
-    unknown = tr("官方 · 17 题费用未知", "Reported · cost unavailable")
+    unknown = tr("官方对照 · 费用未知", "Reported · cost unavailable")
     if small:
         line(21, 580, w-21, 580, "#d7dfe9")
         label(22, 608, unknown, 15, soft)
@@ -262,22 +289,35 @@ def chart(data, zh, small):
             label(1020, y-18, name, 16, soft)
             label(1020, y+6, f"{model}  {score:.2f}", 18, weight=600)
         out.append("</g>")
+    line(22 if small else 40, h-49 if small else h-62, w-(22 if small else 40),
+         h-49 if small else h-62, "#d7dfe9")
+    source = tr("* 数据来源 · Terminal-Bench Math Modeling", "* Source · Terminal-Bench Math Modeling")
+    note = (tr("剔除美赛 2024 A 七鳃鳗后重算均分和每题费用", "We excluded MCM 2024 A (Lamprey) from both means")
+            if adjusted else tr("取相同的 17 道题，按题等权平均", "Equal weight for the same 17 tasks"))
+    if small:
+        label(22, h-29, source, 14, soft)
+        label(22, h-10, note, 14, soft)
+    else:
+        label(40, h-24, source, 18, soft)
+        label(w-40, h-24, note, 18, soft, "end")
     return "\n".join(out + ["</svg>", ""])
 
 
 def main():
     if sys.argv[1:] not in ([], ["--check"]):
         raise SystemExit("Usage: model_cost.py [--check]")
-    data = metrics()
-    for zh in (False, True):
-        for small in (False, True):
-            name = "model-cost" + (".zh-CN" if zh else "") + (".small" if small else "") + ".svg"
-            doc = chart(data, zh, small)
-            if "--check" in sys.argv:
-                if (ROOT/name).read_text(encoding="utf8") != doc:
-                    raise SystemExit("Chart mismatch: " + name)
-            else:
-                (ROOT/name).write_text(doc, encoding="utf8")
+    for adjusted in (False, True):
+        data = metrics(adjusted)
+        stem = "model-cost-adjusted" if adjusted else "model-cost"
+        for zh in (False, True):
+            for small in (False, True):
+                name = stem + (".zh-CN" if zh else "") + (".small" if small else "") + ".svg"
+                doc = chart(data, zh, small, adjusted)
+                if "--check" in sys.argv:
+                    if (ROOT/name).read_text(encoding="utf8") != doc:
+                        raise SystemExit("Chart mismatch: " + name)
+                else:
+                    (ROOT/name).write_text(doc, encoding="utf8")
 
 
 if __name__ == "__main__":

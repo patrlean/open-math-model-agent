@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="752" viewBox="0 0 1200 752" role="img" aria-labelledby="title desc">
-<title id="title">TB-MathModel · 17 tasks</title><desc id="desc">Estimated mean cost per task and mean Multi-O score. Local and reported results are labeled.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="814" viewBox="0 0 1200 814" role="img" aria-labelledby="title desc">
+<title id="title">TB-MathModel · Original · 17 tasks</title><desc id="desc">Estimated mean cost per task and mean Multi-O score. Local and reported results are labeled.</desc>
 <style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}</style>
-<rect x="1" y="1" width="1198" height="750" rx="23" fill="#ffffff" stroke="#d7dfe9" stroke-width="2"/>
-<text x="40.00" y="54.00" text-anchor="start" font-weight="700" font-size="33" fill="#142339">TB-MathModel · 17 tasks</text>
+<rect x="1" y="1" width="1198" height="812" rx="23" fill="#ffffff" stroke="#d7dfe9" stroke-width="2"/>
+<text x="40.00" y="54.00" text-anchor="start" font-weight="700" font-size="33" fill="#142339">TB-MathModel · Original · 17 tasks</text>
 <text x="42.00" y="99.00" text-anchor="start" font-weight="600" font-size="20" fill="#455770">Our runs</text>
 <polygon fill="#1362ce" points="196.00,79.00 199.29,87.48 208.36,87.98 201.32,93.73 203.64,102.52 196.00,97.59 188.36,102.52 190.68,93.73 183.64,87.98 192.71,87.48"/>
 <text x="216.00" y="99.00" text-anchor="start" font-weight="450" font-size="21" fill="#142339">deepseek-1017</text>
@@ -12,7 +12,7 @@
 <text x="670.00" y="99.00" text-anchor="start" font-weight="450" font-size="21" fill="#142339">OpenCode · 1017</text>
 <polygon fill="#7145bc" points="881.00,84.00 889.00,92.00 881.00,100.00 873.00,92.00"/>
 <text x="901.00" y="99.00" text-anchor="start" font-weight="450" font-size="21" fill="#142339">GPT-6.3 Astra High</text>
-<text x="42.00" y="139.00" text-anchor="start" font-weight="600" font-size="20" fill="#455770">Reported</text>
+<text x="42.00" y="139.00" text-anchor="start" font-weight="600" font-size="20" fill="#455770">Reported*</text>
 <polygon fill="#687688" points="188.00,124.00 204.00,124.00 204.00,140.00 188.00,140.00"/>
 <text x="216.00" y="139.00" text-anchor="start" font-weight="450" font-size="21" fill="#142339">OpenCode · V4.1 Flash</text>
 <polygon fill="#687688" points="518.00,124.00 526.00,138.80 510.00,138.80"/>
@@ -108,4 +108,7 @@
 <text x="1020.00" y="382.87" text-anchor="start" font-weight="450" font-size="16" fill="#455770">Codex</text>
 <text x="1020.00" y="406.87" text-anchor="start" font-weight="600" font-size="18" fill="#142339">GPT-6 Astra  59.20</text>
 </g>
+<line x1="40.00" y1="752.00" x2="1160.00" y2="752.00" stroke="#d7dfe9" stroke-width="1.5"/>
+<text x="40.00" y="790.00" text-anchor="start" font-weight="450" font-size="18" fill="#455770">* Source · Terminal-Bench Math Modeling</text>
+<text x="1160.00" y="790.00" text-anchor="end" font-weight="450" font-size="18" fill="#455770">Equal weight for the same 17 tasks</text>
 </svg>

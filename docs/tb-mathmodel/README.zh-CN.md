@@ -1,17 +1,47 @@
-# TB-MathModel · 17 题评测
+# TB-MathModel · 17 题与 16 题对比
 
 [English](README.md) · **简体中文** · [逐题数据](results.csv) · [离线核算](check.py) · [返回项目](../../README.zh-CN.md)
 
 2026 年 12 月 11 至 14 日 · [上游版本 f4ea69d](https://github.com/wxj630/terminal-bench-math-modeling/tree/f4ea69de420aff2a9b5cff92c5d76f953b171650#leaderboard) · [题目目录](https://huggingface.co/datasets/IDEA-FinAI/TB-MathModel)
 
-**TB-MathModel · 64.65/100**　同一组 17 题上，我们得分最高的是 **deepseek-1214 · M**，比 TB-MathModel 公布的 Claude Code + Fable 5.1（62.54）高 **2.11 分**。这是同题子集比较，完整榜单有 18 题。
+**TB-MathModel · 修正前 17 题**　**deepseek-1214 · M** 得分最高，为 **64.65/100**，比同题最高的官方对照 Claude Code + Fable 5.1（62.54）高 2.11 分。
 
 <picture>
   <source media="(max-width: 680px)" srcset="model-cost.zh-CN.small.svg">
-  <img src="model-cost.zh-CN.svg" alt="我们在 17 题上的 D 与 M 均分。deepseek-1017 为 62.53 和 64.03，deepseek-1214 为 63.63 和 64.65，GPT-6.3 Astra High 为 60.43 和 60.85。OpenCode 复跑 60.16，灰色为官方结果。" width="100%">
+  <img src="model-cost.zh-CN.svg" alt="修正前 17 题 · D → M · deepseek-1017 62.53 → 64.03 · deepseek-1214 63.63 → 64.65 · GPT-6.3 Astra High 60.43 → 60.85 · OpenCode 1017 60.16" width="100%">
 </picture>
 
-每条线连接同一模型的 **D（主解）** 和 **M（复用主解，再独立建模并匿名盲选）**。灰色是 TB-MathModel 官方结果。OpenCode · 1017 是我们用同版 Flash 的复跑。
+**修正后 16 题**　剔除美赛 2024 A 七鳃鳗后，**deepseek-1017 · M** 以 **65.34/100** 居首，比同题最高的上游对照 Codex + GPT-5.5 xhigh（60.29）高 5.05 分。
+
+<picture>
+  <source media="(max-width: 680px)" srcset="model-cost-adjusted.zh-CN.small.svg">
+  <img src="model-cost-adjusted.zh-CN.svg" alt="修正后 16 题 · D → M · deepseek-1017 63.76 → 65.34 · deepseek-1214 61.42 → 62.51 · GPT-6.3 Astra High 62.96 → 63.40 · OpenCode 1017 63.92" width="100%">
+</picture>
+
+\* 来源 · [Terminal-Bench Math Modeling](https://github.com/wxj630/terminal-bench-math-modeling/tree/f4ea69de420aff2a9b5cff92c5d76f953b171650#leaderboard) 的[逐题分数](https://github.com/wxj630/terminal-bench-math-modeling/blob/f4ea69de420aff2a9b5cff92c5d76f953b171650/jobs/multi-oracle-eval.json)用于灰色对照。彩色为我们实测，含 OpenCode 复跑。D 为主解，M 复用主解并与独立解匿名盲选。
+
+官方完整榜单有 18 题。[七鳃鳗参考论文](https://github.com/wxj630/terminal-bench-math-modeling/tree/f4ea69de420aff2a9b5cff92c5d76f953b171650/oracle-multi/mcm-2024-a-lamprey)对稳定性的定义不同。为检验排名受这道题的影响，我们从所有对照中剔除它，重算均分和每题费用。16 题结果为本项目的敏感性分析。
+
+## 同一模型修正前后的得分
+
+| 来源 | 模型与框架 | 修正前 · 17 题 | 修正后 · 16 题 |
+|:--|:--|--:|--:|
+| 实测 | deepseek-1017 · D | 62.53 | 63.76 |
+| 实测 | deepseek-1017 · M | 64.03 | **65.34** |
+| 实测 | deepseek-1214 · D | 63.63 | 61.42 |
+| 实测 | deepseek-1214 · M | **64.65** | 62.51 |
+| 实测 | GPT-6.3 Astra High · D | 60.43 | 62.96 |
+| 实测 | GPT-6.3 Astra High · M | 60.85 | 63.40 |
+| 实测 | OpenCode + deepseek-1017 | 60.16 | 63.92 |
+| 上游对照 | Claude Code + Fable 5.1 | 62.54 | 60.20 |
+| 上游对照 | Codex + GPT-6 Astra | 59.20 | 57.64 |
+| 上游对照 | Codex + GPT-5.5 xhigh | 57.38 | 60.29 |
+| 上游对照 | OpenCode + V4.1 Flash | 57.44 | 57.22 |
+| 上游对照 | OpenCode + V4.1 Flash (max) | 50.94 | 53.22 |
+
+两列均按题等权。所有提交、逐题评分和计价规则保持不变。下文沿用原始 17 题口径。
+
+## 原始 17 题实验
 
 我们按运行日期和 [DeepSeek 更新日志](https://api-docs.deepseek.com/zh-cn/updates/)标注版本。12 月 11–13 日的实测使用 `deepseek-1017`，12 月 14 日官方切换到 1214。API 回执只显示 `deepseek-flash`。
 

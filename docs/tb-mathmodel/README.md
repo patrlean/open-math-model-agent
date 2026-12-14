@@ -1,17 +1,47 @@
-# TB-MathModel · 17-task evaluation
+# TB-MathModel · 17-task and 16-task results
 
 **English** · [简体中文](README.zh-CN.md) · [Per-task data](results.csv) · [Offline check](check.py) · [Project](../../README.md)
 
 December 11–14, 2026 · [Upstream revision f4ea69d](https://github.com/wxj630/terminal-bench-math-modeling/tree/f4ea69de420aff2a9b5cff92c5d76f953b171650#leaderboard) · [Task catalog](https://huggingface.co/datasets/IDEA-FinAI/TB-MathModel)
 
-**TB-MathModel · 64.65/100**　Our best result on the same 17 tasks came from **deepseek-1214 · M**, **2.11 points** above TB-MathModel’s published Claude Code + Fable 5.1 result (62.54). The full leaderboard covers 18 tasks.
+**TB-MathModel · Original 17 tasks**　**deepseek-1214 · M** led with **64.65/100**, 2.11 points above the strongest reported run on these tasks, Claude Code + Fable 5.1 (62.54).
 
 <picture>
   <source media="(max-width: 680px)" srcset="model-cost.small.svg">
-  <img src="model-cost.svg" alt="Our D and M means on 17 tasks. deepseek-1017 scored 62.53 and 64.03, deepseek-1214 scored 63.63 and 64.65, and GPT-6.3 Astra High scored 60.43 and 60.85. Our OpenCode rerun scored 60.16. Gray marks show reported results." width="100%">
+  <img src="model-cost.svg" alt="Original 17 tasks · D → M · deepseek-1017 62.53 → 64.03 · deepseek-1214 63.63 → 64.65 · GPT-6.3 Astra High 60.43 → 60.85 · OpenCode 1017 60.16" width="100%">
 </picture>
 
-Each line pairs **D** (one solution) with **M** (the same solution plus an independent alternative and a blind choice). Gray marks show TB-MathModel results. OpenCode · 1017 is our rerun.
+**Adjusted 16 tasks**　Excluding MCM 2024 A (Lamprey), **deepseek-1017 · M** led with **65.34/100**, 5.05 points above the strongest upstream run on the same 16 tasks, Codex + GPT-5.5 xhigh (60.29).
+
+<picture>
+  <source media="(max-width: 680px)" srcset="model-cost-adjusted.small.svg">
+  <img src="model-cost-adjusted.svg" alt="Adjusted 16 tasks · D → M · deepseek-1017 63.76 → 65.34 · deepseek-1214 61.42 → 62.51 · GPT-6.3 Astra High 62.96 → 63.40 · OpenCode 1017 63.92" width="100%">
+</picture>
+
+\* Source · Gray marks use [per-task scores](https://github.com/wxj630/terminal-bench-math-modeling/blob/f4ea69de420aff2a9b5cff92c5d76f953b171650/jobs/multi-oracle-eval.json) from [Terminal-Bench Math Modeling](https://github.com/wxj630/terminal-bench-math-modeling/tree/f4ea69de420aff2a9b5cff92c5d76f953b171650#leaderboard). Colors show our runs, including our OpenCode rerun. D is the primary solution. M adds an independent solution and a blind choice between the two.
+
+The full leaderboard covers 18 tasks. The [lamprey papers](https://github.com/wxj630/terminal-bench-math-modeling/tree/f4ea69de420aff2a9b5cff92c5d76f953b171650/oracle-multi/mcm-2024-a-lamprey) define stability differently. For our sensitivity analysis, we removed this task from every run and recomputed the mean score and cost per task. The 16-task comparison is our own.
+
+## Scores by run
+
+| Source | Model and harness | Original · 17 | Adjusted · 16 |
+|:--|:--|--:|--:|
+| Our runs | deepseek-1017 · D | 62.53 | 63.76 |
+| Our runs | deepseek-1017 · M | 64.03 | **65.34** |
+| Our runs | deepseek-1214 · D | 63.63 | 61.42 |
+| Our runs | deepseek-1214 · M | **64.65** | 62.51 |
+| Our runs | GPT-6.3 Astra High · D | 60.43 | 62.96 |
+| Our runs | GPT-6.3 Astra High · M | 60.85 | 63.40 |
+| Our runs | OpenCode + deepseek-1017 | 60.16 | 63.92 |
+| Reported | Claude Code + Fable 5.1 | 62.54 | 60.20 |
+| Reported | Codex + GPT-6 Astra | 59.20 | 57.64 |
+| Reported | Codex + GPT-5.5 xhigh | 57.38 | 60.29 |
+| Reported | OpenCode + V4.1 Flash | 57.44 | 57.22 |
+| Reported | OpenCode + V4.1 Flash (max) | 50.94 | 53.22 |
+
+Both columns weight tasks equally. Submissions, task scores and pricing are unchanged. The sections below use the original 17 tasks.
+
+## Original 17-task experiments
 
 We label our Dec 11–13 Flash High runs `deepseek-1017` based on the [DeepSeek release log](https://api-docs.deepseek.com/updates/). The API switched to 1214 on Dec 14. Receipts identify both versions as `deepseek-flash`.
 

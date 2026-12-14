@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="464" height="682" viewBox="0 0 464 682" role="img" aria-labelledby="title desc">
-<title id="title">TB-MathModel · 17 题</title><desc id="desc">横轴为每题平均估算费用，纵轴为 Multi-O 均分。实测与官方分开标注。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="464" height="728" viewBox="0 0 464 728" role="img" aria-labelledby="title desc">
+<title id="title">TB-MathModel · 修正前 17 题</title><desc id="desc">横轴为每题平均估算费用，纵轴为 Multi-O 均分。实测与官方分开标注。</desc>
 <style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}</style>
-<rect x="1" y="1" width="462" height="680" rx="23" fill="#ffffff" stroke="#d7dfe9" stroke-width="2"/>
-<text x="22.00" y="38.00" text-anchor="start" font-weight="700" font-size="24" fill="#142339">TB-MathModel · 17 题</text>
+<rect x="1" y="1" width="462" height="726" rx="23" fill="#ffffff" stroke="#d7dfe9" stroke-width="2"/>
+<text x="22.00" y="38.00" text-anchor="start" font-weight="700" font-size="22" fill="#142339">TB-MathModel · 修正前 17 题</text>
 <text x="22.00" y="70.00" text-anchor="start" font-weight="600" font-size="15" fill="#455770">我们实测</text>
 <polygon fill="#1362ce" points="105.00,55.00 107.53,61.52 114.51,61.91 109.09,66.33 110.88,73.09 105.00,69.30 99.12,73.09 100.91,66.33 95.49,61.91 102.47,61.52"/>
 <text x="119.00" y="70.00" text-anchor="start" font-weight="450" font-size="15" fill="#142339">deepseek-1017</text>
@@ -12,7 +12,7 @@
 <text x="119.00" y="99.00" text-anchor="start" font-weight="450" font-size="15" fill="#142339">deepseek-1214</text>
 <circle cx="260.00" cy="94.00" r="6" fill="#008272"/>
 <text x="274.00" y="99.00" text-anchor="start" font-weight="450" font-size="15" fill="#142339">OpenCode · 1017</text>
-<text x="22.00" y="130.00" text-anchor="start" font-weight="600" font-size="15" fill="#455770">官方对照</text>
+<text x="22.00" y="130.00" text-anchor="start" font-weight="600" font-size="14" fill="#455770">官方对照*</text>
 <polygon fill="#687688" points="99.00,119.00 111.00,119.00 111.00,131.00 99.00,131.00"/>
 <text x="119.00" y="130.00" text-anchor="start" font-weight="450" font-size="15" fill="#142339">Flash</text>
 <polygon fill="#687688" points="191.00,119.00 197.00,130.10 185.00,130.10"/>
@@ -94,7 +94,7 @@
 <text x="414.98" y="385.90" text-anchor="end" font-weight="550" font-size="14" fill="#455770">GPT-5.5  57.38</text>
 </g>
 <line x1="21.00" y1="580.00" x2="443.00" y2="580.00" stroke="#d7dfe9" stroke-width="1.5"/>
-<text x="22.00" y="608.00" text-anchor="start" font-weight="450" font-size="15" fill="#455770">官方 · 17 题费用未知</text>
+<text x="22.00" y="608.00" text-anchor="start" font-weight="450" font-size="15" fill="#455770">官方对照 · 费用未知</text>
 <g id="claude_fable51"><title>TB-MathModel 官方 · Claude Code · Fable 5.1 · 62.54%</title>
 <polygon fill="#687688" points="23.00,626.00 35.00,626.00 35.00,638.00 23.00,638.00"/>
 <text x="43.00" y="637.00" text-anchor="start" font-weight="450" font-size="15" fill="#455770">Claude Code</text>
@@ -105,4 +105,7 @@
 <text x="264.00" y="637.00" text-anchor="start" font-weight="450" font-size="15" fill="#455770">Codex</text>
 <text x="264.00" y="660.00" text-anchor="start" font-weight="600" font-size="16" fill="#142339">GPT-6 Astra  59.20</text>
 </g>
+<line x1="22.00" y1="679.00" x2="442.00" y2="679.00" stroke="#d7dfe9" stroke-width="1.5"/>
+<text x="22.00" y="699.00" text-anchor="start" font-weight="450" font-size="14" fill="#455770">* 数据来源 · Terminal-Bench Math Modeling</text>
+<text x="22.00" y="718.00" text-anchor="start" font-weight="450" font-size="14" fill="#455770">取相同的 17 道题，按题等权平均</text>
 </svg>

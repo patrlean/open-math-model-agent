@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="464" height="728" viewBox="0 0 464 728" role="img" aria-labelledby="title desc">
+<title id="title">TB-MathModel · Adjusted · 16 tasks</title><desc id="desc">Estimated mean cost per task and mean Multi-O score. Local and reported results are labeled.</desc>
+<style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="1" y="1" width="462" height="726" rx="23" fill="#ffffff" stroke="#d7dfe9" stroke-width="2"/>
+<text x="22.00" y="38.00" text-anchor="start" font-weight="700" font-size="22" fill="#142339">TB-MathModel · Adjusted · 16 tasks</text>
+<text x="22.00" y="70.00" text-anchor="start" font-weight="600" font-size="15" fill="#455770">Our runs</text>
+<polygon fill="#1362ce" points="105.00,55.00 107.53,61.52 114.51,61.91 109.09,66.33 110.88,73.09 105.00,69.30 99.12,73.09 100.91,66.33 95.49,61.91 102.47,61.52"/>
+<text x="119.00" y="70.00" text-anchor="start" font-weight="450" font-size="15" fill="#142339">deepseek-1017</text>
+<polygon fill="#7145bc" points="260.00,59.00 266.00,65.00 260.00,71.00 254.00,65.00"/>
+<text x="274.00" y="70.00" text-anchor="start" font-weight="450" font-size="15" fill="#142339">GPT-6.3 Astra High</text>
+<polygon fill="#bc480b" points="105.00,84.00 107.53,90.52 114.51,90.91 109.09,95.33 110.88,102.09 105.00,98.30 99.12,102.09 100.91,95.33 95.49,90.91 102.47,90.52"/>
+<text x="119.00" y="99.00" text-anchor="start" font-weight="450" font-size="15" fill="#142339">deepseek-1214</text>
+<circle cx="260.00" cy="94.00" r="6" fill="#008272"/>
+<text x="274.00" y="99.00" text-anchor="start" font-weight="450" font-size="15" fill="#142339">OpenCode · 1017</text>
+<text x="22.00" y="130.00" text-anchor="start" font-weight="600" font-size="14" fill="#455770">Reported*</text>
+<polygon fill="#687688" points="99.00,119.00 111.00,119.00 111.00,131.00 99.00,131.00"/>
+<text x="119.00" y="130.00" text-anchor="start" font-weight="450" font-size="15" fill="#142339">Flash</text>
+<polygon fill="#687688" points="191.00,119.00 197.00,130.10 185.00,130.10"/>
+<text x="205.00" y="130.00" text-anchor="start" font-weight="450" font-size="15" fill="#142339">Flash (max)</text>
+<line x1="319.00" y1="125.00" x2="331.00" y2="125.00" stroke="#687688" stroke-width="3.5999999999999996"/>
+<line x1="325.00" y1="119.00" x2="325.00" y2="131.00" stroke="#687688" stroke-width="3.5999999999999996"/>
+<text x="339.00" y="130.00" text-anchor="start" font-weight="450" font-size="15" fill="#142339">GPT-5.5 xhigh</text>
+<line x1="62.00" y1="166.00" x2="62.00" y2="504.00" stroke="#354860" stroke-width="1.5"/>
+<line x1="62.00" y1="504.00" x2="438.00" y2="504.00" stroke="#354860" stroke-width="1.5"/>
+<line x1="55.00" y1="473.27" x2="62.00" y2="473.27" stroke="#354860" stroke-width="1.5"/>
+<text x="50.00" y="478.27" text-anchor="end" font-weight="450" font-size="15" fill="#142339">50%</text>
+<line x1="55.00" y1="396.45" x2="62.00" y2="396.45" stroke="#354860" stroke-width="1.5"/>
+<text x="50.00" y="401.45" text-anchor="end" font-weight="450" font-size="15" fill="#142339">55%</text>
+<line x1="55.00" y1="319.64" x2="62.00" y2="319.64" stroke="#354860" stroke-width="1.5"/>
+<text x="50.00" y="324.64" text-anchor="end" font-weight="450" font-size="15" fill="#142339">60%</text>
+<line x1="55.00" y1="242.82" x2="62.00" y2="242.82" stroke="#354860" stroke-width="1.5"/>
+<text x="50.00" y="247.82" text-anchor="end" font-weight="450" font-size="15" fill="#142339">65%</text>
+<line x1="55.00" y1="166.00" x2="62.00" y2="166.00" stroke="#354860" stroke-width="1.5"/>
+<text x="50.00" y="171.00" text-anchor="end" font-weight="450" font-size="15" fill="#142339">70%</text>
+<line x1="79.55" y1="504.00" x2="79.55" y2="511.00" stroke="#354860" stroke-width="1.5"/>
+<text x="79.55" y="529.00" text-anchor="middle" font-weight="450" font-size="14" fill="#142339">$0.05</text>
+<line x1="128.50" y1="504.00" x2="128.50" y2="511.00" stroke="#354860" stroke-width="1.5"/>
+<text x="128.50" y="529.00" text-anchor="middle" font-weight="450" font-size="14" fill="#142339">$0.1</text>
+<line x1="177.46" y1="504.00" x2="177.46" y2="511.00" stroke="#354860" stroke-width="1.5"/>
+<text x="177.46" y="529.00" text-anchor="middle" font-weight="450" font-size="14" fill="#142339">$0.2</text>
+<line x1="242.18" y1="504.00" x2="242.18" y2="511.00" stroke="#354860" stroke-width="1.5"/>
+<text x="242.18" y="529.00" text-anchor="middle" font-weight="450" font-size="14" fill="#142339">$0.5</text>
+<line x1="291.13" y1="504.00" x2="291.13" y2="511.00" stroke="#354860" stroke-width="1.5"/>
+<text x="291.13" y="529.00" text-anchor="middle" font-weight="450" font-size="14" fill="#142339">$1</text>
+<line x1="340.09" y1="504.00" x2="340.09" y2="511.00" stroke="#354860" stroke-width="1.5"/>
+<text x="340.09" y="529.00" text-anchor="middle" font-weight="450" font-size="14" fill="#142339">$2</text>
+<line x1="404.80" y1="504.00" x2="404.80" y2="511.00" stroke="#354860" stroke-width="1.5"/>
+<text x="404.80" y="529.00" text-anchor="middle" font-weight="450" font-size="14" fill="#142339">$5</text>
+<text x="250.00" y="559.00" text-anchor="middle" font-weight="450" font-size="16" fill="#354860">Estimated cost per task (USD, log scale)</text>
+<line x1="133.97" y1="261.93" x2="159.14" y2="237.55" stroke="#1362ce" stroke-width="2.8"/>
+<g id="D2"><title>Our runs · deepseek-1017 · D · 63.76% · $0.1080</title>
+<polygon fill="#1362ce" points="133.97,250.93 136.75,258.11 144.43,258.53 138.47,263.39 140.43,270.83 133.97,266.66 127.50,270.83 129.47,263.39 123.51,258.53 131.19,258.11"/>
+<text x="149.97" y="266.93" text-anchor="start" font-weight="620" font-size="14" fill="#1362ce">D  63.76</text>
+</g>
+<g id="M"><title>Our runs · deepseek-1017 · M · 65.34% · $0.1543</title>
+<polygon fill="#1362ce" points="159.14,226.55 161.92,233.72 169.60,234.15 163.64,239.01 165.61,246.45 159.14,242.28 152.67,246.45 154.64,239.01 148.68,234.15 156.36,233.72"/>
+<text x="173.14" y="242.55" text-anchor="start" font-weight="620" font-size="14" fill="#1362ce">M  65.34</text>
+</g>
+<line x1="105.39" y1="297.85" x2="136.84" y2="281.15" stroke="#bc480b" stroke-width="2.8" stroke-dasharray="5 4"/>
+<g id="Flash1214D"><title>Our runs · deepseek-1214 · D · 61.42% · $0.0721</title>
+<polygon fill="#bc480b" points="105.39,286.85 108.17,294.02 115.85,294.45 109.89,299.31 111.86,306.75 105.39,302.58 98.92,306.75 100.89,299.31 94.93,294.45 102.61,294.02"/>
+<text x="105.39" y="325.85" text-anchor="middle" font-weight="620" font-size="14" fill="#bc480b">D  61.42</text>
+</g>
+<g id="Flash1214M"><title>Our runs · deepseek-1214 · M · 62.51% · $0.1125</title>
+<polygon fill="#bc480b" points="136.84,270.15 139.62,277.32 147.30,277.75 141.33,282.61 143.30,290.05 136.84,285.88 130.37,290.05 132.34,282.61 126.37,277.75 134.05,277.32"/>
+<text x="150.84" y="287.15" text-anchor="start" font-weight="620" font-size="14" fill="#bc480b">M  62.51</text>
+</g>
+<line x1="77.13" y1="249.36" x2="77.13" y2="220.36" stroke="#008272" stroke-width="1.25"/>
+<g id="OpenCode"><title>Our runs · deepseek-1017 · OpenCode · 63.92% · $0.0483</title>
+<circle cx="77.13" cy="259.36" r="6" fill="#008272"/>
+<text x="71.13" y="214.36" text-anchor="start" font-weight="620" font-size="14" fill="#142339">OpenCode  63.92</text>
+</g>
+<line x1="353.05" y1="274.16" x2="398.82" y2="267.36" stroke="#7145bc" stroke-width="2.8" stroke-dasharray="7 5"/>
+<g id="AstraM"><title>Our runs · GPT-6.3 Astra High · M · 63.40% · $4.5940</title>
+<polygon fill="#7145bc" points="398.82,261.36 404.82,267.36 398.82,273.36 392.82,267.36"/>
+<text x="404.82" y="250.36" text-anchor="end" font-weight="620" font-size="14" fill="#7145bc">M  63.40</text>
+</g>
+<g id="Astra"><title>Our runs · GPT-6.3 Astra High · D · 62.96% · $2.4029</title>
+<polygon fill="#7145bc" points="353.05,268.16 359.05,274.16 353.05,280.16 347.05,274.16"/>
+<text x="340.05" y="279.16" text-anchor="end" font-weight="620" font-size="14" fill="#7145bc">D  62.96</text>
+</g>
+<g id="flash_opencode"><title>TB-MathModel · OpenCode · 57.22% · $0.1380</title>
+<polygon fill="#687688" points="145.25,356.27 157.25,356.27 157.25,368.27 145.25,368.27"/>
+<text x="163.25" y="368.27" text-anchor="start" font-weight="550" font-size="14" fill="#455770">OpenCode  57.22</text>
+</g>
+<g id="flash_opencode_max"><title>TB-MathModel · Flash (max) · 53.22% · $0.1549</title>
+<polygon fill="#687688" points="159.40,417.78 165.40,428.88 153.40,428.88"/>
+<text x="171.40" y="429.78" text-anchor="start" font-weight="550" font-size="14" fill="#455770">Flash (max)  53.22</text>
+</g>
+<g id="codex_gpt55_xhigh"><title>TB-MathModel · GPT-5.5 · 60.29% · $5.5588</title>
+<line x1="406.29" y1="315.12" x2="418.29" y2="315.12" stroke="#687688" stroke-width="3.5999999999999996"/>
+<line x1="412.29" y1="309.12" x2="412.29" y2="321.12" stroke="#687688" stroke-width="3.5999999999999996"/>
+<text x="416.29" y="341.12" text-anchor="end" font-weight="550" font-size="14" fill="#455770">GPT-5.5  60.29</text>
+</g>
+<line x1="21.00" y1="580.00" x2="443.00" y2="580.00" stroke="#d7dfe9" stroke-width="1.5"/>
+<text x="22.00" y="608.00" text-anchor="start" font-weight="450" font-size="15" fill="#455770">Reported · cost unavailable</text>
+<g id="claude_fable51"><title>TB-MathModel · Claude Code · Fable 5.1 · 60.20%</title>
+<polygon fill="#687688" points="23.00,626.00 35.00,626.00 35.00,638.00 23.00,638.00"/>
+<text x="43.00" y="637.00" text-anchor="start" font-weight="450" font-size="15" fill="#455770">Claude Code</text>
+<text x="43.00" y="660.00" text-anchor="start" font-weight="600" font-size="16" fill="#142339">Fable 5.1  60.20</text>
+</g>
+<g id="codex_gpt6_astra"><title>TB-MathModel · Codex · GPT-6 Astra · 57.64%</title>
+<polygon fill="#687688" points="244.00,626.00 256.00,626.00 256.00,638.00 244.00,638.00"/>
+<text x="264.00" y="637.00" text-anchor="start" font-weight="450" font-size="15" fill="#455770">Codex</text>
+<text x="264.00" y="660.00" text-anchor="start" font-weight="600" font-size="16" fill="#142339">GPT-6 Astra  57.64</text>
+</g>
+<line x1="22.00" y1="679.00" x2="442.00" y2="679.00" stroke="#d7dfe9" stroke-width="1.5"/>
+<text x="22.00" y="699.00" text-anchor="start" font-weight="450" font-size="14" fill="#455770">* Source · Terminal-Bench Math Modeling</text>
+<text x="22.00" y="718.00" text-anchor="start" font-weight="450" font-size="14" fill="#455770">We excluded MCM 2024 A (Lamprey) from both means</text>
+</svg>

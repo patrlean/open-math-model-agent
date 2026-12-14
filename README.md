@@ -4,14 +4,23 @@
 
 Open Math Model Agent is a local-first workspace for mathematical modeling. Give it a problem and supporting materials, and it can analyze the task, build and test models, write a paper, verify the result, and deliver the final PDF.
 
-**TB-MathModel · 64.65/100**　Our best result on the same 17 tasks came from **deepseek-1214 · M**, **2.11 points** above TB-MathModel’s published Claude Code + Fable 5.1 result (62.54). The full leaderboard covers 18 tasks.
+**TB-MathModel · Original 17 tasks**　**deepseek-1214 · M** led with **64.65/100**, 2.11 points above the strongest reported run on these tasks, Claude Code + Fable 5.1 (62.54).
 
 <picture>
   <source media="(max-width: 680px)" srcset="docs/tb-mathmodel/model-cost.small.svg">
-  <img src="docs/tb-mathmodel/model-cost.svg" alt="Our D and M means on 17 tasks. deepseek-1017 scored 62.53 and 64.03, deepseek-1214 scored 63.63 and 64.65, and GPT-6.3 Astra High scored 60.43 and 60.85. Our OpenCode rerun scored 60.16. Gray marks show reported results." width="100%">
+  <img src="docs/tb-mathmodel/model-cost.svg" alt="Original 17 tasks · D → M · deepseek-1017 62.53 → 64.03 · deepseek-1214 63.63 → 64.65 · GPT-6.3 Astra High 60.43 → 60.85 · OpenCode 1017 60.16" width="100%">
 </picture>
 
-Each line pairs **D** (one solution) with **M** (the same solution plus an independent alternative and a blind choice). Gray marks show TB-MathModel results. OpenCode · 1017 is our rerun.
+**Adjusted 16 tasks**　Excluding MCM 2024 A (Lamprey), **deepseek-1017 · M** led with **65.34/100**, 5.05 points above the strongest upstream run on the same 16 tasks, Codex + GPT-5.5 xhigh (60.29).
+
+<picture>
+  <source media="(max-width: 680px)" srcset="docs/tb-mathmodel/model-cost-adjusted.small.svg">
+  <img src="docs/tb-mathmodel/model-cost-adjusted.svg" alt="Adjusted 16 tasks · D → M · deepseek-1017 63.76 → 65.34 · deepseek-1214 61.42 → 62.51 · GPT-6.3 Astra High 62.96 → 63.40 · OpenCode 1017 63.92" width="100%">
+</picture>
+
+\* Source · Gray marks use [per-task scores](https://github.com/wxj630/terminal-bench-math-modeling/blob/f4ea69de420aff2a9b5cff92c5d76f953b171650/jobs/multi-oracle-eval.json) from [Terminal-Bench Math Modeling](https://github.com/wxj630/terminal-bench-math-modeling/tree/f4ea69de420aff2a9b5cff92c5d76f953b171650#leaderboard). Colors show our runs, including our OpenCode rerun. D is the primary solution. M adds an independent solution and a blind choice between the two.
+
+The full leaderboard covers 18 tasks. The [lamprey papers](https://github.com/wxj630/terminal-bench-math-modeling/tree/f4ea69de420aff2a9b5cff92c5d76f953b171650/oracle-multi/mcm-2024-a-lamprey) define stability differently. For our sensitivity analysis, we removed this task from every run and recomputed the mean score and cost per task. The 16-task comparison is our own.
 
 We label our Dec 11–13 Flash High runs `deepseek-1017` based on the [DeepSeek release log](https://api-docs.deepseek.com/updates/). The API switched to 1214 on Dec 14. Receipts identify both versions as `deepseek-flash`.
 

@@ -4,14 +4,23 @@
 
 Open Math Model Agent 是一个本地优先的数学建模工作台。用户提供问题和相关材料后，Agent 可以完成问题分析、模型建立与实验、论文写作、结果验证，并交付最终 PDF。
 
-**TB-MathModel · 64.65/100**　同一组 17 题上，我们得分最高的是 **deepseek-1214 · M**，比 TB-MathModel 公布的 Claude Code + Fable 5.1（62.54）高 **2.11 分**。这是同题子集比较，完整榜单有 18 题。
+**TB-MathModel · 修正前 17 题**　**deepseek-1214 · M** 得分最高，为 **64.65/100**，比同题最高的官方对照 Claude Code + Fable 5.1（62.54）高 2.11 分。
 
 <picture>
   <source media="(max-width: 680px)" srcset="docs/tb-mathmodel/model-cost.zh-CN.small.svg">
-  <img src="docs/tb-mathmodel/model-cost.zh-CN.svg" alt="我们在 17 题上的 D 与 M 均分。deepseek-1017 为 62.53 和 64.03，deepseek-1214 为 63.63 和 64.65，GPT-6.3 Astra High 为 60.43 和 60.85。OpenCode 复跑 60.16，灰色为官方结果。" width="100%">
+  <img src="docs/tb-mathmodel/model-cost.zh-CN.svg" alt="修正前 17 题 · D → M · deepseek-1017 62.53 → 64.03 · deepseek-1214 63.63 → 64.65 · GPT-6.3 Astra High 60.43 → 60.85 · OpenCode 1017 60.16" width="100%">
 </picture>
 
-每条线连接同一模型的 **D（主解）** 和 **M（复用主解，再独立建模并匿名盲选）**。灰色是 TB-MathModel 官方结果。OpenCode · 1017 是我们用同版 Flash 的复跑。
+**修正后 16 题**　剔除美赛 2024 A 七鳃鳗后，**deepseek-1017 · M** 以 **65.34/100** 居首，比同题最高的上游对照 Codex + GPT-5.5 xhigh（60.29）高 5.05 分。
+
+<picture>
+  <source media="(max-width: 680px)" srcset="docs/tb-mathmodel/model-cost-adjusted.zh-CN.small.svg">
+  <img src="docs/tb-mathmodel/model-cost-adjusted.zh-CN.svg" alt="修正后 16 题 · D → M · deepseek-1017 63.76 → 65.34 · deepseek-1214 61.42 → 62.51 · GPT-6.3 Astra High 62.96 → 63.40 · OpenCode 1017 63.92" width="100%">
+</picture>
+
+\* 来源 · [Terminal-Bench Math Modeling](https://github.com/wxj630/terminal-bench-math-modeling/tree/f4ea69de420aff2a9b5cff92c5d76f953b171650#leaderboard) 的[逐题分数](https://github.com/wxj630/terminal-bench-math-modeling/blob/f4ea69de420aff2a9b5cff92c5d76f953b171650/jobs/multi-oracle-eval.json)用于灰色对照。彩色为我们实测，含 OpenCode 复跑。D 为主解，M 复用主解并与独立解匿名盲选。
+
+官方完整榜单有 18 题。[七鳃鳗参考论文](https://github.com/wxj630/terminal-bench-math-modeling/tree/f4ea69de420aff2a9b5cff92c5d76f953b171650/oracle-multi/mcm-2024-a-lamprey)对稳定性的定义不同。为检验排名受这道题的影响，我们从所有对照中剔除它，重算均分和每题费用。16 题结果为本项目的敏感性分析。
 
 我们按运行日期和 [DeepSeek 更新日志](https://api-docs.deepseek.com/zh-cn/updates/)标注版本。12 月 11–13 日的实测使用 `deepseek-1017`，12 月 14 日官方切换到 1214。API 回执只显示 `deepseek-flash`。
 
