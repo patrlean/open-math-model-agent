@@ -8,7 +8,7 @@ December 11–14, 2026 · [Upstream revision f4ea69d](https://github.com/wxj630/
 
 <picture>
   <source media="(max-width: 680px)" srcset="model-cost.small.svg">
-  <img src="model-cost.svg" alt="Our D and M means on 17 tasks. deepseek-1017 scored 62.53 and 64.03, deepseek-1214 scored 63.63 and 64.65, and GPT-6.3 Astra High scored 60.43 and 60.85. Our OpenCode rerun scored 60.16. Gray marks show published results." width="100%">
+  <img src="model-cost.svg" alt="Our D and M means on 17 tasks. deepseek-1017 scored 62.53 and 64.03, deepseek-1214 scored 63.63 and 64.65, and GPT-6.3 Astra High scored 60.43 and 60.85. Our OpenCode rerun scored 60.16. Gray marks show reported results." width="100%">
 </picture>
 
 Each line pairs **D** (one solution) with **M** (the same solution plus an independent alternative and a blind choice). Gray marks show TB-MathModel results. OpenCode · 1017 is our rerun.

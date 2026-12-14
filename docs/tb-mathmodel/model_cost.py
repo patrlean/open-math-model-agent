@@ -113,7 +113,7 @@ def chart(data, zh, small):
 
     title = tr("TB-MathModel · 17 题", "TB-MathModel · 17 tasks")
     desc = tr("横轴为每题平均估算费用，纵轴为 Multi-O 均分。实测与官方分开标注。",
-              "Estimated mean cost per task and mean Multi-O score. Local and published results are labeled.")
+              "Estimated mean cost per task and mean Multi-O score. Local and reported results are labeled.")
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" '
            f'role="img" aria-labelledby="title desc">',
            f'<title id="title">{title}</title><desc id="desc">{desc}</desc>',
@@ -169,7 +169,7 @@ def chart(data, zh, small):
             legend(260, 94, "dot", cyan, "OpenCode · 1017")
         else:
             legend(105, 94, "dot", cyan, "OpenCode · deepseek-1017")
-        label(22, 130, tr("官方对照", "Published"), 15, soft, weight=600)
+        label(22, 130, tr("官方对照", "Reported"), 15, soft, weight=600)
         legend(105, 125, "square", gray, "Flash")
         legend(191, 125, "triangle", gray, "Flash (max)")
         legend(325, 125, "plus", gray, "GPT-5.5 xhigh")
@@ -184,7 +184,7 @@ def chart(data, zh, small):
             legend(196, 92, "star", blue, "deepseek-1017 · D → M")
             legend(518, 92, "dot", cyan, "OpenCode · deepseek-1017")
             legend(881, 92, "diamond", purple, "GPT-6.3 Astra High · D" + (" → M" if "AstraM" in data else ""))
-        label(42, 139, tr("官方对照", "Published"), 20, soft, weight=600)
+        label(42, 139, tr("官方对照", "Reported"), 20, soft, weight=600)
         legend(196, 132, "square", gray, "OpenCode · V4.1 Flash")
         legend(518, 132, "triangle", gray, "OpenCode · V4.1 Flash (max)")
         legend(881, 132, "plus", gray, "Codex · GPT-5.5 xhigh")
@@ -239,7 +239,7 @@ def chart(data, zh, small):
     series("codex_gpt55_xhigh", "plus", gray, "GPT-5.5" if small else "Codex · GPT-5.5 xhigh", 4, 26 if small else 34, "end")
 
     # No x coordinate is assigned to the two runs lacking a matched cost.
-    unknown = tr("官方 · 17 题费用未知", "Published · cost unavailable")
+    unknown = tr("官方 · 17 题费用未知", "Reported · cost unavailable")
     if small:
         line(21, 580, w-21, 580, "#d7dfe9")
         label(22, 608, unknown, 15, soft)

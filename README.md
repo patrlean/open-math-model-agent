@@ -8,7 +8,7 @@ Open Math Model Agent is a local-first workspace for mathematical modeling. Give
 
 <picture>
   <source media="(max-width: 680px)" srcset="docs/tb-mathmodel/model-cost.small.svg">
-  <img src="docs/tb-mathmodel/model-cost.svg" alt="Our D and M means on 17 tasks. deepseek-1017 scored 62.53 and 64.03, deepseek-1214 scored 63.63 and 64.65, and GPT-6.3 Astra High scored 60.43 and 60.85. Our OpenCode rerun scored 60.16. Gray marks show published results." width="100%">
+  <img src="docs/tb-mathmodel/model-cost.svg" alt="Our D and M means on 17 tasks. deepseek-1017 scored 62.53 and 64.03, deepseek-1214 scored 63.63 and 64.65, and GPT-6.3 Astra High scored 60.43 and 60.85. Our OpenCode rerun scored 60.16. Gray marks show reported results." width="100%">
 </picture>
 
 Each line pairs **D** (one solution) with **M** (the same solution plus an independent alternative and a blind choice). Gray marks show TB-MathModel results. OpenCode · 1017 is our rerun.
