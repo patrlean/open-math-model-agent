@@ -59,14 +59,16 @@
 <text x="173.63" y="288.64" text-anchor="start" font-weight="620" font-size="14" fill="#1362ce">M  63.64</text>
 </g>
 <line x1="106.79" y1="265.77" x2="137.81" y2="249.43" stroke="#bc480b" stroke-width="2.8" stroke-dasharray="5 4"/>
+<line x1="106.79" y1="254.77" x2="106.79" y2="239.77" stroke="#bc480b" stroke-width="1.25"/>
 <g id="Flash1214D"><title>Our runs · deepseek-1214 · D · 64.91% · $0.0735</title>
 <polygon fill="#bc480b" points="106.79,254.77 109.57,261.95 117.25,262.37 111.29,267.23 113.26,274.67 106.79,270.50 100.32,274.67 102.29,267.23 96.33,262.37 104.01,261.95"/>
-<text x="95.79" y="250.77" text-anchor="middle" font-weight="620" font-size="14" fill="#bc480b">D  64.91</text>
+<text x="116.79" y="233.77" text-anchor="middle" font-weight="620" font-size="14" fill="#bc480b">D  64.91</text>
 </g>
 <g id="Flash1214M"><title>Our runs · deepseek-1214 · M · 66.07% · $0.1141</title>
 <polygon fill="#bc480b" points="137.81,238.43 140.59,245.61 148.27,246.03 142.31,250.90 144.28,258.33 137.81,254.16 131.35,258.33 133.31,250.90 127.35,246.03 135.03,245.61"/>
 <text x="151.81" y="255.43" text-anchor="start" font-weight="620" font-size="14" fill="#bc480b">M  66.07</text>
 </g>
+<line x1="78.74" y1="228.12" x2="86.98" y2="288.80" stroke="#008272" stroke-width="2.8"/>
 <line x1="78.74" y1="218.12" x2="78.74" y2="203.12" stroke="#008272" stroke-width="1.25"/>
 <g id="OpenCode"><title>Our runs · deepseek-1017 · 1017 · 67.58% · $0.0494</title>
 <circle cx="78.74" cy="228.12" r="6" fill="#008272"/>

@@ -265,7 +265,10 @@ def chart(data, zh, small, adjusted=False):
     if newer:
         line(*point("Flash1214D"), *point("Flash1214M"), orange, 2.8 if small else 3.6, "5 4")
         if adjusted:
-            series("Flash1214D", "star", orange, "D", -11 if small else 0, -15 if small else -22, "middle")
+            if small:
+                x, y = point("Flash1214D")
+                line(x, y-11, x, y-26, orange, 1.25)
+            series("Flash1214D", "star", orange, "D", 10 if small else 0, -32 if small else -22, "middle")
             series("Flash1214M", "star", orange, "M", 14 if small else 20, 6)
         else:
             x, y = point("Flash1214D")
@@ -274,6 +277,7 @@ def chart(data, zh, small, adjusted=False):
             line(x+4, y-9, x+11, y-(17 if small else 24), orange, 1.25)
             series("Flash1214D", "star", orange, "D", -6 if small else -8, -27 if small else -24, "middle")
             series("Flash1214M", "star", orange, "M", 13 if small else 9, -22 if small else -30)
+    line(*point("OpenCode"), *point("OpenCode1214"), cyan, 2.8 if small else 3.6)
     if adjusted:
         x, y = point("OpenCode")
         line(x, y-10, x, y-25, cyan, 1.25)

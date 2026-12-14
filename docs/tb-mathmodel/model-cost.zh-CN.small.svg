@@ -69,6 +69,7 @@
 <polygon fill="#bc480b" points="136.27,258.35 139.05,265.52 146.73,265.95 140.77,270.81 142.74,278.25 136.27,274.08 129.81,278.25 131.77,270.81 125.81,265.95 133.49,265.52"/>
 <text x="149.27" y="247.35" text-anchor="start" font-weight="620" font-size="14" fill="#bc480b">M  64.65</text>
 </g>
+<line x1="78.75" y1="332.61" x2="84.38" y2="357.16" stroke="#008272" stroke-width="2.8"/>
 <g id="OpenCode"><title>我们实测 · deepseek-1017 · 1017 · 60.16% · $0.0494</title>
 <circle cx="78.75" cy="332.61" r="6" fill="#008272"/>
 <text x="89.75" y="337.61" text-anchor="start" font-weight="620" font-size="14" fill="#008272">1017  60.16</text>
