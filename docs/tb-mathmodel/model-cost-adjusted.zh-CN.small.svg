@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="464" height="728" viewBox="0 0 464 728" role="img" aria-labelledby="title desc">
-<title id="title">TB-MathModel · 修正后 16 题</title><desc id="desc">横轴为每题平均估算费用，纵轴为 Multi-O 均分。实测与官方分开标注。</desc>
+<title id="title">TB-MathModel · 修正后 15 题</title><desc id="desc">横轴为每题平均估算费用，纵轴为 Multi-O 均分。实测与官方分开标注。</desc>
 <style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}</style>
 <rect x="1" y="1" width="462" height="726" rx="23" fill="#ffffff" stroke="#d7dfe9" stroke-width="2"/>
-<text x="22.00" y="38.00" text-anchor="start" font-weight="700" font-size="22" fill="#142339">TB-MathModel · 修正后 16 题</text>
+<text x="22.00" y="38.00" text-anchor="start" font-weight="700" font-size="22" fill="#142339">TB-MathModel · 修正后 15 题</text>
 <text x="22.00" y="70.00" text-anchor="start" font-weight="600" font-size="15" fill="#455770">我们实测</text>
 <polygon fill="#1362ce" points="105.00,55.00 107.53,61.52 114.51,61.91 109.09,66.33 110.88,73.09 105.00,69.30 99.12,73.09 100.91,66.33 95.49,61.91 102.47,61.52"/>
 <text x="119.00" y="70.00" text-anchor="start" font-weight="450" font-size="15" fill="#142339">deepseek-1017</text>
@@ -47,64 +47,64 @@
 <line x1="404.80" y1="504.00" x2="404.80" y2="511.00" stroke="#354860" stroke-width="1.5"/>
 <text x="404.80" y="529.00" text-anchor="middle" font-weight="450" font-size="14" fill="#142339">$5</text>
 <text x="250.00" y="559.00" text-anchor="middle" font-weight="450" font-size="16" fill="#354860">平均每题费用（美元估算，对数轴）</text>
-<line x1="133.97" y1="261.93" x2="159.14" y2="237.55" stroke="#1362ce" stroke-width="2.8"/>
-<g id="D2"><title>我们实测 · deepseek-1017 · D · 63.76% · $0.1080</title>
-<polygon fill="#1362ce" points="133.97,250.93 136.75,258.11 144.43,258.53 138.47,263.39 140.43,270.83 133.97,266.66 127.50,270.83 129.47,263.39 123.51,258.53 131.19,258.11"/>
-<text x="149.97" y="266.93" text-anchor="start" font-weight="620" font-size="14" fill="#1362ce">D  63.76</text>
+<line x1="134.52" y1="289.74" x2="159.63" y2="263.73" stroke="#1362ce" stroke-width="2.8"/>
+<g id="D2"><title>我们实测 · deepseek-1017 · D · 61.95% · $0.1089</title>
+<polygon fill="#1362ce" points="134.52,278.74 137.30,285.92 144.98,286.35 139.02,291.21 140.98,298.64 134.52,294.47 128.05,298.64 130.02,291.21 124.06,286.35 131.74,285.92"/>
+<text x="150.52" y="294.74" text-anchor="start" font-weight="620" font-size="14" fill="#1362ce">D  61.95</text>
 </g>
-<g id="M"><title>我们实测 · deepseek-1017 · M · 65.34% · $0.1543</title>
-<polygon fill="#1362ce" points="159.14,226.55 161.92,233.72 169.60,234.15 163.64,239.01 165.61,246.45 159.14,242.28 152.67,246.45 154.64,239.01 148.68,234.15 156.36,233.72"/>
-<text x="173.14" y="242.55" text-anchor="start" font-weight="620" font-size="14" fill="#1362ce">M  65.34</text>
+<g id="M"><title>我们实测 · deepseek-1017 · M · 63.64% · $0.1554</title>
+<polygon fill="#1362ce" points="159.63,252.73 162.41,259.91 170.09,260.34 164.13,265.20 166.09,272.63 159.63,268.46 153.16,272.63 155.13,265.20 149.17,260.34 156.85,259.91"/>
+<text x="173.63" y="268.73" text-anchor="start" font-weight="620" font-size="14" fill="#1362ce">M  63.64</text>
 </g>
-<line x1="105.39" y1="297.85" x2="136.84" y2="281.15" stroke="#bc480b" stroke-width="2.8" stroke-dasharray="5 4"/>
-<g id="Flash1214D"><title>我们实测 · deepseek-1214 · D · 61.42% · $0.0721</title>
-<polygon fill="#bc480b" points="105.39,286.85 108.17,294.02 115.85,294.45 109.89,299.31 111.86,306.75 105.39,302.58 98.92,306.75 100.89,299.31 94.93,294.45 102.61,294.02"/>
-<text x="105.39" y="325.85" text-anchor="middle" font-weight="620" font-size="14" fill="#bc480b">D  61.42</text>
+<line x1="106.79" y1="244.26" x2="137.81" y2="226.44" stroke="#bc480b" stroke-width="2.8" stroke-dasharray="5 4"/>
+<g id="Flash1214D"><title>我们实测 · deepseek-1214 · D · 64.91% · $0.0735</title>
+<polygon fill="#bc480b" points="106.79,233.26 109.57,240.43 117.25,240.86 111.29,245.72 113.26,253.15 106.79,248.99 100.32,253.15 102.29,245.72 96.33,240.86 104.01,240.43"/>
+<text x="106.79" y="272.26" text-anchor="middle" font-weight="620" font-size="14" fill="#bc480b">D  64.91</text>
 </g>
-<g id="Flash1214M"><title>我们实测 · deepseek-1214 · M · 62.51% · $0.1125</title>
-<polygon fill="#bc480b" points="136.84,270.15 139.62,277.32 147.30,277.75 141.33,282.61 143.30,290.05 136.84,285.88 130.37,290.05 132.34,282.61 126.37,277.75 134.05,277.32"/>
-<text x="150.84" y="287.15" text-anchor="start" font-weight="620" font-size="14" fill="#bc480b">M  62.51</text>
+<g id="Flash1214M"><title>我们实测 · deepseek-1214 · M · 66.07% · $0.1141</title>
+<polygon fill="#bc480b" points="137.81,215.44 140.59,222.61 148.27,223.04 142.31,227.90 144.28,235.34 137.81,231.17 131.35,235.34 133.31,227.90 127.35,223.04 135.03,222.61"/>
+<text x="151.81" y="232.44" text-anchor="start" font-weight="620" font-size="14" fill="#bc480b">M  66.07</text>
 </g>
-<line x1="77.13" y1="249.36" x2="77.13" y2="220.36" stroke="#008272" stroke-width="1.25"/>
-<g id="OpenCode"><title>我们实测 · deepseek-1017 · OpenCode · 63.92% · $0.0483</title>
-<circle cx="77.13" cy="259.36" r="6" fill="#008272"/>
-<text x="71.13" y="214.36" text-anchor="start" font-weight="620" font-size="14" fill="#142339">OpenCode  63.92</text>
+<line x1="78.74" y1="193.20" x2="78.74" y2="178.20" stroke="#008272" stroke-width="1.25"/>
+<g id="OpenCode"><title>我们实测 · deepseek-1017 · OpenCode · 67.58% · $0.0494</title>
+<circle cx="78.74" cy="203.20" r="6" fill="#008272"/>
+<text x="72.74" y="172.20" text-anchor="start" font-weight="620" font-size="14" fill="#142339">OpenCode  67.58</text>
 </g>
-<line x1="353.05" y1="274.16" x2="398.82" y2="267.36" stroke="#7145bc" stroke-width="2.8" stroke-dasharray="7 5"/>
-<g id="AstraM"><title>我们实测 · GPT-6.3 Astra High · M · 63.40% · $4.5940</title>
-<polygon fill="#7145bc" points="398.82,261.36 404.82,267.36 398.82,273.36 392.82,267.36"/>
-<text x="404.82" y="250.36" text-anchor="end" font-weight="620" font-size="14" fill="#7145bc">M  63.40</text>
+<line x1="352.84" y1="218.98" x2="398.73" y2="211.74" stroke="#7145bc" stroke-width="2.8" stroke-dasharray="7 5"/>
+<g id="AstraM"><title>我们实测 · GPT-6.3 Astra High · M · 67.02% · $4.5876</title>
+<polygon fill="#7145bc" points="398.73,205.74 404.73,211.74 398.73,217.74 392.73,211.74"/>
+<text x="404.73" y="194.74" text-anchor="end" font-weight="620" font-size="14" fill="#7145bc">M  67.02</text>
 </g>
-<g id="Astra"><title>我们实测 · GPT-6.3 Astra High · D · 62.96% · $2.4029</title>
-<polygon fill="#7145bc" points="353.05,268.16 359.05,274.16 353.05,280.16 347.05,274.16"/>
-<text x="340.05" y="279.16" text-anchor="end" font-weight="620" font-size="14" fill="#7145bc">D  62.96</text>
+<g id="Astra"><title>我们实测 · GPT-6.3 Astra High · D · 66.55% · $2.3957</title>
+<polygon fill="#7145bc" points="352.84,212.98 358.84,218.98 352.84,224.98 346.84,218.98"/>
+<text x="339.84" y="223.98" text-anchor="end" font-weight="620" font-size="14" fill="#7145bc">D  66.55</text>
 </g>
-<g id="flash_opencode"><title>TB-MathModel 官方 · OpenCode · 57.22% · $0.1380</title>
-<polygon fill="#687688" points="145.25,356.27 157.25,356.27 157.25,368.27 145.25,368.27"/>
-<text x="163.25" y="368.27" text-anchor="start" font-weight="550" font-size="14" fill="#455770">OpenCode  57.22</text>
+<g id="flash_opencode"><title>TB-MathModel 官方 · OpenCode · 60.43% · $0.1427</title>
+<polygon fill="#687688" points="147.62,306.97 159.62,306.97 159.62,318.97 147.62,318.97"/>
+<text x="165.62" y="318.97" text-anchor="start" font-weight="550" font-size="14" fill="#455770">OpenCode  60.43</text>
 </g>
-<g id="flash_opencode_max"><title>TB-MathModel 官方 · Flash (max) · 53.22% · $0.1549</title>
-<polygon fill="#687688" points="159.40,417.78 165.40,428.88 153.40,428.88"/>
-<text x="171.40" y="429.78" text-anchor="start" font-weight="550" font-size="14" fill="#455770">Flash (max)  53.22</text>
+<g id="flash_opencode_max"><title>TB-MathModel 官方 · Flash (max) · 56.16% · $0.1616</title>
+<polygon fill="#687688" points="162.39,372.57 168.39,383.67 156.39,383.67"/>
+<text x="174.39" y="384.57" text-anchor="start" font-weight="550" font-size="14" fill="#455770">Flash (max)  56.16</text>
 </g>
-<g id="codex_gpt55_xhigh"><title>TB-MathModel 官方 · GPT-5.5 · 60.29% · $5.5588</title>
-<line x1="406.29" y1="315.12" x2="418.29" y2="315.12" stroke="#687688" stroke-width="3.5999999999999996"/>
-<line x1="412.29" y1="309.12" x2="412.29" y2="321.12" stroke="#687688" stroke-width="3.5999999999999996"/>
-<text x="416.29" y="341.12" text-anchor="end" font-weight="550" font-size="14" fill="#455770">GPT-5.5  60.29</text>
+<g id="codex_gpt55_xhigh"><title>TB-MathModel 官方 · GPT-5.5 · 63.71% · $5.7212</title>
+<line x1="408.32" y1="262.67" x2="420.32" y2="262.67" stroke="#687688" stroke-width="3.5999999999999996"/>
+<line x1="414.32" y1="256.67" x2="414.32" y2="268.67" stroke="#687688" stroke-width="3.5999999999999996"/>
+<text x="418.32" y="288.67" text-anchor="end" font-weight="550" font-size="14" fill="#455770">GPT-5.5  63.71</text>
 </g>
 <line x1="21.00" y1="580.00" x2="443.00" y2="580.00" stroke="#d7dfe9" stroke-width="1.5"/>
 <text x="22.00" y="608.00" text-anchor="start" font-weight="450" font-size="15" fill="#455770">官方对照 · 费用未知</text>
-<g id="claude_fable51"><title>TB-MathModel 官方 · Claude Code · Fable 5.1 · 60.20%</title>
+<g id="claude_fable51"><title>TB-MathModel 官方 · Claude Code · Fable 5.1 · 63.60%</title>
 <polygon fill="#687688" points="23.00,626.00 35.00,626.00 35.00,638.00 23.00,638.00"/>
 <text x="43.00" y="637.00" text-anchor="start" font-weight="450" font-size="15" fill="#455770">Claude Code</text>
-<text x="43.00" y="660.00" text-anchor="start" font-weight="600" font-size="16" fill="#142339">Fable 5.1  60.20</text>
+<text x="43.00" y="660.00" text-anchor="start" font-weight="600" font-size="16" fill="#142339">Fable 5.1  63.60</text>
 </g>
-<g id="codex_gpt6_astra"><title>TB-MathModel 官方 · Codex · GPT-6 Astra · 57.64%</title>
+<g id="codex_gpt6_astra"><title>TB-MathModel 官方 · Codex · GPT-6 Astra · 60.88%</title>
 <polygon fill="#687688" points="244.00,626.00 256.00,626.00 256.00,638.00 244.00,638.00"/>
 <text x="264.00" y="637.00" text-anchor="start" font-weight="450" font-size="15" fill="#455770">Codex</text>
-<text x="264.00" y="660.00" text-anchor="start" font-weight="600" font-size="16" fill="#142339">GPT-6 Astra  57.64</text>
+<text x="264.00" y="660.00" text-anchor="start" font-weight="600" font-size="16" fill="#142339">GPT-6 Astra  60.88</text>
 </g>
 <line x1="22.00" y1="679.00" x2="442.00" y2="679.00" stroke="#d7dfe9" stroke-width="1.5"/>
 <text x="22.00" y="699.00" text-anchor="start" font-weight="450" font-size="14" fill="#455770">* 数据来源 · Terminal-Bench Math Modeling</text>
-<text x="22.00" y="718.00" text-anchor="start" font-weight="450" font-size="14" fill="#455770">剔除美赛 2024 A 七鳃鳗后重算均分和每题费用</text>
+<text x="22.00" y="718.00" text-anchor="start" font-weight="450" font-size="14" fill="#455770">均分与每题费用均剔除七鳃鳗和网球动量</text>
 </svg>

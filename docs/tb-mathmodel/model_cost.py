@@ -22,15 +22,17 @@ def table(name):
         return list(csv.DictReader(src))
 
 
-LAMPREY = "mcm-2024-a-lamprey"
+# Apply the same exclusions to both axes and every run, including reported baselines.
+EXCLUDED = {"mcm-2024-a-lamprey", "mcm-2024-c-tennis-momentum"}
 
 
 def metrics(adjusted=False):
     published = table("published.csv")
     ids = {r["task"] for r in published}
     assert len(ids) == len(published) == 17
-    assert LAMPREY in ids
-    selected = ids - {LAMPREY} if adjusted else ids
+    assert EXCLUDED <= ids
+    selected = ids - EXCLUDED if adjusted else ids
+    assert len(selected) == (15 if adjusted else 17)
 
     def task_mean(rows, column):
         matched = [D(r[column]) for r in rows if r["task"] in selected]
@@ -124,7 +126,7 @@ def chart(data, zh, small, adjusted=False):
         return fx(price), fy(score)
 
     if adjusted:
-        title = tr("TB-MathModel · 修正后 16 题", "TB-MathModel · Adjusted · 16 tasks")
+        title = tr("TB-MathModel · 修正后 15 题", "TB-MathModel · Adjusted · 15 tasks")
     else:
         title = tr("TB-MathModel · 修正前 17 题", "TB-MathModel · Original · 17 tasks")
     desc = tr("横轴为每题平均估算费用，纵轴为 Multi-O 均分。实测与官方分开标注。",
@@ -253,8 +255,8 @@ def chart(data, zh, small, adjusted=False):
             series("Flash1214M", "star", orange, "M", 13 if small else 9, -22 if small else -30)
     if adjusted:
         x, y = point("OpenCode")
-        line(x, y-10, x, y-39, cyan, 1.25)
-        series("OpenCode", "dot", cyan, "OpenCode", -6, -45)
+        line(x, y-10, x, y-25, cyan, 1.25)
+        series("OpenCode", "dot", cyan, "OpenCode", -6, -31)
     else:
         series("OpenCode", "dot", cyan, "OpenCode", 0, 24 if small else 31)
     if "AstraM" in data:
@@ -292,7 +294,7 @@ def chart(data, zh, small, adjusted=False):
     line(22 if small else 40, h-49 if small else h-62, w-(22 if small else 40),
          h-49 if small else h-62, "#d7dfe9")
     source = tr("* 数据来源 · Terminal-Bench Math Modeling", "* Source · Terminal-Bench Math Modeling")
-    note = (tr("剔除美赛 2024 A 七鳃鳗后重算均分和每题费用", "We excluded MCM 2024 A (Lamprey) from both means")
+    note = (tr("均分与每题费用均剔除七鳃鳗和网球动量", "Both means exclude Lamprey and Tennis Momentum")
             if adjusted else tr("取相同的 17 道题，按题等权平均", "Equal weight for the same 17 tasks"))
     if small:
         label(22, h-29, source, 14, soft)

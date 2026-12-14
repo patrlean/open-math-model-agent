@@ -11,16 +11,19 @@ Open Math Model Agent 是一个本地优先的数学建模工作台。用户提�
   <img src="docs/tb-mathmodel/model-cost.zh-CN.svg" alt="修正前 17 题 · D → M · deepseek-1017 62.53 → 64.03 · deepseek-1214 63.63 → 64.65 · GPT-6.3 Astra High 60.43 → 60.85 · OpenCode 1017 60.16" width="100%">
 </picture>
 
-**修正后 16 题**　剔除美赛 2024 A 七鳃鳗后，**deepseek-1017 · M** 以 **65.34/100** 居首，比同题最高的上游对照 Codex + GPT-5.5 xhigh（60.29）高 5.05 分。
+**修正后 15 题**　我们复跑的 **OpenCode + deepseek-1017** 以 **67.58/100** 居首。自研框架中，**GPT-6.3 Astra High · M** 得分最高，为 **67.02/100**，比同题最高的上游对照 Codex + GPT-5.5 xhigh（63.71）高 3.32 分。
 
 <picture>
   <source media="(max-width: 680px)" srcset="docs/tb-mathmodel/model-cost-adjusted.zh-CN.small.svg">
-  <img src="docs/tb-mathmodel/model-cost-adjusted.zh-CN.svg" alt="修正后 16 题 · D → M · deepseek-1017 63.76 → 65.34 · deepseek-1214 61.42 → 62.51 · GPT-6.3 Astra High 62.96 → 63.40 · OpenCode 1017 63.92" width="100%">
+  <img src="docs/tb-mathmodel/model-cost-adjusted.zh-CN.svg" alt="修正后 15 题 · D → M · deepseek-1017 61.95 → 63.64 · deepseek-1214 64.91 → 66.07 · GPT-6.3 Astra High 66.55 → 67.02 · OpenCode 1017 67.58" width="100%">
 </picture>
 
 \* 来源 · [Terminal-Bench Math Modeling](https://github.com/wxj630/terminal-bench-math-modeling/tree/f4ea69de420aff2a9b5cff92c5d76f953b171650#leaderboard) 的[逐题分数](https://github.com/wxj630/terminal-bench-math-modeling/blob/f4ea69de420aff2a9b5cff92c5d76f953b171650/jobs/multi-oracle-eval.json)用于灰色对照。彩色为我们实测，含 OpenCode 复跑。D 为主解，M 复用主解并与独立解匿名盲选。
 
-官方完整榜单有 18 题。[七鳃鳗参考论文](https://github.com/wxj630/terminal-bench-math-modeling/tree/f4ea69de420aff2a9b5cff92c5d76f953b171650/oracle-multi/mcm-2024-a-lamprey)对稳定性的定义不同。为检验排名受这道题的影响，我们从所有对照中剔除它，重算均分和每题费用。16 题结果为本项目的敏感性分析。
+**为什么剔除这两题？**　我们在查看原始成绩后做了这项敏感性分析。所有模型都用相同的 15 题重算均分和每题费用。上游完整榜单仍为 18 题。
+
+- **[七鳃鳗（美赛 2024 A）](https://github.com/wxj630/terminal-bench-math-modeling/tree/f4ea69de420aff2a9b5cff92c5d76f953b171650/oracle-multi/mcm-2024-a-lamprey)**　评分器只看稳定性提升的百分比，提升越大得分越高。参考论文分别用方差、波动幅度或综合指数衡量稳定性，同样的百分比可能代表不同的生态变化。
+- **[网球动量（美赛 2024 C）](https://github.com/wxj630/terminal-bench-math-modeling/tree/f4ea69de420aff2a9b5cff92c5d76f953b171650/oracle-multi/mcm-2024-c-tennis-momentum)**　逐分检验和整盘检验可能得出不同结论，评分器只看是否支持动量。11 篇参考论文中有 10 篇支持、1 篇不支持，两种答案分别得 90.91 和 9.09 分，仅这一题就能让 17 题均分相差 4.81 分。
 
 我们按运行日期和 [DeepSeek 更新日志](https://api-docs.deepseek.com/zh-cn/updates/)标注版本。12 月 11–13 日的实测使用 `deepseek-1017`，12 月 14 日官方切换到 1214。API 回执只显示 `deepseek-flash`。
 

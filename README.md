@@ -11,16 +11,19 @@ Open Math Model Agent is a local-first workspace for mathematical modeling. Give
   <img src="docs/tb-mathmodel/model-cost.svg" alt="Original 17 tasks · D → M · deepseek-1017 62.53 → 64.03 · deepseek-1214 63.63 → 64.65 · GPT-6.3 Astra High 60.43 → 60.85 · OpenCode 1017 60.16" width="100%">
 </picture>
 
-**Adjusted 16 tasks**　Excluding MCM 2024 A (Lamprey), **deepseek-1017 · M** led with **65.34/100**, 5.05 points above the strongest upstream run on the same 16 tasks, Codex + GPT-5.5 xhigh (60.29).
+**Adjusted 15 tasks**　Our **OpenCode + deepseek-1017** rerun led with **67.58/100**. Our own harness scored highest with **GPT-6.3 Astra High · M** at **67.02/100**, 3.32 points above the strongest upstream run on these tasks, Codex + GPT-5.5 xhigh (63.71).
 
 <picture>
   <source media="(max-width: 680px)" srcset="docs/tb-mathmodel/model-cost-adjusted.small.svg">
-  <img src="docs/tb-mathmodel/model-cost-adjusted.svg" alt="Adjusted 16 tasks · D → M · deepseek-1017 63.76 → 65.34 · deepseek-1214 61.42 → 62.51 · GPT-6.3 Astra High 62.96 → 63.40 · OpenCode 1017 63.92" width="100%">
+  <img src="docs/tb-mathmodel/model-cost-adjusted.svg" alt="Adjusted 15 tasks · D → M · deepseek-1017 61.95 → 63.64 · deepseek-1214 64.91 → 66.07 · GPT-6.3 Astra High 66.55 → 67.02 · OpenCode 1017 67.58" width="100%">
 </picture>
 
 \* Source · Gray marks use [per-task scores](https://github.com/wxj630/terminal-bench-math-modeling/blob/f4ea69de420aff2a9b5cff92c5d76f953b171650/jobs/multi-oracle-eval.json) from [Terminal-Bench Math Modeling](https://github.com/wxj630/terminal-bench-math-modeling/tree/f4ea69de420aff2a9b5cff92c5d76f953b171650#leaderboard). Colors show our runs, including our OpenCode rerun. D is the primary solution. M adds an independent solution and a blind choice between the two.
 
-The full leaderboard covers 18 tasks. The [lamprey papers](https://github.com/wxj630/terminal-bench-math-modeling/tree/f4ea69de420aff2a9b5cff92c5d76f953b171650/oracle-multi/mcm-2024-a-lamprey) define stability differently. For our sensitivity analysis, we removed this task from every run and recomputed the mean score and cost per task. The 16-task comparison is our own.
+**Why exclude these two tasks?** We chose these exclusions after reviewing the original results. For this sensitivity analysis, we recomputed the mean score and cost per task on the same 15 tasks for every run. The upstream leaderboard covers 18 tasks.
+
+- **[Lamprey (MCM 2024 A)](https://github.com/wxj630/terminal-bench-math-modeling/tree/f4ea69de420aff2a9b5cff92c5d76f953b171650/oracle-multi/mcm-2024-a-lamprey)** rewards larger percentage gains in stability. The reference papers measure stability using variance, fluctuation amplitude or a composite index. The same percentage gain can therefore describe different ecological changes.
+- **[Tennis momentum (MCM 2024 C)](https://github.com/wxj630/terminal-bench-math-modeling/tree/f4ea69de420aff2a9b5cff92c5d76f953b171650/oracle-multi/mcm-2024-c-tennis-momentum)** scores only a yes/no verdict, even though point-level and set-level tests can disagree. Ten of 11 reference papers support momentum. The two verdicts score 90.91 and 9.09, a difference of 4.81 points in the 17-task mean.
 
 We label our Dec 11–13 Flash High runs `deepseek-1017` based on the [DeepSeek release log](https://api-docs.deepseek.com/updates/). The API switched to 1214 on Dec 14. Receipts identify both versions as `deepseek-flash`.
 

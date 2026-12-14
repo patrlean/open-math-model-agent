@@ -1,4 +1,4 @@
-# TB-MathModel · 17-task and 16-task results
+# TB-MathModel · 17-task and 15-task results
 
 **English** · [简体中文](README.zh-CN.md) · [Per-task data](results.csv) · [Offline check](check.py) · [Project](../../README.md)
 
@@ -11,33 +11,36 @@ December 11–14, 2026 · [Upstream revision f4ea69d](https://github.com/wxj630/
   <img src="model-cost.svg" alt="Original 17 tasks · D → M · deepseek-1017 62.53 → 64.03 · deepseek-1214 63.63 → 64.65 · GPT-6.3 Astra High 60.43 → 60.85 · OpenCode 1017 60.16" width="100%">
 </picture>
 
-**Adjusted 16 tasks**　Excluding MCM 2024 A (Lamprey), **deepseek-1017 · M** led with **65.34/100**, 5.05 points above the strongest upstream run on the same 16 tasks, Codex + GPT-5.5 xhigh (60.29).
+**Adjusted 15 tasks**　Our **OpenCode + deepseek-1017** rerun led with **67.58/100**. Our own harness scored highest with **GPT-6.3 Astra High · M** at **67.02/100**, 3.32 points above the strongest upstream run on these tasks, Codex + GPT-5.5 xhigh (63.71).
 
 <picture>
   <source media="(max-width: 680px)" srcset="model-cost-adjusted.small.svg">
-  <img src="model-cost-adjusted.svg" alt="Adjusted 16 tasks · D → M · deepseek-1017 63.76 → 65.34 · deepseek-1214 61.42 → 62.51 · GPT-6.3 Astra High 62.96 → 63.40 · OpenCode 1017 63.92" width="100%">
+  <img src="model-cost-adjusted.svg" alt="Adjusted 15 tasks · D → M · deepseek-1017 61.95 → 63.64 · deepseek-1214 64.91 → 66.07 · GPT-6.3 Astra High 66.55 → 67.02 · OpenCode 1017 67.58" width="100%">
 </picture>
 
 \* Source · Gray marks use [per-task scores](https://github.com/wxj630/terminal-bench-math-modeling/blob/f4ea69de420aff2a9b5cff92c5d76f953b171650/jobs/multi-oracle-eval.json) from [Terminal-Bench Math Modeling](https://github.com/wxj630/terminal-bench-math-modeling/tree/f4ea69de420aff2a9b5cff92c5d76f953b171650#leaderboard). Colors show our runs, including our OpenCode rerun. D is the primary solution. M adds an independent solution and a blind choice between the two.
 
-The full leaderboard covers 18 tasks. The [lamprey papers](https://github.com/wxj630/terminal-bench-math-modeling/tree/f4ea69de420aff2a9b5cff92c5d76f953b171650/oracle-multi/mcm-2024-a-lamprey) define stability differently. For our sensitivity analysis, we removed this task from every run and recomputed the mean score and cost per task. The 16-task comparison is our own.
+**Why exclude these two tasks?** We chose these exclusions after reviewing the original results. For this sensitivity analysis, we recomputed the mean score and cost per task on the same 15 tasks for every run. The upstream leaderboard covers 18 tasks.
+
+- **[Lamprey (MCM 2024 A)](https://github.com/wxj630/terminal-bench-math-modeling/tree/f4ea69de420aff2a9b5cff92c5d76f953b171650/oracle-multi/mcm-2024-a-lamprey)** rewards larger percentage gains in stability. The reference papers measure stability using variance, fluctuation amplitude or a composite index. The same percentage gain can therefore describe different ecological changes.
+- **[Tennis momentum (MCM 2024 C)](https://github.com/wxj630/terminal-bench-math-modeling/tree/f4ea69de420aff2a9b5cff92c5d76f953b171650/oracle-multi/mcm-2024-c-tennis-momentum)** scores only a yes/no verdict, even though point-level and set-level tests can disagree. Ten of 11 reference papers support momentum. The two verdicts score 90.91 and 9.09, a difference of 4.81 points in the 17-task mean.
 
 ## Scores by run
 
-| Source | Model and harness | Original · 17 | Adjusted · 16 |
+| Source | Model and harness | Original · 17 | Adjusted · 15 |
 |:--|:--|--:|--:|
-| Our runs | deepseek-1017 · D | 62.53 | 63.76 |
-| Our runs | deepseek-1017 · M | 64.03 | **65.34** |
-| Our runs | deepseek-1214 · D | 63.63 | 61.42 |
-| Our runs | deepseek-1214 · M | **64.65** | 62.51 |
-| Our runs | GPT-6.3 Astra High · D | 60.43 | 62.96 |
-| Our runs | GPT-6.3 Astra High · M | 60.85 | 63.40 |
-| Our runs | OpenCode + deepseek-1017 | 60.16 | 63.92 |
-| Reported | Claude Code + Fable 5.1 | 62.54 | 60.20 |
-| Reported | Codex + GPT-6 Astra | 59.20 | 57.64 |
-| Reported | Codex + GPT-5.5 xhigh | 57.38 | 60.29 |
-| Reported | OpenCode + V4.1 Flash | 57.44 | 57.22 |
-| Reported | OpenCode + V4.1 Flash (max) | 50.94 | 53.22 |
+| Our runs | deepseek-1017 · D | 62.53 | 61.95 |
+| Our runs | deepseek-1017 · M | 64.03 | 63.64 |
+| Our runs | deepseek-1214 · D | 63.63 | 64.91 |
+| Our runs | deepseek-1214 · M | **64.65** | 66.07 |
+| Our runs | GPT-6.3 Astra High · D | 60.43 | 66.55 |
+| Our runs | GPT-6.3 Astra High · M | 60.85 | 67.02 |
+| Our runs | OpenCode + deepseek-1017 | 60.16 | **67.58** |
+| Reported | Claude Code + Fable 5.1 | 62.54 | 63.60 |
+| Reported | Codex + GPT-6 Astra | 59.20 | 60.88 |
+| Reported | Codex + GPT-5.5 xhigh | 57.38 | 63.71 |
+| Reported | OpenCode + V4.1 Flash | 57.44 | 60.43 |
+| Reported | OpenCode + V4.1 Flash (max) | 50.94 | 56.16 |
 
 Both columns weight tasks equally. Submissions, task scores and pricing are unchanged. The sections below use the original 17 tasks.
 
