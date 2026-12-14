@@ -54,6 +54,40 @@ def metrics():
                 assert cost == D(row["cost"]) * D(".15")
             usd.append(cost)
         values[name] = [mean(D(r["multi_o"]) for r in records), mean(usd)]
+    # Costs are full arm totals. Incremental M calls are included exactly once.
+    by_task = {(r["task"], r["variant"]):r for r in local}
+    for name, filename in [("AstraM", "astra-m.csv"), ("Flash1214D", "flash-1214-d.csv"),
+                           ("Flash1214M", "flash-1214-m.csv")]:
+        if not (ROOT/filename).exists():
+            continue
+        records = table(filename)
+        assert len(records) == 17 and {r["task"] for r in records} == ids
+        for row in records:
+            t = row["task"]
+            assert row["variant"] == name
+            assert 0 <= D(row["multi_o"]) <= 100 and row["valid"] in ("0","1")
+            assert 0 <= int(row["picked"]) <= int(row["ready"]) <= 1
+            by_task[t,name] = row
+            hit, new, writes, out = (int(row[k]) for k in ("cached_input","new_input","cache_write","output"))
+            assert min(hit,new,writes,out) >= 0 and hit+new+writes+out == int(row["total_tokens"])
+            if name == "AstraM":
+                assert row["currency"] == "USD"
+                assert D(row["cost"]) * 10_000_000 == 4*hit + 80*new + 100*writes + 400*out
+                d = by_task[t,"Astra"]
+                for key, suffix in (("cost","usd"),("total_tokens","tokens"),("calls","calls")):
+                    assert D(row[key]) == D(d[key]) + D(row["alt_"+suffix]) + D(row["judge_"+suffix])
+            else:
+                assert row["currency"] == "CNY" and not writes
+                assert D(row["cost"]) * 100_000_000 == 2*hit + 100*new + 400*out
+                if name.endswith("D"):
+                    continue
+                d = by_task[t,"Flash1214D"]
+            assert all(D(row[k]) >= D(d[k]) for k in ("cost","total_tokens","calls"))
+            if row["picked"] == "0":
+                assert abs(D(row["multi_o"]) - D(d["multi_o"])) <= D("0.00000001")
+        factor = 1 if name == "AstraM" else D(".15")
+        values[name] = [mean(D(r["multi_o"]) for r in records), factor * mean(D(r["cost"]) for r in records)]
+    assert ("Flash1214M" in values) == ("Flash1214D" in values)
     return values
 
 
@@ -124,20 +158,32 @@ def chart(data, zh, small):
     label(22 if small else 40, 38 if small else 54, title, 24 if small else 33, weight=700)
     ours = tr("我们实测", "Our runs")
     pub = tr("TB-MathModel 官方", "TB-MathModel")
+    newer = "Flash1214M" in data
+    orange = "#bc480b"
     if small:
         label(22, 70, ours, 15, soft, weight=600)
         legend(105, 65, "star", blue, "deepseek-1017")
         legend(260, 65, "diamond", purple, "GPT-6.3 Astra High")
-        legend(105, 94, "dot", cyan, "OpenCode · deepseek-1017")
+        if newer:
+            legend(105, 94, "star", orange, "deepseek-1214")
+            legend(260, 94, "dot", cyan, "OpenCode · 1017")
+        else:
+            legend(105, 94, "dot", cyan, "OpenCode · deepseek-1017")
         label(22, 130, tr("官方对照", "Published"), 15, soft, weight=600)
         legend(105, 125, "square", gray, "Flash")
         legend(191, 125, "triangle", gray, "Flash (max)")
         legend(325, 125, "plus", gray, "GPT-5.5 xhigh")
     else:
         label(42, 99, ours, 20, soft, weight=600)
-        legend(196, 92, "star", blue, "deepseek-1017 · D2 → M")
-        legend(518, 92, "dot", cyan, "OpenCode · deepseek-1017")
-        legend(881, 92, "diamond", purple, "GPT-6.3 Astra High · D")
+        if newer:
+            legend(196, 92, "star", blue, "deepseek-1017")
+            legend(424, 92, "star", orange, "deepseek-1214")
+            legend(650, 92, "dot", cyan, "OpenCode · 1017")
+            legend(881, 92, "diamond", purple, "GPT-6.3 Astra High")
+        else:
+            legend(196, 92, "star", blue, "deepseek-1017 · D → M")
+            legend(518, 92, "dot", cyan, "OpenCode · deepseek-1017")
+            legend(881, 92, "diamond", purple, "GPT-6.3 Astra High · D" + (" → M" if "AstraM" in data else ""))
         label(42, 139, tr("官方对照", "Published"), 20, soft, weight=600)
         legend(196, 132, "square", gray, "OpenCode · V4.1 Flash")
         legend(518, 132, "triangle", gray, "OpenCode · V4.1 Flash (max)")
@@ -164,19 +210,30 @@ def chart(data, zh, small):
     def series(key, marker, color, name, dx, dy, anchor="start"):
         x, y = point(key)
         score, cost = data[key]
-        source = pub if color == gray else ours
+        source = pub if color == gray else ours + " · " + {"D2":"deepseek-1017", "M":"deepseek-1017", "Flash1214D":"deepseek-1214", "Flash1214M":"deepseek-1214", "Astra":"GPT-6.3 Astra High", "AstraM":"GPT-6.3 Astra High", "OpenCode":"deepseek-1017"}[key]
         out.append(f'<g id="{key}"><title>{source} · {name} · {score:.2f}% · ${cost:.4f}</title>')
         rad = (11 if small else 15) if marker == "star" else (6 if small else 9)
         mark(x, y, marker, color, rad)
         label(x+dx, y+dy, f"{name}  {score:.2f}", 14 if small else 19,
-              soft if color == gray else ink, anchor, 550 if color == gray else 620)
+              soft if color == gray else color if key not in ("OpenCode",) else ink, anchor, 550 if color == gray else 620)
         out.append("</g>")
 
     line(*point("D2"), *point("M"), blue, 2.8 if small else 3.6)
-    series("D2", "star", blue, "D2", -5, -17, "end")
-    series("M", "star", blue, "M", 15, -10)
+    series("D2", "star", blue, "D", 13 if small else 19, 11 if small else 12)
+    series("M", "star", blue, "M", 14 if small else 19, 5 if small else 7)
+    if newer:
+        line(*point("Flash1214D"), *point("Flash1214M"), orange, 2.8 if small else 3.6, "5 4")
+        x, y = point("Flash1214D")
+        line(x, y-11, x-(5 if small else 6), y-(22 if small else 19), orange, 1.25)
+        x, y = point("Flash1214M")
+        line(x+4, y-9, x+11, y-(17 if small else 24), orange, 1.25)
+        series("Flash1214D", "star", orange, "D", -6 if small else -8, -27 if small else -24, "middle")
+        series("Flash1214M", "star", orange, "M", 13 if small else 9, -22 if small else -30)
     series("OpenCode", "dot", cyan, "OpenCode", 0, 24 if small else 31)
-    series("Astra", "diamond", purple, "Astra" if small else "GPT-6.3 Astra", 0, -19 if small else -24, "middle")
+    if "AstraM" in data:
+        line(*point("Astra"), *point("AstraM"), purple, 2.8 if small else 3.6, "7 5")
+        series("AstraM", "diamond", purple, "M", 6, -17 if small else -22, "end")
+    series("Astra", "diamond", purple, "D", -13, 5, "end")
     series("flash_opencode", "square", gray, "OpenCode" if small else "OpenCode · Flash", 12 if small else 19, 6)
     series("flash_opencode_max", "triangle", gray, "Flash (max)" if small else "OpenCode · Flash (max)", 12 if small else 19, 6)
     series("codex_gpt55_xhigh", "plus", gray, "GPT-5.5" if small else "Codex · GPT-5.5 xhigh", 4, 26 if small else 34, "end")

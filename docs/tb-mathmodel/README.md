@@ -2,36 +2,60 @@
 
 **English** · [简体中文](README.zh-CN.md) · [Per-task data](results.csv) · [Offline check](check.py) · [Project](../../README.md)
 
-December 11–13, 2026 · [Upstream revision f4ea69d](https://github.com/wxj630/terminal-bench-math-modeling/tree/f4ea69de420aff2a9b5cff92c5d76f953b171650#leaderboard) · [Task catalog](https://huggingface.co/datasets/IDEA-FinAI/TB-MathModel)
+December 11–14, 2026 · [Upstream revision f4ea69d](https://github.com/wxj630/terminal-bench-math-modeling/tree/f4ea69de420aff2a9b5cff92c5d76f953b171650#leaderboard) · [Task catalog](https://huggingface.co/datasets/IDEA-FinAI/TB-MathModel)
 
-**Does a second solution help?** The full-history solver D2 scored **62.53**. Adding an independent candidate and a blind choice (M) scored **64.03** and cost **41.94%** more. The entire gain came from MCM 2025 C, the Olympic medals problem. The other 16 scores stayed the same. We kept D as the single-solver baseline.
+**TB-MathModel · 64.65/100**　Our best result on the same 17 tasks came from **deepseek-1214 · M**, **2.11 points** above TB-MathModel’s published Claude Code + Fable 5.1 result (62.54). The full leaderboard covers 18 tasks.
 
 <picture>
   <source media="(max-width: 680px)" srcset="model-cost.small.svg">
-  <img src="model-cost.svg" alt="Mean score against estimated USD per task. Our deepseek-1017 runs scored 62.53 for D2, 64.03 for M, and 60.16 for OpenCode. GPT-6.3 Astra High scored 60.43. Gray marks show the five TB-MathModel baselines." width="100%">
+  <img src="model-cost.svg" alt="Our D and M means on 17 tasks. deepseek-1017 scored 62.53 and 64.03, deepseek-1214 scored 63.63 and 64.65, and GPT-6.3 Astra High scored 60.43 and 60.85. Our OpenCode rerun scored 60.16. Gray marks show published results." width="100%">
 </picture>
+
+Each line pairs **D** (one solution) with **M** (the same solution plus an independent alternative and a blind choice). Gray marks show TB-MathModel results. OpenCode · 1017 is our rerun.
 
 We label our Dec 11–13 Flash High runs `deepseek-1017` based on the [DeepSeek release log](https://api-docs.deepseek.com/updates/). The API switched to 1214 on Dec 14. Receipts identify both versions as `deepseek-flash`.
 
-Each point averages the same 17 tasks. The line connects D2 to M, which reuses the same solutions and adds blind selection against an independent candidate. Gray marks show scores from TB-MathModel.
+| Our runs · High | D mean | M mean | Change | M W/T/L | Total cost, D → M |
+|---|---:|---:|---:|---:|---:|
+| deepseek-1017 | 62.53 | 64.03 | +1.49 | 1/16/0 | ¥12.39 → ¥17.58 |
+| deepseek-1214 | 63.63 | 64.65 | +1.02 | 2/14/1 | ¥8.11 → ¥12.65 |
+| GPT-6.3 Astra | 60.43 | 60.85 | +0.42 | 3/13/1 | $40.06 → $76.68 |
+
+From 1017 to 1214, the score changed by **+1.10** for D and **+0.63** for M. M used 29.11% fewer calls and 45.24% fewer tokens, with a 28.04% decrease in estimated cost. The 1017 D point uses the second run (D2), which supplied the primary solutions for that M run. Astra M reused all 17 original D submissions and gained 0.42 points at 91.43% more cost.
+
+M includes D. Estimates use successful receipts and exclude failed attempts with no submission. The 1214 stair-wear run lost its connection at step 10 and retained its valid submission. One usage receipt is missing. Single runs with different budgets cannot isolate the effect of a model update.
+
+| Dec 14 additions | Mean | Valid | Calls | Tokens | Cost |
+|---|---:|---:|---:|---:|---:|
+| [deepseek-1214 · D](flash-1214-d.csv) | 63.6297 | 17/17 | 842 | 66,256,888 | CNY 8.1118 |
+| [deepseek-1214 · M](flash-1214-m.csv) | 64.6528 | 17/17 | 1,288 | 78,241,885 | CNY 12.6509 |
+| [GPT-6.3 Astra High · M](astra-m.csv) | 60.8467 | 17/17 | 1,220 | 29,089,540 | USD 76.6830 |
+
+All three models ran at High. A separate solver got the original inputs and up to 26 steps. A judge got up to six steps to inspect two anonymous proposals without scores or references. D was kept if there was no valid alternative or clear preference. The 1214 judge chose 4 of 17 available alternatives. The NIPT task kept D after six steps without a choice. Astra chose nine of 17 alternatives and changed four scores.
+
+Against the published Claude Code + Fable 5.1 scores, M with 1214 had **6 wins, 6 ties and 5 losses**. Omitting one task at a time left a mean lead of 0.29 to 3.78 points. Its full 17-task mean exceeded published OpenCode + Flash by 7.21 points.
+
+Astra used 402 alternative and 99 judge calls, adding 10,486,878 tokens and $36.6253. Stair wear gained 8.70 points. Over the other 16 tasks the mean fell 0.10 points.
+
+Run `python3 model_cost.py --check` to verify the new rows, reuse checks and front-page figures. The historical tables below retain the original 13 runs.
 
 <details>
 <summary>How we estimated USD per task</summary>
 
-We repriced our historical Flash usage at [DeepSeek’s off-peak USD rates](https://api-docs.deepseek.com/quick_start/pricing/) and retained the original USD estimate for GPT-6.3 Astra. Estimated costs per task were `$0.109` for D2, `$0.155` for M, `$0.049` for OpenCode and `$2.356` for Astra. The tables retain the original currencies.
+We estimate USD per task from [DeepSeek rates](https://api-docs.deepseek.com/quick_start/pricing/) by time of request and [OpenAI standard pricing](https://developers.openai.com/api/docs/pricing/) for input, cache writes, reads and output.
 
 We estimated three published runs from the [task-level token audit](https://github.com/wxj630/terminal-bench-math-modeling/blob/f4ea69de420aff2a9b5cff92c5d76f953b171650/jobs/github-pages-site/reports/model-token-audit-2023-2025.json) and [pinned pricing](https://github.com/wxj630/terminal-bench-math-modeling/blob/f4ea69de420aff2a9b5cff92c5d76f953b171650/jobs/github-pages-site/reports/openrouter-pricing-used-2023-2025.json). We kept the same 17 tasks and counted separate OpenCode reasoning tokens exactly once. OpenCode, OpenCode (max) and Codex with GPT-5.5 averaged `$0.135`, `$0.155` and `$5.457` per task. Fable 5.1 and GPT-6 Astra have only 18-task cost totals, so the figure shows their scores separately. See the [matched usage and estimates](published-usage.csv).
 
 </details>
 
-## Our best run against published results
+## The 1017 M run against published results
 
 <picture>
   <source media="(max-width: 680px)" srcset="comparison.small.svg">
   <img src="comparison.svg" alt="Our runs scored 64.03 for M with deepseek-1017 High, 60.43 for D with GPT-6.3 Astra High and 60.16 for OpenCode 1.19.6 with deepseek-1017 High. TB-MathModel published Claude Code 62.54, Codex + GPT-6 Astra 59.20, OpenCode Flash 57.44, Codex GPT-5.5 57.38 and OpenCode Flash Max 50.94." width="100%">
 </picture>
 
-**M scored 64.0259, the highest mean of our 13 local runs.** The [official report](https://github.com/wxj630/terminal-bench-math-modeling/blob/f4ea69de420aff2a9b5cff92c5d76f953b171650/jobs/multimodal-multi-oracle-2023-2025.md#aggregation-sensitivity) lists the 17 tasks with at least two reference papers per task. Their IDs match our task set exactly. We recomputed these means from the [published per-task scores](https://github.com/wxj630/terminal-bench-math-modeling/blob/f4ea69de420aff2a9b5cff92c5d76f953b171650/jobs/multi-oracle-eval.json) using `per_model.*.o_eval`. All five reproduce the corresponding 17-task column. The full leaderboard covers 18 tasks.
+**M scored 64.0259, the highest mean of our original 13 runs.** The [official report](https://github.com/wxj630/terminal-bench-math-modeling/blob/f4ea69de420aff2a9b5cff92c5d76f953b171650/jobs/multimodal-multi-oracle-2023-2025.md#aggregation-sensitivity) lists the 17 tasks with at least two reference papers per task. Their IDs match our task set exactly. We recomputed these means from the [published per-task scores](https://github.com/wxj630/terminal-bench-math-modeling/blob/f4ea69de420aff2a9b5cff92c5d76f953b171650/jobs/multi-oracle-eval.json) using `per_model.*.o_eval`. All five reproduce the corresponding 17-task column. The full leaderboard covers 18 tasks.
 
 | TB-MathModel run | Same 17 | M minus run | W/T/L | Omit one task (pp) |
 |---|---:|---:|---:|---:|
@@ -74,7 +98,7 @@ In the D harness, Astra trailed deepseek-1017 High (D2) by **2.10 points**. Each
 
 Astra used **719 generation calls and 18,602,662 tokens** at an estimated **USD 40.06**. That is 45.57% fewer calls and 85.40% fewer tokens than D2. Different tokenizers and pricing prevent translating the token reduction directly into cost savings.
 
-## Our 13 runs
+## The original 13 runs
 
 Scores average all 17 tasks on a 0–100 scale. The remaining columns give totals for each configuration. **Rows overlap.** Summing the rows would count shared work multiple times.
 

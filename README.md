@@ -4,12 +4,14 @@
 
 Open Math Model Agent is a local-first workspace for mathematical modeling. Give it a problem and supporting materials, and it can analyze the task, build and test models, write a paper, verify the result, and deliver the final PDF.
 
-**TB-MathModel · 64.03/100** with independent modeling and blind selection (M). On the same 17 tasks with DeepSeek Flash High, M scored **3.86 points above our OpenCode 1.19.6 rerun** (60.16). Our D harness scored 60.43 with GPT-6.3 Astra High.
+**TB-MathModel · 64.65/100**　Our best result on the same 17 tasks came from **deepseek-1214 · M**, **2.11 points** above TB-MathModel’s published Claude Code + Fable 5.1 result (62.54). The full leaderboard covers 18 tasks.
 
 <picture>
   <source media="(max-width: 680px)" srcset="docs/tb-mathmodel/model-cost.small.svg">
-  <img src="docs/tb-mathmodel/model-cost.svg" alt="Mean score against estimated USD per task. Our deepseek-1017 runs scored 62.53 for D2, 64.03 for M, and 60.16 for OpenCode. GPT-6.3 Astra High scored 60.43. Gray marks show the five TB-MathModel baselines." width="100%">
+  <img src="docs/tb-mathmodel/model-cost.svg" alt="Our D and M means on 17 tasks. deepseek-1017 scored 62.53 and 64.03, deepseek-1214 scored 63.63 and 64.65, and GPT-6.3 Astra High scored 60.43 and 60.85. Our OpenCode rerun scored 60.16. Gray marks show published results." width="100%">
 </picture>
+
+Each line pairs **D** (one solution) with **M** (the same solution plus an independent alternative and a blind choice). Gray marks show TB-MathModel results. OpenCode · 1017 is our rerun.
 
 We label our Dec 11–13 Flash High runs `deepseek-1017` based on the [DeepSeek release log](https://api-docs.deepseek.com/updates/). The API switched to 1214 on Dec 14. Receipts identify both versions as `deepseek-flash`.
 
@@ -255,7 +257,29 @@ Use `--config path/to/config.yaml` to freeze an alternate experiment configurati
 
 ## TB-MathModel numerical evaluation
 
-**M had the highest mean across 13 local runs.** It paired a full-history solver with an independent second solution. A second submission arrived in time for 11 tasks. Blind selection switched to it on three tasks before grading. M cost an estimated CNY 17.58, or 3.14 times the CNY 5.60 for our OpenCode run.
+| Our runs · High | D mean | M mean | Change | M W/T/L | Total cost, D → M |
+|---|---:|---:|---:|---:|---:|
+| deepseek-1017 | 62.53 | 64.03 | +1.49 | 1/16/0 | ¥12.39 → ¥17.58 |
+| deepseek-1214 | 63.63 | 64.65 | +1.02 | 2/14/1 | ¥8.11 → ¥12.65 |
+| GPT-6.3 Astra | 60.43 | 60.85 | +0.42 | 3/13/1 | $40.06 → $76.68 |
+
+From 1017 to 1214, the score changed by **+1.10** for D and **+0.63** for M. M used 29.11% fewer calls and 45.24% fewer tokens, with a 28.04% decrease in estimated cost. The 1017 D point uses the second run (D2), which supplied the primary solutions for that M run. Astra M reused all 17 original D submissions and gained 0.42 points at 91.43% more cost.
+
+| Dec 14 additions | Mean | Valid | Calls | Tokens | Cost |
+|---|---:|---:|---:|---:|---:|
+| [deepseek-1214 · D](docs/tb-mathmodel/flash-1214-d.csv) | 63.6297 | 17/17 | 842 | 66,256,888 | CNY 8.1118 |
+| [deepseek-1214 · M](docs/tb-mathmodel/flash-1214-m.csv) | 64.6528 | 17/17 | 1,288 | 78,241,885 | CNY 12.6509 |
+| [GPT-6.3 Astra High · M](docs/tb-mathmodel/astra-m.csv) | 60.8467 | 17/17 | 1,220 | 29,089,540 | USD 76.6830 |
+
+All three models ran at High. A separate solver got the original inputs and up to 26 steps. A judge got up to six steps to inspect two anonymous proposals without scores or references. D was kept if there was no valid alternative or clear preference. The 1214 judge chose 4 of 17 available alternatives. The NIPT task kept D after six steps without a choice. Astra chose nine of 17 alternatives and changed four scores.
+
+Against the published Claude Code + Fable 5.1 scores, M with 1214 had **6 wins, 6 ties and 5 losses**. Omitting one task at a time left a mean lead of 0.29 to 3.78 points. Its full 17-task mean exceeded published OpenCode + Flash by 7.21 points.
+
+M includes D. Estimates use successful receipts and exclude failed attempts with no submission. The 1214 stair-wear run lost its connection at step 10 and retained its valid submission. One usage receipt is missing. Single runs with different budgets cannot isolate the effect of a model update.
+
+### Original experiments and published baselines
+
+**M had the highest mean across the original 13 local runs.** It paired a full-history solver with an independent second solution. A second submission arrived in time for 11 tasks. Blind selection switched to it on three tasks before grading. M cost an estimated CNY 17.58, or 3.14 times the CNY 5.60 for our OpenCode run.
 
 <picture>
   <source media="(max-width: 680px)" srcset="docs/tb-mathmodel/task-scores.small.svg">

@@ -5,11 +5,13 @@
 <text x="40.00" y="54.00" text-anchor="start" font-weight="700" font-size="33" fill="#142339">TB-MathModel · 17 tasks</text>
 <text x="42.00" y="99.00" text-anchor="start" font-weight="600" font-size="20" fill="#455770">Our runs</text>
 <polygon fill="#1362ce" points="196.00,79.00 199.29,87.48 208.36,87.98 201.32,93.73 203.64,102.52 196.00,97.59 188.36,102.52 190.68,93.73 183.64,87.98 192.71,87.48"/>
-<text x="216.00" y="99.00" text-anchor="start" font-weight="450" font-size="21" fill="#142339">deepseek-1017 · D2 → M</text>
-<circle cx="518.00" cy="92.00" r="8" fill="#008272"/>
-<text x="538.00" y="99.00" text-anchor="start" font-weight="450" font-size="21" fill="#142339">OpenCode · deepseek-1017</text>
+<text x="216.00" y="99.00" text-anchor="start" font-weight="450" font-size="21" fill="#142339">deepseek-1017</text>
+<polygon fill="#bc480b" points="424.00,79.00 427.29,87.48 436.36,87.98 429.32,93.73 431.64,102.52 424.00,97.59 416.36,102.52 418.68,93.73 411.64,87.98 420.71,87.48"/>
+<text x="444.00" y="99.00" text-anchor="start" font-weight="450" font-size="21" fill="#142339">deepseek-1214</text>
+<circle cx="650.00" cy="92.00" r="8" fill="#008272"/>
+<text x="670.00" y="99.00" text-anchor="start" font-weight="450" font-size="21" fill="#142339">OpenCode · 1017</text>
 <polygon fill="#7145bc" points="881.00,84.00 889.00,92.00 881.00,100.00 873.00,92.00"/>
-<text x="901.00" y="99.00" text-anchor="start" font-weight="450" font-size="21" fill="#142339">GPT-6.3 Astra High · D</text>
+<text x="901.00" y="99.00" text-anchor="start" font-weight="450" font-size="21" fill="#142339">GPT-6.3 Astra High</text>
 <text x="42.00" y="139.00" text-anchor="start" font-weight="600" font-size="20" fill="#455770">Published</text>
 <polygon fill="#687688" points="188.00,124.00 204.00,124.00 204.00,140.00 188.00,140.00"/>
 <text x="216.00" y="139.00" text-anchor="start" font-weight="450" font-size="21" fill="#142339">OpenCode · V4.1 Flash</text>
@@ -49,21 +51,37 @@
 </g>
 <text x="531.50" y="716.00" text-anchor="middle" font-weight="450" font-size="23" fill="#354860">Estimated cost per task (USD, log scale)</text>
 <line x1="274.39" y1="332.75" x2="329.59" y2="302.20" stroke="#1362ce" stroke-width="3.6"/>
-<g id="D2"><title>Our runs · D2 · 62.53% · $0.1093</title>
+<g id="D2"><title>Our runs · deepseek-1017 · D · 62.53% · $0.1093</title>
 <polygon fill="#1362ce" points="274.39,317.75 278.18,327.53 288.66,328.12 280.53,334.75 283.21,344.89 274.39,339.20 265.57,344.89 268.26,334.75 260.13,328.12 270.60,327.53"/>
-<text x="269.39" y="315.75" text-anchor="end" font-weight="620" font-size="19" fill="#142339">D2  62.53</text>
+<text x="293.39" y="344.75" text-anchor="start" font-weight="620" font-size="19" fill="#1362ce">D  62.53</text>
 </g>
-<g id="M"><title>Our runs · M · 64.03% · $0.1551</title>
+<g id="M"><title>Our runs · deepseek-1017 · M · 64.03% · $0.1551</title>
 <polygon fill="#1362ce" points="329.59,287.20 333.38,296.98 343.85,297.56 335.72,304.19 338.40,314.33 329.59,308.65 320.77,314.33 323.45,304.19 315.32,297.56 325.79,296.98"/>
-<text x="344.59" y="292.20" text-anchor="start" font-weight="620" font-size="19" fill="#142339">M  64.03</text>
+<text x="348.59" y="309.20" text-anchor="start" font-weight="620" font-size="19" fill="#1362ce">M  64.03</text>
 </g>
-<g id="OpenCode"><title>Our runs · OpenCode · 60.16% · $0.0494</title>
+<line x1="207.69" y1="310.30" x2="277.73" y2="289.37" stroke="#bc480b" stroke-width="3.6" stroke-dasharray="5 4"/>
+<line x1="207.69" y1="299.30" x2="201.69" y2="291.30" stroke="#bc480b" stroke-width="1.25"/>
+<line x1="281.73" y1="280.37" x2="288.73" y2="265.37" stroke="#bc480b" stroke-width="1.25"/>
+<g id="Flash1214D"><title>Our runs · deepseek-1214 · D · 63.63% · $0.0716</title>
+<polygon fill="#bc480b" points="207.69,295.30 211.48,305.08 221.96,305.67 213.83,312.30 216.51,322.44 207.69,316.75 198.88,322.44 201.56,312.30 193.43,305.67 203.90,305.08"/>
+<text x="199.69" y="286.30" text-anchor="middle" font-weight="620" font-size="19" fill="#bc480b">D  63.63</text>
+</g>
+<g id="Flash1214M"><title>Our runs · deepseek-1214 · M · 64.65% · $0.1116</title>
+<polygon fill="#bc480b" points="277.73,274.37 281.52,284.16 292.00,284.74 283.86,291.37 286.55,301.51 277.73,295.82 268.91,301.51 271.60,291.37 263.46,284.74 273.94,284.16"/>
+<text x="286.73" y="259.37" text-anchor="start" font-weight="620" font-size="19" fill="#bc480b">M  64.65</text>
+</g>
+<g id="OpenCode"><title>Our runs · deepseek-1017 · OpenCode · 60.16% · $0.0494</title>
 <circle cx="149.37" cy="381.21" r="9" fill="#008272"/>
 <text x="149.37" y="412.21" text-anchor="start" font-weight="620" font-size="19" fill="#142339">OpenCode  60.16</text>
 </g>
-<g id="Astra"><title>Our runs · GPT-6.3 Astra · 60.43% · $2.3563</title>
+<line x1="758.36" y1="375.74" x2="860.70" y2="367.23" stroke="#7145bc" stroke-width="3.6" stroke-dasharray="7 5"/>
+<g id="AstraM"><title>Our runs · GPT-6.3 Astra High · M · 60.85% · $4.5108</title>
+<polygon fill="#7145bc" points="860.70,358.23 869.70,367.23 860.70,376.23 851.70,367.23"/>
+<text x="866.70" y="345.23" text-anchor="end" font-weight="620" font-size="19" fill="#7145bc">M  60.85</text>
+</g>
+<g id="Astra"><title>Our runs · GPT-6.3 Astra High · D · 60.43% · $2.3563</title>
 <polygon fill="#7145bc" points="758.36,366.74 767.36,375.74 758.36,384.74 749.36,375.74"/>
-<text x="758.36" y="351.74" text-anchor="middle" font-weight="620" font-size="19" fill="#142339">GPT-6.3 Astra  60.43</text>
+<text x="745.36" y="380.74" text-anchor="end" font-weight="620" font-size="19" fill="#7145bc">D  60.43</text>
 </g>
 <g id="flash_opencode"><title>TB-MathModel · OpenCode · Flash · 57.44% · $0.1355</title>
 <polygon fill="#687688" points="299.23,427.86 317.23,427.86 317.23,445.86 299.23,445.86"/>

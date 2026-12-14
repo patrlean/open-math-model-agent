@@ -4,12 +4,14 @@
 
 Open Math Model Agent 是一个本地优先的数学建模工作台。用户提供问题和相关材料后，Agent 可以完成问题分析、模型建立与实验、论文写作、结果验证，并交付最终 PDF。
 
-**TB-MathModel · 64.03/100**　我们用 DeepSeek Flash High 跑了同一组 17 题。独立建模盲选方案 M 比复跑的 OpenCode 1.19.6（60.16 分）高 **3.86 分**。D 框架搭配 GPT-6.3 Astra High 得 60.43 分。
+**TB-MathModel · 64.65/100**　同一组 17 题上，我们得分最高的是 **deepseek-1214 · M**，比 TB-MathModel 公布的 Claude Code + Fable 5.1（62.54）高 **2.11 分**。这是同题子集比较，完整榜单有 18 题。
 
 <picture>
   <source media="(max-width: 680px)" srcset="docs/tb-mathmodel/model-cost.zh-CN.small.svg">
-  <img src="docs/tb-mathmodel/model-cost.zh-CN.svg" alt="17 题成本与得分。我们实测 deepseek-1017 的 D2 和 M 分别为 62.53 和 64.03 分，OpenCode 复跑 60.16 分，GPT-6.3 Astra High 60.43 分。灰色为 TB-MathModel 官方同题结果。" width="100%">
+  <img src="docs/tb-mathmodel/model-cost.zh-CN.svg" alt="我们在 17 题上的 D 与 M 均分。deepseek-1017 为 62.53 和 64.03，deepseek-1214 为 63.63 和 64.65，GPT-6.3 Astra High 为 60.43 和 60.85。OpenCode 复跑 60.16，灰色为官方结果。" width="100%">
 </picture>
+
+每条线连接同一模型的 **D（主解）** 和 **M（复用主解，再独立建模并匿名盲选）**。灰色是 TB-MathModel 官方结果。OpenCode · 1017 是我们用同版 Flash 的复跑。
 
 我们按运行日期和 [DeepSeek 更新日志](https://api-docs.deepseek.com/zh-cn/updates/)标注版本。12 月 11–13 日的实测使用 `deepseek-1017`，12 月 14 日官方切换到 1214。API 回执只显示 `deepseek-flash`。
 
@@ -269,7 +271,29 @@ pnpm --dir mathmodel/dashboard/frontend dev
 
 ## TB-MathModel 数值评测
 
-**13 组中，完整上下文加独立建模盲选（M）得分最高。** 11 题按时拿到了独立生成的第二份方案。评分前匿名比较，最终有 3 题改用第二份方案，其余保留主解。M 的估算费用为 ¥17.58，约为我们复跑 OpenCode（¥5.60）的 3.14 倍。
+| 我们实测 · High | D 均分 | M 均分 | 增益 | M 胜/平/负 | D → M 总费用 |
+|---|---:|---:|---:|---:|---:|
+| deepseek-1017 | 62.53 | 64.03 | +1.49 | 1/16/0 | ¥12.39 → ¥17.58 |
+| deepseek-1214 | 63.63 | 64.65 | +1.02 | 2/14/1 | ¥8.11 → ¥12.65 |
+| GPT-6.3 Astra | 60.43 | 60.85 | +0.42 | 3/13/1 | $40.06 → $76.68 |
+
+从 1017 到 1214，D 的均分变化为 **+1.10**，M 为 **+0.63**。M 的生成次数减少 29.11%，总 token 减少 45.24%，估算费用降低 28.04%。图中 1017 的 D 取自原始记录的第二轮 D2，与对应的 M 共用主解。Astra 的 M 复用了原 17 份 D 提交，得分提高 0.42 分，费用增加 91.43%。
+
+| 12 月 14 日新增 | 均分 | 可评分 | 生成次数 | 总 token | 总费用 |
+|---|---:|---:|---:|---:|---:|
+| [deepseek-1214 · D](docs/tb-mathmodel/flash-1214-d.csv) | 63.6297 | 17/17 | 842 | 66,256,888 | CNY 8.1118 |
+| [deepseek-1214 · M](docs/tb-mathmodel/flash-1214-m.csv) | 64.6528 | 17/17 | 1,288 | 78,241,885 | CNY 12.6509 |
+| [GPT-6.3 Astra High · M](docs/tb-mathmodel/astra-m.csv) | 60.8467 | 17/17 | 1,220 | 29,089,540 | USD 76.6830 |
+
+每组模型都用 High。独立解从题面和原始数据起步，最多 26 步。评委最多用 6 步查验两份匿名方案，全程看不到参考答案和得分。缺少第二份合格提交或无法明确选择时保留 D。1214 有 17 份有效独立解，采用 4 份。无创产前检测题在 6 步内没有明确选择，保留了 D。Astra 的 17 份独立解中采用 9 份，只有 4 题改变得分。
+
+与官方公布的 Claude Code + Fable 5.1 相比，1214 的 M 为 **6 胜、6 平、5 负**。每次剔除一道题重算，平均领先幅度在 0.29 到 3.78 分之间。与官方 OpenCode + Flash 比，均分高 7.21 分。
+
+M 已含 D 的用量。费用按成功回执估算，未计无提交的失败尝试。1214 的台阶磨损题在主解第 10 步断流，沿用已保存的有效提交，缺少一笔用量回执。不同模型和预算各采样一次，无法把差异单独归因于模型升级。
+
+### 首批实验与官方对照
+
+**首批 13 组中，完整上下文加独立建模盲选（M）得分最高。** 11 题按时拿到了独立生成的第二份方案。评分前匿名比较，最终有 3 题改用第二份方案，其余保留主解。M 的估算费用为 ¥17.58，约为我们复跑 OpenCode（¥5.60）的 3.14 倍。
 
 <picture>
   <source media="(max-width: 680px)" srcset="docs/tb-mathmodel/task-scores.zh-CN.small.svg">
