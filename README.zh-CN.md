@@ -8,17 +8,19 @@ Open Math Model Agent 是一个本地优先的数学建模工作台。用户提�
 
 <picture>
   <source media="(max-width: 680px)" srcset="docs/tb-mathmodel/model-cost.zh-CN.small.svg">
-  <img src="docs/tb-mathmodel/model-cost.zh-CN.svg" alt="修正前 17 题 · D → M · deepseek-1017 62.53 → 64.03 · deepseek-1214 63.63 → 64.65 · GPT-6.3 Astra High 60.43 → 60.85 · OpenCode 1017 60.16" width="100%">
+  <img src="docs/tb-mathmodel/model-cost.zh-CN.svg" alt="修正前 17 题 · D → M · deepseek-1017 62.53 → 64.03 · deepseek-1214 63.63 → 64.65 · GPT-6.3 Astra High 60.43 → 60.85 · OpenCode 1017 60.16 · OpenCode 1214† 58.42" width="100%">
 </picture>
 
 **修正后 15 题**　我们复跑的 **OpenCode + deepseek-1017** 以 **67.58/100** 居首。自研框架中，**GPT-6.3 Astra High · M** 得分最高，为 **67.02/100**，比同题最高的上游对照 Codex + GPT-5.5 xhigh（63.71）高 3.32 分。
 
 <picture>
   <source media="(max-width: 680px)" srcset="docs/tb-mathmodel/model-cost-adjusted.zh-CN.small.svg">
-  <img src="docs/tb-mathmodel/model-cost-adjusted.zh-CN.svg" alt="修正后 15 题 · D → M · deepseek-1017 61.95 → 63.64 · deepseek-1214 64.91 → 66.07 · GPT-6.3 Astra High 66.55 → 67.02 · OpenCode 1017 67.58" width="100%">
+  <img src="docs/tb-mathmodel/model-cost-adjusted.zh-CN.svg" alt="修正后 15 题 · D → M · deepseek-1017 61.95 → 63.64 · deepseek-1214 64.91 → 66.07 · GPT-6.3 Astra High 66.55 → 67.02 · OpenCode 1017 67.58 · OpenCode 1214† 63.27" width="100%">
 </picture>
 
 \* 来源 · [Terminal-Bench Math Modeling](https://github.com/wxj630/terminal-bench-math-modeling/tree/f4ea69de420aff2a9b5cff92c5d76f953b171650#leaderboard) 的[逐题分数](https://github.com/wxj630/terminal-bench-math-modeling/blob/f4ea69de420aff2a9b5cff92c5d76f953b171650/jobs/multi-oracle-eval.json)用于灰色对照。彩色为我们实测，含 OpenCode 复跑。D 为主解，M 复用主解并与独立解匿名盲选。
+
+† **OpenCode · 1214**　图中采用仅更正文件名后的复评分。原始提交中，作物种植和七鳃鳗因文件名不符均计零。我们只重命名了两份 JSON 副本，未修改内容或重新调用模型。17 题均分从 **52.58** 变为 **58.42**。15 题已排除七鳃鳗，仅种植题影响均分，从 **58.98** 变为 **63.27**。OpenCode · 1017 仍按原始提交计分。
 
 **为什么剔除这两题？**　我们在查看原始成绩后做了这项敏感性分析。所有模型都用相同的 15 题重算均分和每题费用。上游完整榜单仍为 18 题。
 

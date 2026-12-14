@@ -8,17 +8,19 @@ December 11–14, 2026 · [Upstream revision f4ea69d](https://github.com/wxj630/
 
 <picture>
   <source media="(max-width: 680px)" srcset="model-cost.small.svg">
-  <img src="model-cost.svg" alt="Original 17 tasks · D → M · deepseek-1017 62.53 → 64.03 · deepseek-1214 63.63 → 64.65 · GPT-6.3 Astra High 60.43 → 60.85 · OpenCode 1017 60.16" width="100%">
+  <img src="model-cost.svg" alt="Original 17 tasks · D → M · deepseek-1017 62.53 → 64.03 · deepseek-1214 63.63 → 64.65 · GPT-6.3 Astra High 60.43 → 60.85 · OpenCode 1017 60.16 · OpenCode 1214† 58.42" width="100%">
 </picture>
 
 **Adjusted 15 tasks**　Our **OpenCode + deepseek-1017** rerun led with **67.58/100**. Our own harness scored highest with **GPT-6.3 Astra High · M** at **67.02/100**, 3.32 points above the strongest upstream run on these tasks, Codex + GPT-5.5 xhigh (63.71).
 
 <picture>
   <source media="(max-width: 680px)" srcset="model-cost-adjusted.small.svg">
-  <img src="model-cost-adjusted.svg" alt="Adjusted 15 tasks · D → M · deepseek-1017 61.95 → 63.64 · deepseek-1214 64.91 → 66.07 · GPT-6.3 Astra High 66.55 → 67.02 · OpenCode 1017 67.58" width="100%">
+  <img src="model-cost-adjusted.svg" alt="Adjusted 15 tasks · D → M · deepseek-1017 61.95 → 63.64 · deepseek-1214 64.91 → 66.07 · GPT-6.3 Astra High 66.55 → 67.02 · OpenCode 1017 67.58 · OpenCode 1214† 63.27" width="100%">
 </picture>
 
 \* Source · Gray marks use [per-task scores](https://github.com/wxj630/terminal-bench-math-modeling/blob/f4ea69de420aff2a9b5cff92c5d76f953b171650/jobs/multi-oracle-eval.json) from [Terminal-Bench Math Modeling](https://github.com/wxj630/terminal-bench-math-modeling/tree/f4ea69de420aff2a9b5cff92c5d76f953b171650#leaderboard). Colors show our runs, including our OpenCode rerun. D is the primary solution. M adds an independent solution and a blind choice between the two.
+
+† **OpenCode · 1214** uses the filename-only rescore in both charts. Crop Planting and Lamprey originally scored zero because the submitted filenames did not match the required paths. We renamed copies of the two JSON files without changing their contents or rerunning the model. The 17-task mean rose from **52.58** to **58.42**. The 15-task subset excludes Lamprey, so only Crop Planting changed that mean, from **58.98** to **63.27**. OpenCode · 1017 retains its original scores.
 
 **Why exclude these two tasks?** We chose these exclusions after reviewing the original results. For this sensitivity analysis, we recomputed the mean score and cost per task on the same 15 tasks for every run. The upstream leaderboard covers 18 tasks.
 
@@ -36,6 +38,7 @@ December 11–14, 2026 · [Upstream revision f4ea69d](https://github.com/wxj630/
 | Our runs | GPT-6.3 Astra High · D | 60.43 | 66.55 |
 | Our runs | GPT-6.3 Astra High · M | 60.85 | 67.02 |
 | Our runs | OpenCode + deepseek-1017 | 60.16 | **67.58** |
+| Our runs | OpenCode + deepseek-1214† | 58.42 | 63.27 |
 | Reported | Claude Code + Fable 5.1 | 62.54 | 63.60 |
 | Reported | Codex + GPT-6 Astra | 59.20 | 60.88 |
 | Reported | Codex + GPT-5.5 xhigh | 57.38 | 63.71 |
@@ -43,6 +46,11 @@ December 11–14, 2026 · [Upstream revision f4ea69d](https://github.com/wxj630/
 | Reported | OpenCode + V4.1 Flash (max) | 50.94 | 56.16 |
 
 Both columns weight tasks equally. Submissions, task scores and pricing are unchanged. The sections below use the original 17 tasks.
+
+**OpenCode 1.19.6 · 1214 High** used 637 calls and 47,597,077 tokens across 17 tasks at a cost of ¥6.07. The [per-task records](opencode-1214.csv) retain the original score (`multi_o`), original submission status (`valid`), submitted filename and rescore (`filename_only_multi_o`). Each cost axis uses the corresponding task subset. Rescoring incurred no model fees.
+
+- Crop Planting went from 0 to 64.39 after we changed the filename prefix from `cmcm-` to `cumcm-`.
+- Lamprey went from 0 to 34.98 after we changed the filename suffix from `-result.json` to `_result.json`.
 
 ## Original 17-task experiments
 

@@ -1,25 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="814" viewBox="0 0 1200 814" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="844" viewBox="0 0 1200 844" role="img" aria-labelledby="title desc">
 <title id="title">TB-MathModel · 修正前 17 题</title><desc id="desc">横轴为每题平均估算费用，纵轴为 Multi-O 均分。实测与官方分开标注。</desc>
 <style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}</style>
-<rect x="1" y="1" width="1198" height="812" rx="23" fill="#ffffff" stroke="#d7dfe9" stroke-width="2"/>
+<rect x="1" y="1" width="1198" height="842" rx="23" fill="#ffffff" stroke="#d7dfe9" stroke-width="2"/>
 <text x="40.00" y="54.00" text-anchor="start" font-weight="700" font-size="33" fill="#142339">TB-MathModel · 修正前 17 题</text>
 <text x="42.00" y="99.00" text-anchor="start" font-weight="600" font-size="20" fill="#455770">我们实测</text>
-<polygon fill="#1362ce" points="196.00,79.00 199.29,87.48 208.36,87.98 201.32,93.73 203.64,102.52 196.00,97.59 188.36,102.52 190.68,93.73 183.64,87.98 192.71,87.48"/>
-<text x="216.00" y="99.00" text-anchor="start" font-weight="450" font-size="21" fill="#142339">deepseek-1017</text>
-<polygon fill="#bc480b" points="424.00,79.00 427.29,87.48 436.36,87.98 429.32,93.73 431.64,102.52 424.00,97.59 416.36,102.52 418.68,93.73 411.64,87.98 420.71,87.48"/>
-<text x="444.00" y="99.00" text-anchor="start" font-weight="450" font-size="21" fill="#142339">deepseek-1214</text>
-<circle cx="650.00" cy="92.00" r="8" fill="#008272"/>
-<text x="670.00" y="99.00" text-anchor="start" font-weight="450" font-size="21" fill="#142339">OpenCode · 1017</text>
-<polygon fill="#7145bc" points="881.00,84.00 889.00,92.00 881.00,100.00 873.00,92.00"/>
-<text x="901.00" y="99.00" text-anchor="start" font-weight="450" font-size="21" fill="#142339">GPT-6.3 Astra High</text>
+<polygon fill="#1362ce" points="176.00,79.00 179.29,87.48 188.36,87.98 181.32,93.73 183.64,102.52 176.00,97.59 168.36,102.52 170.68,93.73 163.64,87.98 172.71,87.48"/>
+<text x="196.00" y="99.00" text-anchor="start" font-weight="450" font-size="19" fill="#142339">deepseek-1017</text>
+<polygon fill="#bc480b" points="368.00,79.00 371.29,87.48 380.36,87.98 373.32,93.73 375.64,102.52 368.00,97.59 360.36,102.52 362.68,93.73 355.64,87.98 364.71,87.48"/>
+<text x="388.00" y="99.00" text-anchor="start" font-weight="450" font-size="19" fill="#142339">deepseek-1214</text>
+<circle cx="558.00" cy="92.00" r="8" fill="#008272"/>
+<text x="578.00" y="99.00" text-anchor="start" font-weight="450" font-size="19" fill="#142339">OpenCode · 1017</text>
+<polygon fill="#7145bc" points="967.00,84.00 975.00,92.00 967.00,100.00 959.00,92.00"/>
+<text x="987.00" y="99.00" text-anchor="start" font-weight="450" font-size="19" fill="#142339">GPT-6.3 Astra High</text>
+<circle cx="760.00" cy="92.00" r="8" fill="white" stroke="#00596a" stroke-width="3.36"/>
+<text x="780.00" y="99.00" text-anchor="start" font-weight="450" font-size="19" fill="#142339">OpenCode · 1214†</text>
 <text x="42.00" y="139.00" text-anchor="start" font-weight="600" font-size="20" fill="#455770">官方对照*</text>
 <polygon fill="#687688" points="188.00,124.00 204.00,124.00 204.00,140.00 188.00,140.00"/>
-<text x="216.00" y="139.00" text-anchor="start" font-weight="450" font-size="21" fill="#142339">OpenCode · V4.1 Flash</text>
+<text x="216.00" y="139.00" text-anchor="start" font-weight="450" font-size="19" fill="#142339">OpenCode · V4.1 Flash</text>
 <polygon fill="#687688" points="518.00,124.00 526.00,138.80 510.00,138.80"/>
-<text x="538.00" y="139.00" text-anchor="start" font-weight="450" font-size="21" fill="#142339">OpenCode · V4.1 Flash (max)</text>
+<text x="538.00" y="139.00" text-anchor="start" font-weight="450" font-size="19" fill="#142339">OpenCode · V4.1 Flash (max)</text>
 <line x1="873.00" y1="132.00" x2="889.00" y2="132.00" stroke="#687688" stroke-width="4.8"/>
 <line x1="881.00" y1="124.00" x2="881.00" y2="140.00" stroke="#687688" stroke-width="4.8"/>
-<text x="901.00" y="139.00" text-anchor="start" font-weight="450" font-size="21" fill="#142339">Codex · GPT-5.5 xhigh</text>
+<text x="901.00" y="139.00" text-anchor="start" font-weight="450" font-size="19" fill="#142339">Codex · GPT-5.5 xhigh</text>
 <line x1="112.00" y1="180.00" x2="112.00" y2="630.00" stroke="#354860" stroke-width="1.5"/>
 <line x1="112.00" y1="630.00" x2="951.00" y2="630.00" stroke="#354860" stroke-width="1.5"/>
 <line x1="105.00" y1="589.09" x2="112.00" y2="589.09" stroke="#354860" stroke-width="1.5"/>
@@ -70,9 +72,14 @@
 <polygon fill="#bc480b" points="277.73,274.37 281.52,284.16 292.00,284.74 283.86,291.37 286.55,301.51 277.73,295.82 268.91,301.51 271.60,291.37 263.46,284.74 273.94,284.16"/>
 <text x="286.73" y="259.37" text-anchor="start" font-weight="620" font-size="19" fill="#bc480b">M  64.65</text>
 </g>
-<g id="OpenCode"><title>我们实测 · deepseek-1017 · OpenCode · 60.16% · $0.0494</title>
+<g id="OpenCode"><title>我们实测 · deepseek-1017 · 1017 · 60.16% · $0.0494</title>
 <circle cx="149.37" cy="381.21" r="9" fill="#008272"/>
-<text x="149.37" y="412.21" text-anchor="start" font-weight="620" font-size="19" fill="#142339">OpenCode  60.16</text>
+<text x="165.37" y="386.21" text-anchor="start" font-weight="620" font-size="19" fill="#008272">1017  60.16</text>
+</g>
+<line x1="161.95" y1="426.85" x2="161.95" y2="440.85" stroke="#00596a" stroke-width="1.4"/>
+<g id="OpenCode1214"><title>我们实测 · deepseek-1214 · 1214† · 58.42% · $0.0535</title>
+<circle cx="161.95" cy="416.85" r="9" fill="white" stroke="#00596a" stroke-width="3.78"/>
+<text x="155.95" y="460.85" text-anchor="start" font-weight="620" font-size="19" fill="#00596a">1214†  58.42</text>
 </g>
 <line x1="758.36" y1="375.74" x2="860.70" y2="367.23" stroke="#7145bc" stroke-width="3.6" stroke-dasharray="7 5"/>
 <g id="AstraM"><title>我们实测 · GPT-6.3 Astra High · M · 60.85% · $4.5108</title>
@@ -111,4 +118,5 @@
 <line x1="40.00" y1="752.00" x2="1160.00" y2="752.00" stroke="#d7dfe9" stroke-width="1.5"/>
 <text x="40.00" y="790.00" text-anchor="start" font-weight="450" font-size="18" fill="#455770">* 数据来源 · Terminal-Bench Math Modeling</text>
 <text x="1160.00" y="790.00" text-anchor="end" font-weight="450" font-size="18" fill="#455770">取相同的 17 道题，按题等权平均</text>
+<text x="40.00" y="820.00" text-anchor="start" font-weight="450" font-size="18" fill="#455770">† OpenCode 1214 仅更正提交文件名后复评</text>
 </svg>

@@ -8,17 +8,19 @@
 
 <picture>
   <source media="(max-width: 680px)" srcset="model-cost.zh-CN.small.svg">
-  <img src="model-cost.zh-CN.svg" alt="修正前 17 题 · D → M · deepseek-1017 62.53 → 64.03 · deepseek-1214 63.63 → 64.65 · GPT-6.3 Astra High 60.43 → 60.85 · OpenCode 1017 60.16" width="100%">
+  <img src="model-cost.zh-CN.svg" alt="修正前 17 题 · D → M · deepseek-1017 62.53 → 64.03 · deepseek-1214 63.63 → 64.65 · GPT-6.3 Astra High 60.43 → 60.85 · OpenCode 1017 60.16 · OpenCode 1214† 58.42" width="100%">
 </picture>
 
 **修正后 15 题**　我们复跑的 **OpenCode + deepseek-1017** 以 **67.58/100** 居首。自研框架中，**GPT-6.3 Astra High · M** 得分最高，为 **67.02/100**，比同题最高的上游对照 Codex + GPT-5.5 xhigh（63.71）高 3.32 分。
 
 <picture>
   <source media="(max-width: 680px)" srcset="model-cost-adjusted.zh-CN.small.svg">
-  <img src="model-cost-adjusted.zh-CN.svg" alt="修正后 15 题 · D → M · deepseek-1017 61.95 → 63.64 · deepseek-1214 64.91 → 66.07 · GPT-6.3 Astra High 66.55 → 67.02 · OpenCode 1017 67.58" width="100%">
+  <img src="model-cost-adjusted.zh-CN.svg" alt="修正后 15 题 · D → M · deepseek-1017 61.95 → 63.64 · deepseek-1214 64.91 → 66.07 · GPT-6.3 Astra High 66.55 → 67.02 · OpenCode 1017 67.58 · OpenCode 1214† 63.27" width="100%">
 </picture>
 
 \* 来源 · [Terminal-Bench Math Modeling](https://github.com/wxj630/terminal-bench-math-modeling/tree/f4ea69de420aff2a9b5cff92c5d76f953b171650#leaderboard) 的[逐题分数](https://github.com/wxj630/terminal-bench-math-modeling/blob/f4ea69de420aff2a9b5cff92c5d76f953b171650/jobs/multi-oracle-eval.json)用于灰色对照。彩色为我们实测，含 OpenCode 复跑。D 为主解，M 复用主解并与独立解匿名盲选。
+
+† **OpenCode · 1214**　图中采用仅更正文件名后的复评分。原始提交中，作物种植和七鳃鳗因文件名不符均计零。我们只重命名了两份 JSON 副本，未修改内容或重新调用模型。17 题均分从 **52.58** 变为 **58.42**。15 题已排除七鳃鳗，仅种植题影响均分，从 **58.98** 变为 **63.27**。OpenCode · 1017 仍按原始提交计分。
 
 **为什么剔除这两题？**　我们在查看原始成绩后做了这项敏感性分析。所有模型都用相同的 15 题重算均分和每题费用。上游完整榜单仍为 18 题。
 
@@ -36,6 +38,7 @@
 | 实测 | GPT-6.3 Astra High · D | 60.43 | 66.55 |
 | 实测 | GPT-6.3 Astra High · M | 60.85 | 67.02 |
 | 实测 | OpenCode + deepseek-1017 | 60.16 | **67.58** |
+| 实测 | OpenCode + deepseek-1214† | 58.42 | 63.27 |
 | 上游对照 | Claude Code + Fable 5.1 | 62.54 | 63.60 |
 | 上游对照 | Codex + GPT-6 Astra | 59.20 | 60.88 |
 | 上游对照 | Codex + GPT-5.5 xhigh | 57.38 | 63.71 |
@@ -43,6 +46,11 @@
 | 上游对照 | OpenCode + V4.1 Flash (max) | 50.94 | 56.16 |
 
 两列均按题等权。所有提交、逐题评分和计价规则保持不变。下文沿用原始 17 题口径。
+
+**OpenCode 1.19.6 · 1214 High**　17 题共 637 次调用，47,597,077 token，¥6.07。[逐题记录](opencode-1214.csv)保留原始分数（`multi_o`）、原始提交是否可评分（`valid`）、实际文件名和复评分（`filename_only_multi_o`）。两张图的横轴均按相应题集的实际用量估算，复评没有新增模型费用。
+
+- 作物种植的文件名前缀从 `cmcm-` 改为 `cumcm-`，得分从 0 变为 64.39。
+- 七鳃鳗的文件名后缀从 `-result.json` 改为 `_result.json`，得分从 0 变为 34.98。
 
 ## 原始 17 题实验
 
