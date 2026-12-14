@@ -8,10 +8,10 @@ December 11–13, 2026 · [Upstream revision f4ea69d](https://github.com/wxj630/
 
 <picture>
   <source media="(max-width: 680px)" srcset="model-cost.small.svg">
-  <img src="model-cost.svg" alt="Mean score against estimated USD per task. Our deepseek-1014 runs scored 62.53 for D2, 64.03 for M, and 60.16 for OpenCode. GPT-6.3 Astra High scored 60.43. Gray marks show the five TB-MathModel baselines." width="100%">
+  <img src="model-cost.svg" alt="Mean score against estimated USD per task. Our deepseek-1017 runs scored 62.53 for D2, 64.03 for M, and 60.16 for OpenCode. GPT-6.3 Astra High scored 60.43. Gray marks show the five TB-MathModel baselines." width="100%">
 </picture>
 
-`deepseek-1014` labels our Dec 11–13 DeepSeek Flash High runs. Receipts show only `deepseek-flash`. [DeepSeek](https://api-docs.deepseek.com/updates/) names the releases 1017 and 1214.
+We label our Dec 11–13 Flash High runs `deepseek-1017` based on the [DeepSeek release log](https://api-docs.deepseek.com/updates/). The API switched to 1214 on Dec 14. Receipts identify both versions as `deepseek-flash`.
 
 Each point averages the same 17 tasks. The line connects D2 to M, which reuses the same solutions and adds blind selection against an independent candidate. Gray marks show scores from TB-MathModel.
 
@@ -28,7 +28,7 @@ We estimated three published runs from the [task-level token audit](https://gith
 
 <picture>
   <source media="(max-width: 680px)" srcset="comparison.small.svg">
-  <img src="comparison.svg" alt="Our runs scored 64.03 for M with deepseek-1014 High, 60.43 for D with GPT-6.3 Astra High and 60.16 for OpenCode 1.19.6 with deepseek-1014 High. TB-MathModel published Claude Code 62.54, Codex + GPT-6 Astra 59.20, OpenCode Flash 57.44, Codex GPT-5.5 57.38 and OpenCode Flash Max 50.94." width="100%">
+  <img src="comparison.svg" alt="Our runs scored 64.03 for M with deepseek-1017 High, 60.43 for D with GPT-6.3 Astra High and 60.16 for OpenCode 1.19.6 with deepseek-1017 High. TB-MathModel published Claude Code 62.54, Codex + GPT-6 Astra 59.20, OpenCode Flash 57.44, Codex GPT-5.5 57.38 and OpenCode Flash Max 50.94." width="100%">
 </picture>
 
 **M scored 64.0259, the highest mean of our 13 local runs.** The [official report](https://github.com/wxj630/terminal-bench-math-modeling/blob/f4ea69de420aff2a9b5cff92c5d76f953b171650/jobs/multimodal-multi-oracle-2023-2025.md#aggregation-sensitivity) lists the 17 tasks with at least two reference papers per task. Their IDs match our task set exactly. We recomputed these means from the [published per-task scores](https://github.com/wxj630/terminal-bench-math-modeling/blob/f4ea69de420aff2a9b5cff92c5d76f953b171650/jobs/multi-oracle-eval.json) using `per_model.*.o_eval`. All five reproduce the corresponding 17-task column. The full leaderboard covers 18 tasks.
@@ -54,23 +54,23 @@ We selected M as the highest observed mean during development. It had extra comp
 
 <picture>
   <source media="(max-width: 680px)" srcset="opencode.small.svg">
-  <img src="opencode.svg" alt="Over 17 tasks our OpenCode 1.19.6 and deepseek-1014 High run averaged 60.16 versus 57.44 for the published OpenCode and DeepSeek V4.1 Flash run. Seven wins, seven ties and three losses." width="100%">
+  <img src="opencode.svg" alt="Over 17 tasks our OpenCode 1.19.6 and deepseek-1017 High run averaged 60.16 versus 57.44 for the published OpenCode and DeepSeek V4.1 Flash run. Seven wins, seven ties and three losses." width="100%">
 </picture>
 
 Our OpenCode 1.19.6 rerun scored **60.16**. [TB-MathModel reports **57.44** on the same 17 tasks](https://github.com/wxj630/terminal-bench-math-modeling/blob/f4ea69de420aff2a9b5cff92c5d76f953b171650/jobs/multimodal-multi-oracle-2023-2025.md#aggregation-sensitivity). Our lamprey submission had the wrong filename and counted as zero. We cannot isolate the cause of the 2.72-point difference across runs. Runtime details, model snapshots and sampling were not fully controlled.
 
-**Same-model comparison.** M and our OpenCode rerun both used deepseek-1014 High with the same task inputs and offline scorer. M averaged 3.86 points more, with four wins, seven ties and six losses. M had extra compute for a second solution and a judge, at 3.14 times the total estimated cost.
+**Same-model comparison.** M and our OpenCode rerun both used deepseek-1017 High with the same task inputs and offline scorer. M averaged 3.86 points more, with four wins, seven ties and six losses. M had extra compute for a second solution and a judge, at 3.14 times the total estimated cost.
 
-## GPT-6.3 Astra High and deepseek-1014 High in the D harness
+## GPT-6.3 Astra High and deepseek-1017 High in the D harness
 
 We scored **60.43 with GPT-6.3 Astra High in the D harness**. TB-MathModel reported **59.20 for Codex with GPT-6 Astra**. The two runs differ in both harness and model label, so the 1.23-point gap cannot isolate a harness effect.
 
 <picture>
   <source media="(max-width: 680px)" srcset="astra.small.svg">
-  <img src="astra.svg" alt="Our D harness on 17 tasks. GPT-6.3 Astra High averaged 60.43 and deepseek-1014 High (D2) averaged 62.53. Astra had five wins, seven ties and five losses." width="100%">
+  <img src="astra.svg" alt="Our D harness on 17 tasks. GPT-6.3 Astra High averaged 60.43 and deepseek-1017 High (D2) averaged 62.53. Astra had five wins, seven ties and five losses." width="100%">
 </picture>
 
-In the D harness, Astra trailed deepseek-1014 High (D2) by **2.10 points**. Each won five tasks and seven were ties. Astra scored 81.82 points lower on tennis and 40.95 higher on the multibeam survey. Without tennis, Astra would lead by 2.88 points. Its mean falls between the two DeepSeek runs with the same configuration, 60.11 (D1) and 62.53 (D2).
+In the D harness, Astra trailed deepseek-1017 High (D2) by **2.10 points**. Each won five tasks and seven were ties. Astra scored 81.82 points lower on tennis and 40.95 higher on the multibeam survey. Without tennis, Astra would lead by 2.88 points. Its mean falls between the two DeepSeek runs with the same configuration, 60.11 (D1) and 62.53 (D2).
 
 Astra used **719 generation calls and 18,602,662 tokens** at an estimated **USD 40.06**. That is 45.57% fewer calls and 85.40% fewer tokens than D2. Different tokenizers and pricing prevent translating the token reduction directly into cost savings.
 
@@ -123,7 +123,7 @@ Scores average all 17 tasks on a 0–100 scale. The remaining columns give total
 
 ![Our mean score and total cost over 17 tasks. OpenCode costs CNY 5.60 at 60.16 points, D2 costs 12.39 at 62.53, and M costs 17.58 at 64.03.](score-cost.svg)
 
-Each point is one of our deepseek-1014 High runs, including our own OpenCode rerun. The vertical axis is zoomed to 52–66. The table lists the cost of GPT-6.3 Astra High separately in USD.
+Each point is one of our deepseek-1017 High runs, including our own OpenCode rerun. The vertical axis is zoomed to 52–66. The table lists the cost of GPT-6.3 Astra High separately in USD.
 
 ## What changed
 

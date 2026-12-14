@@ -85,11 +85,11 @@ def chart(data, zh, small):
            f'<title id="title">{title}</title><desc id="desc">{desc}</desc>',
            '<style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,"PingFang SC",sans-serif;'
            'font-variant-numeric:tabular-nums}</style>',
-           f'<rect x="1" y="1" width="{w-2}" height="{h-2}" rx="23" fill="#050608" stroke="#36393e" stroke-width="2"/>']
-    white, soft, axis, gray = "#f3f5f8", "#b9c1cd", "#dfe4eb", "#a8acb6"
-    blue, cyan, purple = "#68b3ff", "#52d8c8", "#c3b2ff"
+           f'<rect x="1" y="1" width="{w-2}" height="{h-2}" rx="23" fill="#ffffff" stroke="#d7dfe9" stroke-width="2"/>']
+    ink, soft, axis, gray = "#142339", "#455770", "#354860", "#687688"
+    blue, cyan, purple = "#1362ce", "#008272", "#7145bc"
 
-    def label(x, y, s, size=20, fill=white, anchor="start", weight=450):
+    def label(x, y, s, size=20, fill=ink, anchor="start", weight=450):
         out.append(f'<text x="{x:.2f}" y="{y:.2f}" text-anchor="{anchor}" font-weight="{weight}" '
                    f'font-size="{size}" fill="{fill}">{escape(s)}</text>')
 
@@ -126,17 +126,17 @@ def chart(data, zh, small):
     pub = tr("TB-MathModel 官方", "TB-MathModel")
     if small:
         label(22, 70, ours, 15, soft, weight=600)
-        legend(105, 65, "star", blue, "deepseek-1014")
+        legend(105, 65, "star", blue, "deepseek-1017")
         legend(260, 65, "diamond", purple, "GPT-6.3 Astra High")
-        legend(105, 94, "dot", cyan, "OpenCode · deepseek-1014")
+        legend(105, 94, "dot", cyan, "OpenCode · deepseek-1017")
         label(22, 130, tr("官方对照", "Published"), 15, soft, weight=600)
         legend(105, 125, "square", gray, "Flash")
         legend(191, 125, "triangle", gray, "Flash (max)")
         legend(325, 125, "plus", gray, "GPT-5.5 xhigh")
     else:
         label(42, 99, ours, 20, soft, weight=600)
-        legend(196, 92, "star", blue, "deepseek-1014 · D2 → M")
-        legend(518, 92, "dot", cyan, "OpenCode · deepseek-1014")
+        legend(196, 92, "star", blue, "deepseek-1017 · D2 → M")
+        legend(518, 92, "dot", cyan, "OpenCode · deepseek-1017")
         legend(881, 92, "diamond", purple, "GPT-6.3 Astra High · D")
         label(42, 139, tr("官方对照", "Published"), 20, soft, weight=600)
         legend(196, 132, "square", gray, "OpenCode · V4.1 Flash")
@@ -169,7 +169,7 @@ def chart(data, zh, small):
         rad = (11 if small else 15) if marker == "star" else (6 if small else 9)
         mark(x, y, marker, color, rad)
         label(x+dx, y+dy, f"{name}  {score:.2f}", 14 if small else 19,
-              soft if color == gray else white, anchor, 550 if color == gray else 620)
+              soft if color == gray else ink, anchor, 550 if color == gray else 620)
         out.append("</g>")
 
     line(*point("D2"), *point("M"), blue, 2.8 if small else 3.6)
@@ -184,10 +184,10 @@ def chart(data, zh, small):
     # No x coordinate is assigned to the two runs lacking a matched cost.
     unknown = tr("官方 · 17 题费用未知", "Published · cost unavailable")
     if small:
-        line(21, 580, w-21, 580, "#36393e")
+        line(21, 580, w-21, 580, "#d7dfe9")
         label(22, 608, unknown, 15, soft)
     else:
-        line(977, top-6, 977, bottom, "#43464d")
+        line(977, top-6, 977, bottom, "#d7dfe9")
         label(998, top+7, tr("官方 · 费用未知", "Cost unavailable"), 18, soft)
     for i, (key, name, model) in enumerate([("claude_fable51","Claude Code","Fable 5.1"),
                                             ("codex_gpt6_astra","Codex","GPT-6 Astra")]):

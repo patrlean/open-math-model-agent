@@ -12,7 +12,7 @@
 }</style>
 <rect class="bg" fill="currentColor" x="0" y="0" width="436" height="516" rx="14"/>
 <text x="17" y="34" class="ink" fill="currentColor" font-weight="700" font-size="21" text-anchor="start">各方案的均分与费用</text>
-<text x="419" y="34" class="a" fill="currentColor" font-weight="650" font-size="14" text-anchor="end">我们实测 · 1014</text>
+<text x="419" y="34" class="a" fill="currentColor" font-weight="650" font-size="14" text-anchor="end">我们实测 · 1017</text>
 <rect class="band" fill="currentColor" x="283.5" y="59" width="135.5" height="410" rx="10"/>
 <text x="153.5" y="82" class="muted" fill="currentColor" font-weight="650" font-size="15" text-anchor="middle">逐步调整</text>
 <text x="357.5" y="82" class="a" fill="currentColor" font-weight="650" font-size="15" text-anchor="middle">同轮配对</text>
