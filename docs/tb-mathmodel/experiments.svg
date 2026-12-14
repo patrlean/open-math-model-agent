@@ -12,7 +12,7 @@
 }</style>
 <rect class="bg" fill="currentColor" x="0" y="0" width="1060" height="548" rx="14"/>
 <text x="28" y="42" class="ink" fill="currentColor" font-weight="700" font-size="27" text-anchor="start">Score and cost by experiment</text>
-<text x="1032" y="41" class="muted" fill="currentColor" font-weight="600" font-size="19" text-anchor="end">Our runs · DeepSeek Flash High</text>
+<text x="1032" y="41" class="muted" fill="currentColor" font-weight="600" font-size="19" text-anchor="end">Our runs · deepseek-1014 High</text>
 <rect class="band" fill="currentColor" x="712.5" y="67" width="319.5" height="464" rx="10"/>
 <text x="371" y="99" class="muted" fill="currentColor" font-weight="650" font-size="20" text-anchor="middle">Successive changes</text>
 <text x="884" y="99" class="a" fill="currentColor" font-weight="650" font-size="20" text-anchor="middle">Paired run</text>

@@ -7,9 +7,11 @@ Open Math Model Agent is a local-first workspace for mathematical modeling. Give
 **TB-MathModel · 64.03/100** with independent modeling and blind selection (M). On the same 17 tasks with DeepSeek Flash High, M scored **3.86 points above our OpenCode 1.19.6 rerun** (60.16). Our D harness scored 60.43 with GPT-6.3 Astra High.
 
 <picture>
-  <source media="(max-width: 680px)" srcset="docs/tb-mathmodel/comparison.small.svg">
-  <img src="docs/tb-mathmodel/comparison.svg" alt="Our runs scored 64.03 for M with DeepSeek Flash High, 60.43 for D with GPT-6.3 Astra High and 60.16 for OpenCode 1.19.6 with DeepSeek Flash High. TB-MathModel published Claude Code 62.54, Codex + GPT-6 Astra 59.20, OpenCode Flash 57.44, Codex GPT-5.5 57.38 and OpenCode Flash Max 50.94." width="100%">
+  <source media="(max-width: 680px)" srcset="docs/tb-mathmodel/model-cost.small.svg">
+  <img src="docs/tb-mathmodel/model-cost.svg" alt="Mean score against estimated USD per task. Our deepseek-1014 runs scored 62.53 for D2, 64.03 for M, and 60.16 for OpenCode. GPT-6.3 Astra High scored 60.43. Gray marks show the five TB-MathModel baselines." width="100%">
 </picture>
+
+`deepseek-1014` labels our Dec 11–13 DeepSeek Flash High runs. Receipts show only `deepseek-flash`. [DeepSeek](https://api-docs.deepseek.com/updates/) names the releases 1017 and 1214.
 
 ## Motivation
 
@@ -274,7 +276,7 @@ D1 and D2 repeated the same setup in separate runs. The entire gain from D2 to M
 
 <picture>
   <source media="(max-width: 680px)" srcset="docs/tb-mathmodel/opencode.small.svg">
-  <img src="docs/tb-mathmodel/opencode.svg" alt="Over 17 tasks our OpenCode 1.19.6 and DeepSeek Flash High run averaged 60.16 versus 57.44 for the published OpenCode and DeepSeek V4.1 Flash run. Seven wins, seven ties and three losses." width="100%">
+  <img src="docs/tb-mathmodel/opencode.svg" alt="Over 17 tasks our OpenCode 1.19.6 and deepseek-1014 High run averaged 60.16 versus 57.44 for the published OpenCode and DeepSeek V4.1 Flash run. Seven wins, seven ties and three losses." width="100%">
 </picture>
 
 Our OpenCode 1.19.6 rerun scored **60.16**. [TB-MathModel reports **57.44** on the same 17 tasks](https://github.com/wxj630/terminal-bench-math-modeling/blob/f4ea69de420aff2a9b5cff92c5d76f953b171650/jobs/multimodal-multi-oracle-2023-2025.md#aggregation-sensitivity). Our lamprey submission had the wrong filename and counted as zero. We cannot isolate the cause of the 2.72-point difference across runs. Runtime details, model snapshots and sampling were not fully controlled.
@@ -282,34 +284,39 @@ Our OpenCode 1.19.6 rerun scored **60.16**. [TB-MathModel reports **57.44** on t
 </details>
 
 <details>
-<summary>Our D harness by task · GPT-6.3 Astra High 60.43, DeepSeek Flash High 62.53</summary>
+<summary>Our D harness by task · GPT-6.3 Astra High 60.43, deepseek-1014 High 62.53</summary>
 
 <picture>
   <source media="(max-width: 680px)" srcset="docs/tb-mathmodel/astra.small.svg">
-  <img src="docs/tb-mathmodel/astra.svg" alt="Our D harness on 17 tasks. GPT-6.3 Astra High averaged 60.43 and DeepSeek Flash High (D2) averaged 62.53. Astra had five wins, seven ties and five losses." width="100%">
+  <img src="docs/tb-mathmodel/astra.svg" alt="Our D harness on 17 tasks. GPT-6.3 Astra High averaged 60.43 and deepseek-1014 High (D2) averaged 62.53. Astra had five wins, seven ties and five losses." width="100%">
 </picture>
 
 We scored **60.43 with GPT-6.3 Astra High in the D harness**. TB-MathModel reported **59.20 for Codex with GPT-6 Astra**. The two runs differ in both harness and model label, so the 1.23-point gap cannot isolate a harness effect.
 
-In the D harness, Astra trailed DeepSeek Flash High (D2) by **2.10 points**. Each won five tasks and seven were ties. Astra scored 81.82 points lower on tennis and 40.95 higher on the multibeam survey.
+In the D harness, Astra trailed deepseek-1014 High (D2) by **2.10 points**. Each won five tasks and seven were ties. Astra scored 81.82 points lower on tennis and 40.95 higher on the multibeam survey.
 
 </details>
 
 <details>
 <summary>See all 5 published baselines and 13 local runs with usage and costs</summary>
 
+<picture>
+  <source media="(max-width: 680px)" srcset="docs/tb-mathmodel/comparison.small.svg">
+  <img src="docs/tb-mathmodel/comparison.svg" alt="Our runs scored 64.03 for M with deepseek-1014 High, 60.43 for D with GPT-6.3 Astra High and 60.16 for OpenCode 1.19.6 with deepseek-1014 High. TB-MathModel published Claude Code 62.54, Codex + GPT-6 Astra 59.20, OpenCode Flash 57.44, Codex GPT-5.5 57.38 and OpenCode Flash Max 50.94." width="100%">
+</picture>
+
 | Source | Harness and model | Same 17 tasks | M's lead (points) |
 |---|---|---:|---:|
-| Our run | **Open Math Model Agent · M + DeepSeek Flash High** | **64.03** | — |
+| Our run | **Open Math Model Agent · M + deepseek-1014 High** | **64.03** | — |
 | TB-MathModel | Claude Code + Fable 5.1 | 62.54 | +1.49 |
 | Our run | Open Math Model Agent · D + GPT-6.3 Astra High | 60.43 | +3.60 |
-| Our run | OpenCode 1.19.6 + DeepSeek Flash High | 60.16 | +3.86 |
+| Our run | OpenCode 1.19.6 + deepseek-1014 High | 60.16 | +3.86 |
 | TB-MathModel | Codex + GPT-6 Astra | 59.20 | +4.82 |
 | TB-MathModel | OpenCode + DeepSeek V4.1 Flash | 57.44 | +6.58 |
 | TB-MathModel | Codex + GPT-5.5 xhigh | 57.38 | +6.65 |
 | TB-MathModel | OpenCode + DeepSeek V4.1 Flash (max) | 50.94 | +13.09 |
 
-**We ran all 13 experiments below.** Twelve used DeepSeek Flash High and one used GPT-6.3 Astra High. These include the three local runs above.
+**We ran all 13 experiments below.** Twelve used deepseek-1014 High and one used GPT-6.3 Astra High. These include the three local runs above.
 
 | Our run | Multi-O | Valid | Calls | Tokens | Est. cost |
 |---|---:|---:|---:|---:|---:|

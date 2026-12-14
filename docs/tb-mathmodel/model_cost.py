@@ -1,0 +1,227 @@
+"""Cost and score for the matched tasks. Run with Python 3.9+ and no network."""
+import csv
+import math
+import sys
+from decimal import Decimal as D
+from html import escape
+from pathlib import Path
+from statistics import mean
+
+ROOT = Path(__file__).resolve().parent
+# USD per million cached, uncached, and output tokens in the pinned audit.
+RATES = {
+    "flash_opencode": (D(".006"), D(".30"), D("1.2")),
+    "flash_opencode_max": (D(".006"), D(".30"), D("1.2")),
+    "codex_gpt55_xhigh": (D(".50"), D("5"), D("30")),
+}
+PROVIDER = {"claude_fable51", "codex_gpt6_astra"}
+
+
+def table(name):
+    with (ROOT / name).open(encoding="utf8", newline="") as src:
+        return list(csv.DictReader(src))
+
+
+def metrics():
+    published = table("published.csv")
+    ids = {r["task"] for r in published}
+    assert len(ids) == len(published) == 17
+    values = {k: [mean(D(r[k]) for r in published), None] for k in (*RATES, *sorted(PROVIDER))}
+    local = table("results.csv")
+    ref = table("published-usage.csv")
+    assert len(ref) == len(ids) * len(RATES)
+    for name, rates in RATES.items():
+        records = [r for r in ref if r["variant"] == name]
+        assert len(records) == 17 and {r["task"] for r in records} == ids
+        for row in records:
+            counts = [int(row[k]) for k in ("cached_input", "new_input", "output_incl_reasoning")]
+            assert min(counts) >= 0
+            assert sum(n * rate for n, rate in zip(counts, rates)) == D(row["usd"]) * 1_000_000
+        values[name][1] = mean(D(r["usd"]) for r in records)
+    for name in ("D2", "M", "OpenCode", "Astra"):
+        records = [r for r in local if r["variant"] == name]
+        assert len(records) == 17 and {r["task"] for r in records} == ids
+        usd = []
+        for row in records:
+            # Provider USD list rates, not a foreign exchange conversion.
+            if name == "Astra":
+                assert row["currency"] == "USD"
+                cost = D(row["cost"])
+            else:
+                assert row["currency"] == "CNY" and not int(row["cache_write"])
+                cost = (D(".003") * int(row["cached_input"]) + D(".15") * int(row["new_input"])
+                        + D(".60") * int(row["output"])) / 1_000_000
+                assert cost == D(row["cost"]) * D(".15")
+            usd.append(cost)
+        values[name] = [mean(D(r["multi_o"]) for r in records), mean(usd)]
+    return values
+
+
+def chart(data, zh, small):
+    def tr(cn, en):
+        return cn if zh else en
+
+    w, h = (464, 682) if small else (1200, 752)
+    left, right, top, bottom = (62, 438, 166, 504) if small else (112, 951, 180, 630)
+    low, high = 48, 70
+    xmin, xmax = .039, 8
+
+    def fx(x):
+        return left + math.log(float(x) / xmin) / math.log(xmax / xmin) * (right - left)
+
+    def fy(y):
+        return bottom - (float(y) - low) / (high - low) * (bottom - top)
+
+    def point(k):
+        score, price = data[k]
+        assert low <= score <= high and xmin <= price <= xmax
+        return fx(price), fy(score)
+
+    title = tr("TB-MathModel · 17 题", "TB-MathModel · 17 tasks")
+    desc = tr("横轴为每题平均估算费用，纵轴为 Multi-O 均分。实测与官方分开标注。",
+              "Estimated mean cost per task and mean Multi-O score. Local and published results are labeled.")
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" '
+           f'role="img" aria-labelledby="title desc">',
+           f'<title id="title">{title}</title><desc id="desc">{desc}</desc>',
+           '<style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,"PingFang SC",sans-serif;'
+           'font-variant-numeric:tabular-nums}</style>',
+           f'<rect x="1" y="1" width="{w-2}" height="{h-2}" rx="23" fill="#050608" stroke="#36393e" stroke-width="2"/>']
+    white, soft, axis, gray = "#f3f5f8", "#b9c1cd", "#dfe4eb", "#a8acb6"
+    blue, cyan, purple = "#68b3ff", "#52d8c8", "#c3b2ff"
+
+    def label(x, y, s, size=20, fill=white, anchor="start", weight=450):
+        out.append(f'<text x="{x:.2f}" y="{y:.2f}" text-anchor="{anchor}" font-weight="{weight}" '
+                   f'font-size="{size}" fill="{fill}">{escape(s)}</text>')
+
+    def line(x, y, u, v, color=axis, width=1.5, dash=""):
+        pattern = f' stroke-dasharray="{dash}"' if dash else ""
+        out.append(f'<line x1="{x:.2f}" y1="{y:.2f}" x2="{u:.2f}" y2="{v:.2f}" '
+                   f'stroke="{color}" stroke-width="{width}"{pattern}/>')
+
+    def mark(x, y, kind, color, r):
+        if kind == "plus":
+            line(x-r, y, x+r, y, color, r*.60)
+            line(x, y-r, x, y+r, color, r*.60)
+            return
+        if kind == "dot":
+            out.append(f'<circle cx="{x:.2f}" cy="{y:.2f}" r="{r}" fill="{color}"/>')
+            return
+        if kind == "star":
+            angles = [-math.pi / 2 + i * math.pi / 5 for i in range(10)]
+            pts = [(math.cos(a) * (.43 if i % 2 else 1), math.sin(a) * (.43 if i % 2 else 1))
+                   for i, a in enumerate(angles)]
+        else:
+            pts = {"square": [(-1, -1), (1, -1), (1, 1), (-1, 1)],
+                   "diamond": [(0, -1), (1, 0), (0, 1), (-1, 0)],
+                   "triangle": [(0, -1), (1, .85), (-1, .85)]}[kind]
+        coords = " ".join(f"{x+r*a:.2f},{y+r*b:.2f}" for a, b in pts)
+        out.append(f'<polygon fill="{color}" points="{coords}"/>')
+
+    def legend(x, y, style, color, name):
+        mark(x, y, style, color, (10 if small else 13) if style == "star" else (6 if small else 8))
+        label(x + (14 if small else 20), y + (5 if small else 7), name, 15 if small else 21)
+
+    label(22 if small else 40, 38 if small else 54, title, 24 if small else 33, weight=700)
+    ours = tr("我们实测", "Our runs")
+    pub = tr("TB-MathModel 官方", "TB-MathModel")
+    if small:
+        label(22, 70, ours, 15, soft, weight=600)
+        legend(105, 65, "star", blue, "deepseek-1014")
+        legend(260, 65, "diamond", purple, "GPT-6.3 Astra High")
+        legend(105, 94, "dot", cyan, "OpenCode · deepseek-1014")
+        label(22, 130, tr("官方对照", "Published"), 15, soft, weight=600)
+        legend(105, 125, "square", gray, "Flash")
+        legend(191, 125, "triangle", gray, "Flash (max)")
+        legend(325, 125, "plus", gray, "GPT-5.5 xhigh")
+    else:
+        label(42, 99, ours, 20, soft, weight=600)
+        legend(196, 92, "star", blue, "deepseek-1014 · D2 → M")
+        legend(518, 92, "dot", cyan, "OpenCode · deepseek-1014")
+        legend(881, 92, "diamond", purple, "GPT-6.3 Astra High · D")
+        label(42, 139, tr("官方对照", "Published"), 20, soft, weight=600)
+        legend(196, 132, "square", gray, "OpenCode · V4.1 Flash")
+        legend(518, 132, "triangle", gray, "OpenCode · V4.1 Flash (max)")
+        legend(881, 132, "plus", gray, "Codex · GPT-5.5 xhigh")
+
+    # The two endpoints are two configurations of one paired experiment.
+    line(left, top, left, bottom)
+    line(left, bottom, right, bottom)
+    for v in (50, 55, 60, 65, 70):
+        y = fy(v)
+        line(left-7, y, left, y)
+        label(left-12, y+(5 if small else 7), f"{v}%", 15 if small else 21, anchor="end")
+    for v in (.05, .1, .2, .5, 1, 2, 5):
+        x = fx(v)
+        line(x, bottom, x, bottom+7)
+        label(x, bottom+(25 if small else 33), f"${v:.2f}" if v < 1 and not small else "$" + str(v), 14 if small else 20, anchor="middle")
+    if not small:
+        out.append(f'<g transform="translate(40 {(top+bottom)/2}) rotate(-90)">')
+        label(0, 0, tr("Multi-O 均分", "Multi-O score"), 22, axis, "middle")
+        out.append("</g>")
+    caption = tr("平均每题费用（美元估算，对数轴）", "Estimated cost per task (USD, log scale)")
+    label((left+right)/2, bottom+(55 if small else 86), caption, 16 if small else 23, axis, "middle")
+
+    def series(key, marker, color, name, dx, dy, anchor="start"):
+        x, y = point(key)
+        score, cost = data[key]
+        source = pub if color == gray else ours
+        out.append(f'<g id="{key}"><title>{source} · {name} · {score:.2f}% · ${cost:.4f}</title>')
+        rad = (11 if small else 15) if marker == "star" else (6 if small else 9)
+        mark(x, y, marker, color, rad)
+        label(x+dx, y+dy, f"{name}  {score:.2f}", 14 if small else 19,
+              soft if color == gray else white, anchor, 550 if color == gray else 620)
+        out.append("</g>")
+
+    line(*point("D2"), *point("M"), blue, 2.8 if small else 3.6)
+    series("D2", "star", blue, "D2", -5, -17, "end")
+    series("M", "star", blue, "M", 15, -10)
+    series("OpenCode", "dot", cyan, "OpenCode", 0, 24 if small else 31)
+    series("Astra", "diamond", purple, "Astra" if small else "GPT-6.3 Astra", 0, -19 if small else -24, "middle")
+    series("flash_opencode", "square", gray, "OpenCode" if small else "OpenCode · Flash", 12 if small else 19, 6)
+    series("flash_opencode_max", "triangle", gray, "Flash (max)" if small else "OpenCode · Flash (max)", 12 if small else 19, 6)
+    series("codex_gpt55_xhigh", "plus", gray, "GPT-5.5" if small else "Codex · GPT-5.5 xhigh", 4, 26 if small else 34, "end")
+
+    # No x coordinate is assigned to the two runs lacking a matched cost.
+    unknown = tr("官方 · 17 题费用未知", "Published · cost unavailable")
+    if small:
+        line(21, 580, w-21, 580, "#36393e")
+        label(22, 608, unknown, 15, soft)
+    else:
+        line(977, top-6, 977, bottom, "#43464d")
+        label(998, top+7, tr("官方 · 费用未知", "Cost unavailable"), 18, soft)
+    for i, (key, name, model) in enumerate([("claude_fable51","Claude Code","Fable 5.1"),
+                                            ("codex_gpt6_astra","Codex","GPT-6 Astra")]):
+        score, cost = data[key]
+        assert cost is None
+        out.append(f'<g id="{key}"><title>{pub} · {name} · {model} · {score:.2f}%</title>')
+        if small:
+            x = 29 + 221*i
+            mark(x, 632, "square", gray, 6)
+            label(x+14, 637, name, 15, soft)
+            label(x+14, 660, f"{model}  {score:.2f}", 16, weight=600)
+        else:
+            y=fy(score)
+            mark(1002, y, "square", gray, 7)
+            label(1020, y-18, name, 16, soft)
+            label(1020, y+6, f"{model}  {score:.2f}", 18, weight=600)
+        out.append("</g>")
+    return "\n".join(out + ["</svg>", ""])
+
+
+def main():
+    if sys.argv[1:] not in ([], ["--check"]):
+        raise SystemExit("Usage: model_cost.py [--check]")
+    data = metrics()
+    for zh in (False, True):
+        for small in (False, True):
+            name = "model-cost" + (".zh-CN" if zh else "") + (".small" if small else "") + ".svg"
+            doc = chart(data, zh, small)
+            if "--check" in sys.argv:
+                if (ROOT/name).read_text(encoding="utf8") != doc:
+                    raise SystemExit("Chart mismatch: " + name)
+            else:
+                (ROOT/name).write_text(doc, encoding="utf8")
+
+
+if __name__ == "__main__":
+    main()

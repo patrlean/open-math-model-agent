@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="464" height="682" viewBox="0 0 464 682" role="img" aria-labelledby="title desc">
+<title id="title">TB-MathModel · 17 题</title><desc id="desc">横轴为每题平均估算费用，纵轴为 Multi-O 均分。实测与官方分开标注。</desc>
+<style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="1" y="1" width="462" height="680" rx="23" fill="#050608" stroke="#36393e" stroke-width="2"/>
+<text x="22.00" y="38.00" text-anchor="start" font-weight="700" font-size="24" fill="#f3f5f8">TB-MathModel · 17 题</text>
+<text x="22.00" y="70.00" text-anchor="start" font-weight="600" font-size="15" fill="#b9c1cd">我们实测</text>
+<polygon fill="#68b3ff" points="105.00,55.00 107.53,61.52 114.51,61.91 109.09,66.33 110.88,73.09 105.00,69.30 99.12,73.09 100.91,66.33 95.49,61.91 102.47,61.52"/>
+<text x="119.00" y="70.00" text-anchor="start" font-weight="450" font-size="15" fill="#f3f5f8">deepseek-1014</text>
+<polygon fill="#c3b2ff" points="260.00,59.00 266.00,65.00 260.00,71.00 254.00,65.00"/>
+<text x="274.00" y="70.00" text-anchor="start" font-weight="450" font-size="15" fill="#f3f5f8">GPT-6.3 Astra High</text>
+<circle cx="105.00" cy="94.00" r="6" fill="#52d8c8"/>
+<text x="119.00" y="99.00" text-anchor="start" font-weight="450" font-size="15" fill="#f3f5f8">OpenCode · deepseek-1014</text>
+<text x="22.00" y="130.00" text-anchor="start" font-weight="600" font-size="15" fill="#b9c1cd">官方对照</text>
+<polygon fill="#a8acb6" points="99.00,119.00 111.00,119.00 111.00,131.00 99.00,131.00"/>
+<text x="119.00" y="130.00" text-anchor="start" font-weight="450" font-size="15" fill="#f3f5f8">Flash</text>
+<polygon fill="#a8acb6" points="191.00,119.00 197.00,130.10 185.00,130.10"/>
+<text x="205.00" y="130.00" text-anchor="start" font-weight="450" font-size="15" fill="#f3f5f8">Flash (max)</text>
+<line x1="319.00" y1="125.00" x2="331.00" y2="125.00" stroke="#a8acb6" stroke-width="3.5999999999999996"/>
+<line x1="325.00" y1="119.00" x2="325.00" y2="131.00" stroke="#a8acb6" stroke-width="3.5999999999999996"/>
+<text x="339.00" y="130.00" text-anchor="start" font-weight="450" font-size="15" fill="#f3f5f8">GPT-5.5 xhigh</text>
+<line x1="62.00" y1="166.00" x2="62.00" y2="504.00" stroke="#dfe4eb" stroke-width="1.5"/>
+<line x1="62.00" y1="504.00" x2="438.00" y2="504.00" stroke="#dfe4eb" stroke-width="1.5"/>
+<line x1="55.00" y1="473.27" x2="62.00" y2="473.27" stroke="#dfe4eb" stroke-width="1.5"/>
+<text x="50.00" y="478.27" text-anchor="end" font-weight="450" font-size="15" fill="#f3f5f8">50%</text>
+<line x1="55.00" y1="396.45" x2="62.00" y2="396.45" stroke="#dfe4eb" stroke-width="1.5"/>
+<text x="50.00" y="401.45" text-anchor="end" font-weight="450" font-size="15" fill="#f3f5f8">55%</text>
+<line x1="55.00" y1="319.64" x2="62.00" y2="319.64" stroke="#dfe4eb" stroke-width="1.5"/>
+<text x="50.00" y="324.64" text-anchor="end" font-weight="450" font-size="15" fill="#f3f5f8">60%</text>
+<line x1="55.00" y1="242.82" x2="62.00" y2="242.82" stroke="#dfe4eb" stroke-width="1.5"/>
+<text x="50.00" y="247.82" text-anchor="end" font-weight="450" font-size="15" fill="#f3f5f8">65%</text>
+<line x1="55.00" y1="166.00" x2="62.00" y2="166.00" stroke="#dfe4eb" stroke-width="1.5"/>
+<text x="50.00" y="171.00" text-anchor="end" font-weight="450" font-size="15" fill="#f3f5f8">70%</text>
+<line x1="79.55" y1="504.00" x2="79.55" y2="511.00" stroke="#dfe4eb" stroke-width="1.5"/>
+<text x="79.55" y="529.00" text-anchor="middle" font-weight="450" font-size="14" fill="#f3f5f8">$0.05</text>
+<line x1="128.50" y1="504.00" x2="128.50" y2="511.00" stroke="#dfe4eb" stroke-width="1.5"/>
+<text x="128.50" y="529.00" text-anchor="middle" font-weight="450" font-size="14" fill="#f3f5f8">$0.1</text>
+<line x1="177.46" y1="504.00" x2="177.46" y2="511.00" stroke="#dfe4eb" stroke-width="1.5"/>
+<text x="177.46" y="529.00" text-anchor="middle" font-weight="450" font-size="14" fill="#f3f5f8">$0.2</text>
+<line x1="242.18" y1="504.00" x2="242.18" y2="511.00" stroke="#dfe4eb" stroke-width="1.5"/>
+<text x="242.18" y="529.00" text-anchor="middle" font-weight="450" font-size="14" fill="#f3f5f8">$0.5</text>
+<line x1="291.13" y1="504.00" x2="291.13" y2="511.00" stroke="#dfe4eb" stroke-width="1.5"/>
+<text x="291.13" y="529.00" text-anchor="middle" font-weight="450" font-size="14" fill="#f3f5f8">$1</text>
+<line x1="340.09" y1="504.00" x2="340.09" y2="511.00" stroke="#dfe4eb" stroke-width="1.5"/>
+<text x="340.09" y="529.00" text-anchor="middle" font-weight="450" font-size="14" fill="#f3f5f8">$2</text>
+<line x1="404.80" y1="504.00" x2="404.80" y2="511.00" stroke="#dfe4eb" stroke-width="1.5"/>
+<text x="404.80" y="529.00" text-anchor="middle" font-weight="450" font-size="14" fill="#f3f5f8">$5</text>
+<text x="250.00" y="559.00" text-anchor="middle" font-weight="450" font-size="16" fill="#dfe4eb">平均每题费用（美元估算，对数轴）</text>
+<line x1="134.78" y1="280.73" x2="159.51" y2="257.78" stroke="#68b3ff" stroke-width="2.8"/>
+<g id="D2"><title>我们实测 · D2 · 62.53% · $0.1093</title>
+<polygon fill="#68b3ff" points="134.78,269.73 137.56,276.91 145.24,277.33 139.27,282.20 141.24,289.63 134.78,285.46 128.31,289.63 130.28,282.20 124.31,277.33 132.00,276.91"/>
+<text x="129.78" y="263.73" text-anchor="end" font-weight="620" font-size="14" fill="#f3f5f8">D2  62.53</text>
+</g>
+<g id="M"><title>我们实测 · M · 64.03% · $0.1551</title>
+<polygon fill="#68b3ff" points="159.51,246.78 162.29,253.96 169.97,254.39 164.01,259.25 165.98,266.68 159.51,262.51 153.05,266.68 155.01,259.25 149.05,254.39 156.73,253.96"/>
+<text x="174.51" y="247.78" text-anchor="start" font-weight="620" font-size="14" fill="#f3f5f8">M  64.03</text>
+</g>
+<g id="OpenCode"><title>我们实测 · OpenCode · 60.16% · $0.0494</title>
+<circle cx="78.75" cy="317.13" r="6" fill="#52d8c8"/>
+<text x="78.75" y="341.13" text-anchor="start" font-weight="620" font-size="14" fill="#f3f5f8">OpenCode  60.16</text>
+</g>
+<g id="Astra"><title>我们实测 · Astra · 60.43% · $2.3563</title>
+<polygon fill="#c3b2ff" points="351.67,307.02 357.67,313.02 351.67,319.02 345.67,313.02"/>
+<text x="351.67" y="294.02" text-anchor="middle" font-weight="620" font-size="14" fill="#f3f5f8">Astra  60.43</text>
+</g>
+<g id="flash_opencode"><title>TB-MathModel 官方 · OpenCode · 57.44% · $0.1355</title>
+<polygon fill="#a8acb6" points="143.94,352.93 155.94,352.93 155.94,364.93 143.94,364.93"/>
+<text x="161.94" y="364.93" text-anchor="start" font-weight="550" font-size="14" fill="#b9c1cd">OpenCode  57.44</text>
+</g>
+<g id="flash_opencode_max"><title>TB-MathModel 官方 · Flash (max) · 50.94% · $0.1547</title>
+<polygon fill="#a8acb6" points="159.33,452.90 165.33,464.00 153.33,464.00"/>
+<text x="171.33" y="464.90" text-anchor="start" font-weight="550" font-size="14" fill="#b9c1cd">Flash (max)  50.94</text>
+</g>
+<g id="codex_gpt55_xhigh"><title>TB-MathModel 官方 · GPT-5.5 · 57.38% · $5.4570</title>
+<line x1="404.98" y1="359.90" x2="416.98" y2="359.90" stroke="#a8acb6" stroke-width="3.5999999999999996"/>
+<line x1="410.98" y1="353.90" x2="410.98" y2="365.90" stroke="#a8acb6" stroke-width="3.5999999999999996"/>
+<text x="414.98" y="385.90" text-anchor="end" font-weight="550" font-size="14" fill="#b9c1cd">GPT-5.5  57.38</text>
+</g>
+<line x1="21.00" y1="580.00" x2="443.00" y2="580.00" stroke="#36393e" stroke-width="1.5"/>
+<text x="22.00" y="608.00" text-anchor="start" font-weight="450" font-size="15" fill="#b9c1cd">官方 · 17 题费用未知</text>
+<g id="claude_fable51"><title>TB-MathModel 官方 · Claude Code · Fable 5.1 · 62.54%</title>
+<polygon fill="#a8acb6" points="23.00,626.00 35.00,626.00 35.00,638.00 23.00,638.00"/>
+<text x="43.00" y="637.00" text-anchor="start" font-weight="450" font-size="15" fill="#b9c1cd">Claude Code</text>
+<text x="43.00" y="660.00" text-anchor="start" font-weight="600" font-size="16" fill="#f3f5f8">Fable 5.1  62.54</text>
+</g>
+<g id="codex_gpt6_astra"><title>TB-MathModel 官方 · Codex · GPT-6 Astra · 59.20%</title>
+<polygon fill="#a8acb6" points="244.00,626.00 256.00,626.00 256.00,638.00 244.00,638.00"/>
+<text x="264.00" y="637.00" text-anchor="start" font-weight="450" font-size="15" fill="#b9c1cd">Codex</text>
+<text x="264.00" y="660.00" text-anchor="start" font-weight="600" font-size="16" fill="#f3f5f8">GPT-6 Astra  59.20</text>
+</g>
+</svg>

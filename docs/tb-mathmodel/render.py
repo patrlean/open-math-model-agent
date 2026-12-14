@@ -16,10 +16,10 @@ TASKS = [
     if (org, year, letter) != ("cumcm", 2025, "a")
 ]
 RUNS = [
-    ("M", "Open Math Model Agent · M", "DeepSeek Flash High"),
+    ("M", "Open Math Model Agent · M", "deepseek-1014 High"),
     ("claude_fable51", "Claude Code", "Fable 5.1"),
     ("Astra", "Open Math Model Agent · D", "GPT-6.3 Astra High"),
-    ("OpenCode", "OpenCode 1.19.6", "DeepSeek Flash High"),
+    ("OpenCode", "OpenCode 1.19.6", "deepseek-1014 High"),
     ("codex_gpt6_astra", "Codex", "GPT-6 Astra"),
     ("flash_opencode", "OpenCode", "DeepSeek V4.1 Flash"),
     ("codex_gpt55_xhigh", "Codex", "GPT-5.5 xhigh"),
@@ -165,9 +165,9 @@ def ranking(zh, small):
     height = header + len(RUNS) * row + foot
     title = "TB-MathModel 同题均分" if zh else "TB-MathModel on 17 matched tasks"
     desc = (
-        "我们实测了 M 和 OpenCode 1.19.6 搭配 DeepSeek Flash High，以及 D 搭配 GPT-6.3 Astra High。另五组由 TB-MathModel 官方发布。"
+        "我们实测了 M 和 OpenCode 1.19.6 搭配 deepseek-1014 High，以及 D 搭配 GPT-6.3 Astra High。另五组由 TB-MathModel 官方发布。"
         if zh
-        else "We ran M and OpenCode 1.19.6 with DeepSeek Flash High and D with GPT-6.3 Astra High. TB-MathModel published the other five runs."
+        else "We ran M and OpenCode 1.19.6 with deepseek-1014 High and D with GPT-6.3 Astra High. TB-MathModel published the other five runs."
     )
     g = SVG(w, height, title, desc)
     left, score_x, gap_x = (16, 318, 416) if small else (25, 883, 1029)
@@ -259,9 +259,9 @@ def head_to_head(zh, small, *, pair="task-scores"):
         )
         tally = "Astra " + tally
         desc = (
-            "我们实测 GPT-6.3 Astra High 与 DeepSeek Flash High（D2），两组均为 D 框架、相同 17 题。"
+            "我们实测 GPT-6.3 Astra High 与 deepseek-1014 High（D2），两组均为 D 框架、相同 17 题。"
             if zh
-            else "Our D harness on the same 17 tasks with GPT-6.3 Astra High and DeepSeek Flash High (D2)."
+            else "Our D harness on the same 17 tasks with GPT-6.3 Astra High and deepseek-1014 High (D2)."
         )
     elif pair == "opencode":
         title = "两次 OpenCode" if zh else ("OpenCode" if small else "OpenCode on the same 17 tasks")
@@ -295,13 +295,13 @@ def head_to_head(zh, small, *, pair="task-scores"):
         key(
             204 if small else 524,
             secondary,
-            "DeepSeek Flash High" if small else f"DeepSeek Flash High (D2) · {AVG[other_run]:.2f}",
+            "deepseek-1014 High" if small else f"deepseek-1014 High (D2) · {AVG[other_run]:.2f}",
         )
     elif pair == "opencode":
         key(
             pad,
             "a",
-            f"{'Flash High' if small else 'OpenCode 1.19.6 · DeepSeek Flash High'} · {AVG[ours]:.2f}",
+            f"{'deepseek-1014' if small else 'OpenCode 1.19.6 · deepseek-1014 High'} · {AVG[ours]:.2f}",
         )
         key(
             195 if small else 538,
@@ -309,7 +309,7 @@ def head_to_head(zh, small, *, pair="task-scores"):
             f"{'V4.1 Flash' if small else 'OpenCode · DeepSeek V4.1 Flash'} · {AVG[other_run]:.2f}",
         )
     else:
-        key(pad, "a", "M · Flash High" if small else "M · DeepSeek Flash High")
+        key(pad, "a", "M · deepseek-1014" if small else "M · deepseek-1014 High")
         key(190 if small else 413, "b", "Claude Code · Fable 5.1")
     if not small and pair == "task-scores":
         g.label(w - pad, Y + 6, "Multi-O  /  100", 18, "muted", "end")
@@ -386,9 +386,9 @@ def experiments(zh, small):
     g.label(p, 34 if small else 42, title, 21 if small else 27, weight=700)
     source = "我们实测" if zh else "Our runs"
     if small:
-        g.label(w - p, 34, source, 15, "a", "end", 650)
+        g.label(w - p, 34, source + " · 1014", 14, "a", "end", 650)
     else:
-        g.label(w - p, 41, source + " · DeepSeek Flash High", 19, "muted", "end", 600)
+        g.label(w - p, 41, source + " · deepseek-1014 High", 19, "muted", "end", 600)
     xs = [68, 125, 182, 239, 326, 389] if small else [130, 286, 450, 612, 811, 957]
     split = (xs[3] + xs[4]) / 2
     g.box(split + 1, 59 if small else 67, w - p - split - 1, 410 if small else 464, "band", 10)

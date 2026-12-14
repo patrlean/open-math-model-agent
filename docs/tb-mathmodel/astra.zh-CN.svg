@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1060" height="493" viewBox="0 0 1060 493" role="img" aria-labelledby="t d">
 <title id="t">同一 D 框架下的两种模型</title>
-<desc id="d">我们实测 GPT-6.3 Astra High 与 DeepSeek Flash High（D2），两组均为 D 框架、相同 17 题。 Astra 5 胜 · 7 平 · 5 负</desc>
+<desc id="d">我们实测 GPT-6.3 Astra High 与 deepseek-1014 High（D2），两组均为 D 框架、相同 17 题。 Astra 5 胜 · 7 平 · 5 负</desc>
 <style>svg{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,'PingFang SC','Microsoft YaHei',sans-serif;font-variant-numeric:tabular-nums}
 .bg{fill:#fff}.border{stroke:#d6dee7}.rule{stroke:#dfe5ec}.mid{stroke:#e7ecf0}
 .band{fill:#e7f7f2}.wash{fill:#f5f8fb}.ink{color:#16283d}.muted{color:#51657b}
@@ -19,7 +19,7 @@
 <text x="68" y="110" class="a" fill="currentColor" font-weight="600" font-size="16" text-anchor="start">我们实测</text>
 <polyline points="524,81 555,81" class="other" stroke="currentColor" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
 <rect x="534" y="76" width="10.0" height="10.0" rx="1" transform="rotate(45 539 81)" class="bg other" stroke="currentColor" stroke-width="2.5"/>
-<text x="564" y="87" class="ink" fill="currentColor" font-weight="600" font-size="18" text-anchor="start">DeepSeek Flash High (D2) · 62.53</text>
+<text x="564" y="87" class="ink" fill="currentColor" font-weight="600" font-size="18" text-anchor="start">deepseek-1014 High (D2) · 62.53</text>
 <text x="564" y="110" class="a" fill="currentColor" font-weight="600" font-size="16" text-anchor="start">我们实测</text>
 <g transform="translate(0,24)">
 <text x="76" y="126" class="muted" fill="currentColor" font-weight="650" font-size="19" text-anchor="start">CUMCM</text>

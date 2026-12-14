@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="928" height="482" viewBox="0 0 928 482" role="img" aria-labelledby="title desc">
-  <title id="title">我们实测 · DeepSeek Flash High · 17 题</title>
+  <title id="title">我们实测 · deepseek-1014 High · 17 题</title>
   <desc id="desc">图中各点均为我们实测。复跑 OpenCode 得 60.16 分，估算费用 5.60 元。D2 得 62.53 分，12.39 元。M 得 64.03 分，17.58 元。</desc>
   <rect width="928" height="482" rx="12" fill="#f9fbfc"/>
   <g font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#455c70">
     <text x="78" y="32" font-weight="700" font-size="18" fill="#1e334b">Multi-O (0–100)</text>
-    <text x="878" y="32" text-anchor="end">我们实测 · DeepSeek Flash High</text>
+    <text x="878" y="32" text-anchor="end">我们实测 · deepseek-1014 High</text>
     <path d="M78 58V408" stroke="#e1e8ec"/>
     <text x="78" y="434" text-anchor="middle">4</text>
     <path d="M178 58V408" stroke="#e1e8ec"/>

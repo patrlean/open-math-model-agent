@@ -7,11 +7,29 @@
 **多做一份独立解，能提高多少分？** 保留完整历史的 D2 均分 **62.53**。增加独立建模和盲选后，M 得到 **64.03** 分，费用增加 **41.94%**。全部增益来自 MCM 2025 C 奥运奖牌题，其余 16 题得分相同。我们保留 D 作为单主解基线。
 
 <picture>
-  <source media="(max-width: 680px)" srcset="comparison.zh-CN.small.svg">
-  <img src="comparison.zh-CN.svg" alt="我们实测 M + DeepSeek Flash High 64.03 分，D + GPT-6.3 Astra High 60.43 分，OpenCode 1.19.6 + DeepSeek Flash High 60.16 分。TB-MathModel 官方同题成绩为 Claude Code 62.54，Codex + GPT-6 Astra 59.20，OpenCode Flash 57.44，Codex GPT-5.5 57.38，OpenCode Flash Max 50.94。" width="100%">
+  <source media="(max-width: 680px)" srcset="model-cost.zh-CN.small.svg">
+  <img src="model-cost.zh-CN.svg" alt="17 题成本与得分。我们实测 deepseek-1014 的 D2 和 M 分别为 62.53 和 64.03 分，OpenCode 复跑 60.16 分，GPT-6.3 Astra High 60.43 分。灰色为 TB-MathModel 官方同题结果。" width="100%">
 </picture>
 
+`deepseek-1014` 是我们给 12 月 11–13 日 DeepSeek Flash High 实验取的标签。回执只返回 `deepseek-flash`，[官方更新日志](https://api-docs.deepseek.com/zh-cn/updates/)将前后两版称为 1017 和 1214。
+
+所有分数均为同一组 17 题的平均分。连线两端共用同一份主解，D2 直接提交主解，M 增加一份独立解并在评分前盲选。灰色为 TB-MathModel 官方同题分数。
+
+<details>
+<summary>每题美元费用怎么算</summary>
+
+我们按 [DeepSeek 美元价](https://api-docs.deepseek.com/quick_start/pricing/)重算旧批次的空闲时段用量，GPT-6.3 Astra 使用原美元估算。D2、M、OpenCode 和 Astra 每题分别约为 `$0.109`、`$0.155`、`$0.049` 和 `$2.356`。下表保留原币种，图上费用不代表实际扣款。
+
+三组官方对照的横坐标由我们按[上游逐题用量](https://github.com/wxj630/terminal-bench-math-modeling/blob/f4ea69de420aff2a9b5cff92c5d76f953b171650/jobs/github-pages-site/reports/model-token-audit-2023-2025.json)与[该版单价](https://github.com/wxj630/terminal-bench-math-modeling/blob/f4ea69de420aff2a9b5cff92c5d76f953b171650/jobs/github-pages-site/reports/openrouter-pricing-used-2023-2025.json)重算。只保留相同的 17 题，OpenCode 的独立推理 token 计入输出一次。官方 OpenCode、OpenCode (max)、Codex + GPT-5.5 每题估算分别为 `$0.135`、`$0.155`、`$5.457`。官方 Fable 5.1 与 GPT-6 Astra 只有整套 18 题费用，因此单列分数。详见[逐题费用](published-usage.csv)。
+
+</details>
+
 ## 最佳方案 M 与公开结果的同题比较
+
+<picture>
+  <source media="(max-width: 680px)" srcset="comparison.zh-CN.small.svg">
+  <img src="comparison.zh-CN.svg" alt="我们实测 M + deepseek-1014 High 64.03 分，D + GPT-6.3 Astra High 60.43 分，OpenCode 1.19.6 + deepseek-1014 High 60.16 分。TB-MathModel 官方同题成绩为 Claude Code 62.54，Codex + GPT-6 Astra 59.20，OpenCode Flash 57.44，Codex GPT-5.5 57.38，OpenCode Flash Max 50.94。" width="100%">
+</picture>
 
 **M 在本地 13 组中最高，均分 64.0259。** [官方报告](https://github.com/wxj630/terminal-bench-math-modeling/blob/f4ea69de420aff2a9b5cff92c5d76f953b171650/jobs/multimodal-multi-oracle-2023-2025.md#aggregation-sensitivity)单列了每题至少有两篇参考论文的 17 题。这些题的 ID 与我们使用的 17 题逐一相同。下表用[上游逐题分数](https://github.com/wxj630/terminal-bench-math-modeling/blob/f4ea69de420aff2a9b5cff92c5d76f953b171650/jobs/multi-oracle-eval.json)中的 `per_model.*.o_eval` 重算，五组均分都与官方该列一致。完整 18 题总榜使用不同的题目范围。
 
@@ -36,23 +54,23 @@
 
 <picture>
   <source media="(max-width: 680px)" srcset="opencode.zh-CN.small.svg">
-  <img src="opencode.zh-CN.svg" alt="同一组 17 题，我们复跑的 OpenCode 1.19.6 + DeepSeek Flash High 得 60.16 分，TB-MathModel 官方 OpenCode + DeepSeek V4.1 Flash 得 57.44 分。复跑 7 胜、7 平、3 负。" width="100%">
+  <img src="opencode.zh-CN.svg" alt="同一组 17 题，我们复跑的 OpenCode 1.19.6 + deepseek-1014 High 得 60.16 分，TB-MathModel 官方 OpenCode + DeepSeek V4.1 Flash 得 57.44 分。复跑 7 胜、7 平、3 负。" width="100%">
 </picture>
 
 我们复跑的 OpenCode 1.19.6 得 **60.16 分**，[TB-MathModel 官方同题结果](https://github.com/wxj630/terminal-bench-math-modeling/blob/f4ea69de420aff2a9b5cff92c5d76f953b171650/jobs/multimodal-multi-oracle-2023-2025.md#aggregation-sensitivity)为 **57.44 分**。复跑中，七鳃鳗题因文件名有误记 0 分，仍计入 17 题均值。两次运行的环境细节、模型版本和采样过程未逐项对齐，无法把 2.72 分的差距归因于某个单独因素。
 
-**同模型对照。** M 和我们复跑的 OpenCode 都使用 DeepSeek Flash High、同一份题面和附件、相同的离线评分器。M 高 3.86 分，逐题 4 胜、7 平、6 负，费用约为复跑的 3.14 倍。M 另有一次独立求解和评选机会，计算量更大。
+**同模型对照。** M 和我们复跑的 OpenCode 都使用 deepseek-1014 High、同一份题面和附件、相同的离线评分器。M 高 3.86 分，逐题 4 胜、7 平、6 负，费用约为复跑的 3.14 倍。M 另有一次独立求解和评选机会，计算量更大。
 
-## 同一 D 框架下的 GPT-6.3 Astra High 与 DeepSeek Flash High
+## 同一 D 框架下的 GPT-6.3 Astra High 与 deepseek-1014 High
 
 我们用 D 框架实测的 **GPT-6.3 Astra High 得 60.43 分**。TB-MathModel 官方的 **Codex + GPT-6 Astra 得 59.20 分**。两组的框架和模型标识都不同，1.23 分的差距不能单独归因于框架。
 
 <picture>
   <source media="(max-width: 680px)" srcset="astra.zh-CN.small.svg">
-  <img src="astra.zh-CN.svg" alt="我们在同一 D 框架下实测 17 题，GPT-6.3 Astra High 均分 60.43，DeepSeek Flash High（D2）均分 62.53。Astra 5 胜、7 平、5 负。" width="100%">
+  <img src="astra.zh-CN.svg" alt="我们在同一 D 框架下实测 17 题，GPT-6.3 Astra High 均分 60.43，deepseek-1014 High（D2）均分 62.53。Astra 5 胜、7 平、5 负。" width="100%">
 </picture>
 
-同用 D 框架，Astra 比 DeepSeek Flash High（D2）低 **2.10 分**。两者各赢 5 题，另有 7 题打平。Astra 在网球题落后 81.82 分，在多波束测线题领先 40.95 分。去掉网球题，Astra 的均分会高出 2.88 分。DeepSeek 在相同配置的两次运行中分别得 60.11 分（D1）和 62.53 分（D2），Astra 的均分介于两者之间。
+同用 D 框架，Astra 比 deepseek-1014 High（D2）低 **2.10 分**。两者各赢 5 题，另有 7 题打平。Astra 在网球题落后 81.82 分，在多波束测线题领先 40.95 分。去掉网球题，Astra 的均分会高出 2.88 分。DeepSeek 在相同配置的两次运行中分别得 60.11 分（D1）和 62.53 分（D2），Astra 的均分介于两者之间。
 
 Astra 用了 **719 次生成、18,602,662 个 token**，估算费用 **40.06 美元**。相比 D2，生成次数减少 45.57%，token 减少 85.40%。两种模型的分词器和计费方式不同，token 降幅不能直接换算成费用降幅。
 
@@ -105,7 +123,7 @@ Multi-O 分数取 17 题的等权均值，满分 100。其余各列是单组跑�
 
 ![我们实测的 17 题均分与总费用。OpenCode 约 5.60 元、60.16 分，D2 约 12.39 元、62.53 分，M 约 17.58 元、64.03 分。](score-cost.zh-CN.svg)
 
-图中所有点均为我们使用 DeepSeek Flash High 的实测结果，包括复跑的 OpenCode。纵轴放大到 52 至 66 分。GPT-6.3 Astra High 以美元计费，费用单列在上表。
+图中所有点均为我们使用 deepseek-1014 High 的实测结果，包括复跑的 OpenCode。纵轴放大到 52 至 66 分。GPT-6.3 Astra High 以美元计费，费用单列在上表。
 
 ## 各组改动
 
@@ -183,9 +201,10 @@ A 有 1,024 轮主模型请求涉及代码或文件读取。OpenCode 有 684 轮
 ```bash
 python3 docs/tb-mathmodel/check.py
 python3 docs/tb-mathmodel/render.py --check
+python3 docs/tb-mathmodel/model_cost.py --check
 ```
 
-第二条命令核对中英文、桌面和手机的 20 张折线图。去掉 `--check` 可从两份 CSV 重新生成这些图。
+第三条命令检查成本对比图，并用逐题用量复核美元估算。第二条命令核对中英文、桌面和手机的 20 张折线图。去掉 `--check` 可从两份 CSV 重新生成这些图。
 
 [核算脚本](check.py) 只读取[本地逐题数据](results.csv)和[公开逐题分数](published.csv)，检查 17 × 13 条记录是否齐全、未交接时是否复用同一结果、候选缺失时是否保留主解，以及 token 和费用是否一致，然后选出本地最高均分，核对各组题号，输出本地汇总、配对分差和公开对照三张表。运行无需密钥，不调用模型。重新评判原提交或核对跨组请求去重需要未公开的原始材料。
 

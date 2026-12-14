@@ -15,7 +15,7 @@
 <text x="1032" y="41" class="muted" fill="currentColor" font-weight="600" font-size="20" text-anchor="end">5 胜 · 6 平 · 6 负</text>
 <polyline points="28,81 59,81" class="a" stroke="currentColor" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="43" cy="81" r="5.0" class="a" fill="currentColor"/>
-<text x="68" y="87" class="ink" fill="currentColor" font-weight="600" font-size="18" text-anchor="start">M · DeepSeek Flash High</text>
+<text x="68" y="87" class="ink" fill="currentColor" font-weight="600" font-size="18" text-anchor="start">M · deepseek-1014 High</text>
 <text x="68" y="110" class="a" fill="currentColor" font-weight="600" font-size="16" text-anchor="start">我们实测</text>
 <polyline points="413,81 444,81" class="b" stroke="currentColor" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
 <rect x="423" y="76" width="10.0" height="10.0" rx="1" transform="rotate(45 428 81)" class="bg b" stroke="currentColor" stroke-width="2.5"/>

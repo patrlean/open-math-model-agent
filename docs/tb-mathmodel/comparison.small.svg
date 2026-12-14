@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="436" height="754" viewBox="0 0 436 754" role="img" aria-labelledby="t d">
 <title id="t">TB-MathModel on 17 matched tasks</title>
-<desc id="d">We ran M and OpenCode 1.19.6 with DeepSeek Flash High and D with GPT-6.3 Astra High. TB-MathModel published the other five runs.</desc>
+<desc id="d">We ran M and OpenCode 1.19.6 with deepseek-1014 High and D with GPT-6.3 Astra High. TB-MathModel published the other five runs.</desc>
 <style>svg{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,'PingFang SC','Microsoft YaHei',sans-serif;font-variant-numeric:tabular-nums}
 .bg{fill:#fff}.border{stroke:#d6dee7}.rule{stroke:#dfe5ec}.mid{stroke:#e7ecf0}
 .band{fill:#e7f7f2}.wash{fill:#f5f8fb}.ink{color:#16283d}.muted{color:#51657b}
@@ -18,7 +18,7 @@
 <rect class="a" fill="currentColor" x="1" y="40" width="5" height="84" rx="0"/>
 <path d="M17 40L419 40" class="rule" fill="none" stroke-width="1.25"/>
 <text x="16" y="62" class="a" fill="currentColor" font-weight="700" font-size="16" text-anchor="start">Open Math Model Agent · M</text>
-<text x="16" y="82" class="muted" fill="currentColor" font-weight="500" font-size="15" text-anchor="start">DeepSeek Flash High</text>
+<text x="16" y="82" class="muted" fill="currentColor" font-weight="500" font-size="15" text-anchor="start">deepseek-1014 High</text>
 <text x="416" y="84" class="a" fill="currentColor" font-weight="600" font-size="13" text-anchor="end">Source · Our run</text>
 <text x="318" y="63" class="a" fill="currentColor" font-weight="700" font-size="24" text-anchor="end">64.03</text>
 <text x="416" y="63" class="muted" fill="currentColor" font-weight="600" font-size="18" text-anchor="end">—</text>
@@ -99,7 +99,7 @@
 <circle cx="416" cy="266.5" r="2.5" class="a" fill="currentColor"/>
 <path d="M17 292L419 292" class="rule" fill="none" stroke-width="1.25"/>
 <text x="16" y="314" class="ink" fill="currentColor" font-weight="700" font-size="16" text-anchor="start">OpenCode 1.19.6</text>
-<text x="16" y="334" class="muted" fill="currentColor" font-weight="500" font-size="15" text-anchor="start">DeepSeek Flash High</text>
+<text x="16" y="334" class="muted" fill="currentColor" font-weight="500" font-size="15" text-anchor="start">deepseek-1014 High</text>
 <text x="416" y="336" class="a" fill="currentColor" font-weight="600" font-size="13" text-anchor="end">Source · Our run</text>
 <text x="318" y="315" class="ink" fill="currentColor" font-weight="700" font-size="24" text-anchor="end">60.16</text>
 <text x="416" y="315" class="muted" fill="currentColor" font-weight="600" font-size="18" text-anchor="end">+3.86</text>
